@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
+import autoprefixer from 'autoprefixer';
+import tailwindcss from 'tailwindcss';
 import react from '@astrojs/react';
 import cloudflare from '@astrojs/cloudflare';
 import { existsSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -8,9 +9,6 @@ import { fileURLToPath } from 'node:url';
 import { LOCALES, LOCALE_META } from './src/i18n/locales.ts';
 import { PAGE_IDS, indexableAlternatesFor, isLocaleIndexable, isLocaleLive, pathFor } from './src/i18n/routes.ts';
 import { writeCspHeaders } from './scripts/csp-headers.mjs';
-
-// `astro dev` (npm run dev) is the only command that renders in Node.
-const isDevServer = process.argv.slice(2).includes('dev');
 
 /**
  * Content index for the route map: `<locale>/<pageId>` keys that have a content
@@ -79,6 +77,21 @@ const i18nBuild = {
 };
 
 /**
+ * Tailwind 3 through PostCSS, wired the way @astrojs/tailwind did it (that
+ * integration has no Astro 6+ release): the same PostCSS plugins in `vite`
+ * below, and Tailwind's base/components/utilities stylesheet on every page.
+ */
+/** @type {import('astro').AstroIntegration} */
+const tailwindBase = {
+  name: 'pintdownload-tailwind',
+  hooks: {
+    'astro:config:setup': ({ injectScript }) => {
+      injectScript('page-ssr', "import 'tailwindcss/tailwind.css';");
+    },
+  },
+};
+
+/**
  * dist/_headers: script-src hashes of the built pages' inline scripts
  * (scripts/csp-headers.mjs). A build hook, not postbuild, because
  * `npm run preview` and `npm run deploy` call `astro build` directly.
@@ -104,27 +117,39 @@ export default defineConfig({
   trailingSlash: 'never',
   // Static by default; API routes set `export const prerender = false`.
   output: 'static',
+  // Keep the Astro 5 layout: static assets at the dist/ root (the asset
+  // directory, read by scripts/*.py and the deploy workflow), the Worker in
+  // dist/_worker.js/ (listed in dist/.assetsignore).
+  build: {
+    client: './',
+    server: './_worker.js/',
+  },
   adapter: cloudflare({
     imageService: 'compile',
-    workerEntryPoint: {
-      path: 'src/worker.ts',
-    },
-    platformProxy: {
-      enabled: true,
-    },
   }),
-  integrations: [tailwind(), react(), i18nBuild, cspHeaders],
+  integrations: [tailwindBase, react(), i18nBuild, cspHeaders],
+  // Astro 7 defaults to JSX whitespace rules, which drop the spaces between
+  // inline elements; keep the HTML-aware compression the pages were written for.
+  compressHTML: true,
   // React 19 SSR defaults to server.browser which uses MessageChannel (missing on Workers).
   // Use the edge build for the Worker bundle so Cloudflare Worker startup succeeds.
-  // `astro dev` renders in Node, where the edge build fails ("require is not
-  // defined"), so the alias applies to builds only.
+  // `astro dev` runs on workerd too (Cloudflare Vite plugin), so the alias applies everywhere.
   vite: {
+    // Vite 8 minifies CSS with Lightning CSS, which rewrites media queries
+    // into range syntax and logical properties for Astro's esnext target.
+    // esbuild keeps the CSS as written, as it did under Astro 5.
+    build: {
+      cssMinify: 'esbuild',
+    },
+    css: {
+      postcss: {
+        plugins: [tailwindcss(), autoprefixer()],
+      },
+    },
     resolve: {
-      alias: isDevServer
-        ? {}
-        : {
-            'react-dom/server': 'react-dom/server.edge',
-          },
+      alias: {
+        'react-dom/server': 'react-dom/server.edge',
+      },
     },
   },
   redirects: {

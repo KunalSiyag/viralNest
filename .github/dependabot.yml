@@ -1,0 +1,27 @@
+# Weekly dependency updates. Minor and patch bumps arrive as one grouped PR
+# per ecosystem; majors (Astro, the Cloudflare adapter, Tailwind) stay separate
+# because they need the upgrade guides. Security updates are not grouped.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      npm-minor-and-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions-minor-and-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch

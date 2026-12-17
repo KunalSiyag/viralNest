@@ -6,6 +6,7 @@
  */
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { env as workerEnv } from 'cloudflare:workers';
 import { POST as extractRoute } from '../src/pages/api/extract';
 import { extractPinterest } from '../src/lib/extract';
 import { handleMcpRequest } from '../src/lib/mcp/http';
@@ -153,16 +154,22 @@ describe('LEGAL-01 blocked pins', () => {
 
   it('POST /api/extract answers 451 with code blocked', async () => {
     globalThis.fetch = makeFetch(imagePin).fetch as typeof fetch;
-    const response: Response = await (extractRoute as any)({
-      request: new Request(`${SITE}/api/extract`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', origin: SITE },
-        body: JSON.stringify({ url: IMAGE_PIN_URL }),
-      }),
-      locals: { runtime: { env: { TAKEDOWNS: kv(IMAGE_PIN_ID) } } },
-    });
-    assert.equal(response.status, 451);
-    assert.deepEqual(await response.json(), { error: BLOCKED_TEXT, code: 'blocked' });
+    const env = workerEnv as Record<string, unknown>;
+    env.TAKEDOWNS = kv(IMAGE_PIN_ID);
+    try {
+      const response: Response = await (extractRoute as any)({
+        request: new Request(`${SITE}/api/extract`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', origin: SITE },
+          body: JSON.stringify({ url: IMAGE_PIN_URL }),
+        }),
+        locals: {},
+      });
+      assert.equal(response.status, 451);
+      assert.deepEqual(await response.json(), { error: BLOCKED_TEXT, code: 'blocked' });
+    } finally {
+      delete env.TAKEDOWNS;
+    }
   });
 
   it('MCP get_pinterest_pin_media answers the blocked error', async () => {

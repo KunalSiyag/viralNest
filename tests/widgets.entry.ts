@@ -413,7 +413,7 @@ describe('POST /api/extract on the fallback', () => {
       headers: { 'content-type': 'application/json', origin: SITE },
       body: JSON.stringify({ url: BOARD }),
     });
-    const response: Response = await (extractRoute as any)({ request, locals: { runtime: { env: {} } } });
+    const response: Response = await (extractRoute as any)({ request, locals: {} });
     assert.equal(response.status, 200);
     const body = await response.json();
     assert.equal(body.is_board, true);
