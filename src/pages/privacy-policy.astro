@@ -1,11 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { BRAND } from '../lib/brand';
+import { LEGAL, assertLegalFilled } from '../lib/legal';
+
+const h2 = 'text-2xl font-semibold text-ink-900 dark:text-white mt-10';
+const h3 = 'text-xl font-semibold text-ink-900 dark:text-white mt-6';
+const link = 'text-brand-600 font-semibold hover:underline';
+
+assertLegalFilled();
 ---
 
 <BaseLayout
   title={`Privacy Policy — ${BRAND.name} Free Video Downloader`}
-  description={`Read the official privacy policy for ${BRAND.name}. Learn what technical data we log and why, and how we handle local storage and email.`}
+  description={`How ${BRAND.name} handles your data: what Cloudflare logs, how downloads pass through our server, cookieless analytics, retention and your rights.`}
   clean
 >
   <div class="max-w-3xl mx-auto py-8 text-start">
@@ -16,62 +23,162 @@ import { BRAND } from '../lib/brand';
     </nav>
 
     <h1 class="font-display text-4xl sm:text-5xl text-ink-900 dark:text-white mb-4">Privacy Policy</h1>
-    <p class="text-sm text-ink-400 mb-8">Last updated: July 24, 2026</p>
+    <p class="text-sm text-ink-400 mb-8">Last updated: December 17, 2026</p>
 
     <div class="space-y-6 text-ink-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed font-medium">
       <p>
-        At {BRAND.name} (accessible from {BRAND.url}), one of our main priorities is the privacy of our visitors. This Privacy Policy outlines the types of information collected and recorded by {BRAND.name} and how we use it.
+        This policy explains what personal data {BRAND.name} ({BRAND.url}) handles when you use the website or its MCP server, why, who else is involved, how long it is kept and what rights you have.
       </p>
 
-      <h2 class="text-2xl font-semibold text-ink-900 dark:text-white mt-8">No account data</h2>
-      <p>
-        {BRAND.name} is a free online utility. We do not require users to register, create accounts, or provide personal information (such as names, emails, or phone numbers) to use the downloader.
-      </p>
-
-      <h2 class="text-2xl font-semibold text-ink-900 dark:text-white mt-8">Log files</h2>
-      <p>
-        Like standard web services, {BRAND.name} may log basic technical metadata (such as IP addresses, browser types, timestamps, and requested URLs) for diagnostics, performance, abuse prevention, and rate limiting.
-      </p>
-
-      <h2 class="text-2xl font-semibold text-ink-900 dark:text-white mt-8">MCP server for AI assistants</h2>
-      <p>
-        The <a href="/pinterest-mcp-server" class="text-brand-600 font-semibold hover:underline">MCP server</a> does not store links you send or the media it finds. Your IP address is used briefly to apply rate limits. It receives only what your AI assistant sends when it calls a tool, never your chats.
-      </p>
-
-      <h2 class="text-2xl font-semibold text-ink-900 dark:text-white mt-8">Cookies &amp; local storage</h2>
-      <p>
-        {BRAND.name} does not use tracking cookies for advertising. We may use browser LocalStorage to store a small number of recent download links on your device for convenience.
-      </p>
-
-      <h2 class="text-2xl font-semibold text-ink-900 dark:text-white mt-8">Email contact</h2>
-      <p>
-        If you email us, we receive the content of your message and your email address so we can respond. We do not sell that information.
-      </p>
+      <h2 class={h2}>The short version</h2>
       <ul class="list-disc ps-6 space-y-2">
+        <li>There are no accounts, no sign-up and no cookies.</li>
+        <li>When you download, our server looks up the link on Pinterest and passes the file from Pinterest to you. We do not keep the links you paste or the files.</li>
+        <li>The site runs on Cloudflare. Cloudflare keeps request logs for our server code, including IP addresses, for seven days.</li>
+        <li>We use Cloudflare Web Analytics, which counts page views without cookies.</li>
+        <li>Your download history and theme stay in your browser and are never sent to us.</li>
+        <li>We do not show ads and do not sell or share personal data.</li>
+      </ul>
+
+      <h2 class={h2}>Who is responsible</h2>
+      <p>
+        {BRAND.name} is operated by {LEGAL.operatorName}, {LEGAL.postalAddress} (“we”, “us”). We decide how and why the data described here is processed, which makes us the data controller under laws such as the EU and UK GDPR. For any privacy question or request, write to
+        <a href={`mailto:${BRAND.email.privacy}`} class={link}>{BRAND.email.privacy}</a>.
+      </p>
+
+      <h2 class={h2}>How downloads work</h2>
+      <ul class="list-disc ps-6 space-y-3">
         <li>
-          Privacy inquiries:
-          <a href={`mailto:${BRAND.email.privacy}`} class="text-brand-600 font-semibold hover:underline">{BRAND.email.privacy}</a>
+          <strong class="text-ink-900 dark:text-white">Looking up a link.</strong> When you paste a Pinterest link and press Download, your browser sends the link to our server. The server fetches the public pin, board or profile from Pinterest and sends back the media it finds. Pinterest sees a request from our server, not from your device. We do not store the link or the result.
         </li>
         <li>
-          Product support:
-          <a href={`mailto:${BRAND.email.support}`} class="text-brand-600 font-semibold hover:underline">{BRAND.email.support}</a>
+          <strong class="text-ink-900 dark:text-white">Getting the file.</strong> Files are not saved on our servers. When you download one, your browser asks our download proxy (<code>/api/download</code>) for it. The proxy fetches the file from Pinterest’s media servers (<code>pinimg.com</code>) and streams it straight to you. The Pinterest address of the file and its filename are part of that request’s web address, so they appear in the request logs described below. Video and GIF previews, board and profile ZIP files and the image cropper use the same proxy. ZIP files are put together in your browser.
         </li>
         <li>
-          Feedback:
-          <a href={`mailto:${BRAND.email.feedback}`} class="text-brand-600 font-semibold hover:underline">{BRAND.email.feedback}</a>
+          <strong class="text-ink-900 dark:text-white">Short-term cache.</strong> When a download succeeds and the file is 20 MB or smaller, Cloudflare keeps a copy in its cache for 10 minutes, filed under the file’s Pinterest address, so the next request for the same file does not go back to Pinterest. The cached copy is the public file itself and does not record who asked for it.
         </li>
         <li>
-          DMCA / copyright:
-          <a href={`mailto:${BRAND.email.dmca}`} class="text-brand-600 font-semibold hover:underline">{BRAND.email.dmca}</a>
+          <strong class="text-ink-900 dark:text-white">Thumbnails.</strong> The small preview images in the results and in your history load directly from Pinterest’s image servers, so Pinterest receives your IP address and browser details for those images. Pinterest handles that data under its own privacy policy.
+        </li>
+        <li>
+          <strong class="text-ink-900 dark:text-white">MP3 audio.</strong> To make an MP3, the video is fetched through the download proxy and the audio is converted to MP3 in your browser. The MP3 is never uploaded to us.
+        </li>
+        <li>
+          <strong class="text-ink-900 dark:text-white">MCP server for AI assistants.</strong> The <a href="/pinterest-mcp-server" class={link}>MCP server</a> (<code>/mcp</code>) does the same lookup when an AI assistant calls one of its tools, and its download links point to the same proxy. It receives only what the assistant sends in the tool call, never your chats, and does not store the links or results. For each tool call our code writes one log line with the tool name, whether it worked, an error code, how long it took and how many items it returned, with no IP address and no link.
+        </li>
+        <li>
+          <strong class="text-ink-900 dark:text-white">SEO title generator.</strong> The <a href="/pinterest-seo-title-generator" class={link}>title generator</a> fills in its templates in your browser. The keyword you type is not sent to us or anyone else.
         </li>
       </ul>
 
-      <h2 class="text-2xl font-semibold text-ink-900 dark:text-white mt-8">Contact</h2>
+      <h2 class={h2}>Cloudflare: hosting, logs and analytics</h2>
       <p>
-        Questions about this Privacy Policy:
-        <a href={`mailto:${BRAND.email.privacy}`} class="text-brand-600 font-semibold hover:underline">{BRAND.email.privacy}</a>
-        or see our
-        <a href="/contact" class="text-brand-600 font-semibold hover:underline">Contact page</a>.
+        The site runs on Cloudflare’s network and Cloudflare Workers. Every request to {BRAND.domain} passes through Cloudflare, which processes it on our behalf as our service provider (processor), and also for its own network security under the
+        <a href="https://www.cloudflare.com/privacypolicy/" class={link} rel="noopener">Cloudflare privacy policy</a>. Cloudflare operates data centers worldwide, including in the United States, and protects transfers with the safeguards in its data processing terms.
+      </p>
+
+      <h3 class={h3}>Request logs</h3>
+      <p>
+        Requests handled by our server code (looking up links, downloads through the proxy, the MCP server and some redirects) are recorded in Cloudflare Workers Logs. Each entry holds the time, the full web address including its query string (for downloads, the Pinterest file address and filename), the request headers (including your IP address, browser user agent and the page you came from), approximate location and network details that Cloudflare adds (such as country and network provider), the response status and timings. Entries do not include request bodies, so the link you paste into the downloader is not in them. When something fails, our code also logs an error message, which can include the Pinterest address involved. Cloudflare deletes these logs after seven days. We use them to fix errors, keep the service running and stop abuse, and we do not copy them anywhere else. Visits to ordinary pages are served from Cloudflare’s static file hosting and do not create these entries.
+      </p>
+
+      <h3 class={h3}>Rate limiting</h3>
+      <p>
+        To keep the service usable for everyone, our link lookup, download proxy and MCP server limit how many requests one network can make per minute. Cloudflare’s rate limiting keeps a counter keyed by your IP address (for IPv6, the first 48 bits of the address) for the one-minute window. We do not store these counters ourselves.
+      </p>
+
+      <h3 class={h3}>Cloudflare Web Analytics</h3>
+      <p>
+        Our pages load a small Cloudflare Web Analytics script that reports page views and loading times: the page address without its query string, the referring page, your browser and device type, your country and timing measurements. It uses no cookies or local storage, and Cloudflare states that it does not fingerprint visitors. We only see totals, such as page views per page and per country.
+      </p>
+
+      <h3 class={h3}>Network error reports</h3>
+      <p>
+        Cloudflare adds Network Error Logging headers (<code>NEL</code> and <code>Report-To</code>) to our responses. If your browser supports them and a request to our site fails at the network level, the browser may send Cloudflare a short report with the address, the type of error and timing; Cloudflare receives your IP address when the report is sent. Successful requests are not reported. Cloudflare uses these reports to monitor its network; we do not receive them.
+      </p>
+
+      <h2 class={h2}>Storage on your device</h2>
+      <p>
+        {BRAND.name} sets no cookies and has no accounts. The site uses your browser’s local storage for two things:
+      </p>
+      <ul class="list-disc ps-6 space-y-2">
+        <li><code>pintdownload_history</code>: your last four downloads (title, thumbnail address, Pinterest link and time), so you can open them again.</li>
+        <li><code>theme</code>: whether you chose the light or dark theme.</li>
+      </ul>
+      <p>
+        This data stays in your browser and is never sent to us. You can remove it at any time by clearing this site’s data in your browser settings.
+      </p>
+
+      <h2 class={h2}>Advertising</h2>
+      <p>
+        We do not show ads and use no advertising or tracking cookies. If we add advertising or any new service that processes visitors’ data, we will update this policy before it goes live and ask for consent where the law requires it.
+      </p>
+
+      <h2 class={h2}>Email</h2>
+      <p>
+        If you email us, we receive your email address, your message and anything you attach, and use them to reply and to handle your request. Mail to our {BRAND.domain} addresses is received by our domain provider’s mail service and forwarded to a private mailbox at {LEGAL.mailboxProvider}. We keep messages for {LEGAL.emailRetention}, unless we need them longer to deal with a legal claim. Copyright notices may be shared as described on our <a href="/dmca" class={link}>DMCA page</a>.
+      </p>
+
+      <h2 class={h2}>Why we process data (legal bases)</h2>
+      <ul class="list-disc ps-6 space-y-2">
+        <li>Providing the downloader and MCP server you ask us to use, and the short-term cache: our legitimate interest in running a working, affordable service.</li>
+        <li>Request logs, rate limiting and network error reports: our legitimate interest in keeping the service secure and reliable and preventing abuse.</li>
+        <li>Cookieless analytics: our legitimate interest in knowing which pages are used, without identifying you.</li>
+        <li>Email: replying to you at your request, and handling legal notices because the law requires it.</li>
+      </ul>
+
+      <h2 class={h2}>Who receives data</h2>
+      <p>
+        Cloudflare (hosting, logs, cache, analytics and network error reports), Pinterest (thumbnails loaded by your browser) and our email providers. We do not sell personal data or share it for advertising. We may disclose data if the law requires it, for example in answer to a valid court order.
+      </p>
+
+      <h2 class={h2}>How long data is kept</h2>
+      <ul class="list-disc ps-6 space-y-2">
+        <li>Request logs: seven days.</li>
+        <li>Rate-limit counters: about one minute.</li>
+        <li>Cached media files: ten minutes.</li>
+        <li>Analytics and network error reports: kept by Cloudflare under its own retention rules; we only see totals.</li>
+        <li>Emails: {LEGAL.emailRetention}.</li>
+        <li>Local storage: until you clear it.</li>
+      </ul>
+
+      <h2 class={h2}>Your rights</h2>
+      <p>
+        Depending on where you live, including under the GDPR, the UK GDPR and California law, you can ask us to tell you what personal data we hold about you and give you a copy, correct it, delete it, restrict how we use it, or stop using it (objection). You can also complain to the data protection authority where you live or work. We do not sell or share personal data for advertising, so there is nothing to opt out of.
+      </p>
+      <p>
+        To use any of these rights, email <a href={`mailto:${BRAND.email.privacy}`} class={link}>{BRAND.email.privacy}</a>. We will answer within one month. Because there are no accounts, we can only find log entries if you tell us your IP address and roughly when you used the site, and they are gone after seven days anyway. We will not treat you differently for using your rights.
+      </p>
+
+      <h2 class={h2}>Children</h2>
+      <p>
+        {BRAND.name} is not meant for children under 13, or under 16 in the European Economic Area and the UK, and we do not knowingly collect their personal data. If you believe a child has sent us personal data, email us and we will delete it.
+      </p>
+
+      <h2 class={h2}>Changes to this policy</h2>
+      <p>
+        We will update this page when our practices change and change the date at the top. If a change affects how we use your data in an important way, we will say so on this page before it takes effect.
+      </p>
+
+      <h2 class={h2}>Contact</h2>
+      <ul class="list-disc ps-6 space-y-2">
+        <li>
+          Privacy questions and requests:
+          <a href={`mailto:${BRAND.email.privacy}`} class={link}>{BRAND.email.privacy}</a>
+        </li>
+        <li>
+          Copyright notices:
+          <a href={`mailto:${BRAND.email.dmca}`} class={link}>{BRAND.email.dmca}</a>
+          (see the <a href="/dmca" class={link}>DMCA policy</a>)
+        </li>
+        <li>
+          Product support:
+          <a href={`mailto:${BRAND.email.support}`} class={link}>{BRAND.email.support}</a>
+        </li>
+      </ul>
+      <p>
+        Postal address: {LEGAL.operatorName}, {LEGAL.postalAddress}. See also our
+        <a href="/terms-of-service" class={link}>Terms of Service</a> and <a href="/contact" class={link}>Contact page</a>.
       </p>
     </div>
   </div>

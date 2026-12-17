@@ -24,7 +24,7 @@ Pinterest sometimes shows the same pin with a long id that starts with `e1_` ins
 - The Worker reads the list once per request and Cloudflare may serve it from cache for 60 seconds, so a change takes up to about a minute to reach every location.
 - If KV cannot be read, the Worker logs `takedown_lookup_error` and lets the pin through, so a KV outage does not take the site down.
 
-It does not stop `/api/download` from passing on a Pinterest file whose address someone already has: the file itself is on Pinterest's servers. Ask rights holders to report the pin to Pinterest as well.
+It does not stop `/api/download` from passing on a Pinterest file whose address someone already has: the file itself is on Pinterest's servers. The [DMCA page](../src/pages/dmca.astro) asks rights holders to report the pin to Pinterest as well.
 
 ## Commands
 
@@ -48,6 +48,10 @@ curl -s -o /dev/null -w "%{http_code}\n" https://pintdownload.app/api/extract \
   -d '{"url":"https://www.pinterest.com/pin/123456789012345678/"}'
 ```
 
-## Undoing a block
+## Counter-notices
 
-Delete the pin's line and upload the list again. Keep the notice, the reason for undoing it and the dates with the rest of the email.
+The DMCA page commits to this: when a complete counter-notice arrives, send a copy to whoever sent the original notice and tell them access comes back in 10 business days. Then delete the pin's line and upload the list again between 10 and 14 business days after the counter-notice arrived, unless they tell you first that they have filed a court action. Keep the notice, the counter-notice and the dates with the rest of the email.
+
+## Repeat infringers
+
+There are no accounts, so the DMCA page's repeat-infringer policy blocks access instead: by person, IP address or network. Do that with a Cloudflare WAF custom rule (Security, WAF, Custom rules) that blocks the IP address or network for `/api/` and `/mcp`, and note the rule and the notices behind it.

@@ -210,6 +210,7 @@ export const SITEMAP_ROUTES: SitemapRoute[] = [
   { path: '/contact', changefreq: 'monthly', priority: 0.4 },
   { path: '/privacy-policy', changefreq: 'yearly', priority: 0.2 },
   { path: '/terms-of-service', changefreq: 'yearly', priority: 0.2 },
+  { path: '/dmca', changefreq: 'yearly', priority: 0.2 },
 ];
 
 /** One sitemap <url>, optionally with its hreflang cluster (xhtml:link). */

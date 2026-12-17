@@ -1,11 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { BRAND } from '../lib/brand';
+import { LEGAL, assertLegalFilled } from '../lib/legal';
+
+const h2 = 'text-2xl font-semibold text-ink-900 dark:text-white mt-10';
+const link = 'text-brand-600 font-semibold hover:underline';
+
+assertLegalFilled();
 ---
 
 <BaseLayout
   title={`Terms of Service — ${BRAND.name} Video Downloader`}
-  description={`Read the official terms of service and usage guidelines for using ${BRAND.name} video, photo, and GIF downloader web utility.`}
+  description={`The rules for using ${BRAND.name}: personal use only, no bulk or automated access, respect for copyright and Pinterest's terms, and our disclaimers.`}
   clean
 >
   <div class="max-w-3xl mx-auto py-8 text-start">
@@ -16,50 +22,95 @@ import { BRAND } from '../lib/brand';
     </nav>
 
     <h1 class="font-display text-4xl sm:text-5xl text-ink-900 dark:text-white mb-4">Terms of Service</h1>
-    <p class="text-sm text-ink-400 mb-8">Last updated: July 24, 2026</p>
+    <p class="text-sm text-ink-400 mb-8">Last updated: December 17, 2026</p>
 
     <div class="space-y-6 text-ink-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed font-medium">
       <p>
-        By accessing or using {BRAND.name} ({BRAND.url}), you agree to be bound by these Terms of Service.
+        These terms apply to {BRAND.name} ({BRAND.url}), including its website, download tools, embeddable widget and MCP server (together, “the service”). The service is operated by {LEGAL.operatorName}, {LEGAL.postalAddress} (“we”, “us”). By using the service you agree to these terms. If you do not agree, do not use it.
       </p>
 
-      <h2 class="text-2xl font-semibold text-ink-900 dark:text-white mt-8">1. Permitted use</h2>
+      <h2 class={h2}>1. What the service does</h2>
       <p>
-        {BRAND.name} provides media extraction tools for public Pinterest pins. Users agree to use the service for lawful, personal, non-commercial, or otherwise authorized purposes, and to respect creators’ rights.
+        {BRAND.name} is a free tool for saving public Pinterest videos, images, GIFs, boards and profiles. Our server looks up the link you give it on Pinterest and passes the media from Pinterest’s servers to you; we do not keep a library of files. How this works and what data it involves is explained in our
+        <a href="/privacy-policy" class={link}>Privacy Policy</a>. We may change, limit or stop any part of the service at any time, and Pinterest may change its site in ways that stop the tool from working.
       </p>
 
-      <h2 class="text-2xl font-semibold text-ink-900 dark:text-white mt-8">2. Copyright and intellectual property</h2>
+      <h2 class={h2}>2. Not affiliated with Pinterest</h2>
       <p>
-        {BRAND.name} does not own, host as a library, or claim copyright over media files obtained through the tool. Intellectual property belongs to the respective creators and rights holders. Public availability does not grant a commercial license.
+        {BRAND.name} is an independent tool. It is not affiliated with, endorsed by or sponsored by Pinterest, Inc. Pinterest is a trademark of Pinterest, Inc., and we use the name only to describe what the tool works with.
       </p>
 
-      <h2 class="text-2xl font-semibold text-ink-900 dark:text-white mt-8">3. Limitation of liability</h2>
+      <h2 class={h2}>3. Acceptable use</h2>
+      <p>You may use the service for your own personal, lawful use. You must not:</p>
+      <ul class="list-disc ps-6 space-y-2">
+        <li>use scripts, bots, scrapers or other automated means to send requests to the website or its API, or use the service in bulk, except through the MCP server as described on the <a href="/pinterest-mcp-server" class={link}>MCP server page</a> and within its limits;</li>
+        <li>get around our rate limits, origin checks, blocks or other protections, for example by rotating IP addresses or faking request headers;</li>
+        <li>build the service into another product, resell it, or present it as your own, other than by using our embeddable widget as offered;</li>
+        <li>download private content or content you have no right to access;</li>
+        <li>use the service to infringe copyright or other rights, or to break any law or Pinterest’s terms of service;</li>
+        <li>try to overload, disrupt or break into the service.</li>
+      </ul>
       <p>
-        {BRAND.name} is provided on an “as is” and “as available” basis without warranties of any kind. {BRAND.name} shall not be liable for damages resulting from misuse of content or copyright violations by users.
+        We may block access from any IP address or network that breaks these rules, without notice.
       </p>
 
-      <h2 class="text-2xl font-semibold text-ink-900 dark:text-white mt-8">4. Contact</h2>
+      <h2 class={h2}>4. Copyright and your responsibility</h2>
+      <p>
+        The media you save belongs to its creators and rights holders, not to {BRAND.name} and not to you. Being public on Pinterest does not mean you may reuse it. You are responsible for how you use anything you download: get permission where you need it, credit the creator, and follow
+        <a href="https://policy.pinterest.com/en/terms-of-service" class={link} rel="noopener">Pinterest’s terms</a>.
+      </p>
+      <p>
+        If you own the copyright in something the tool can reach and want it removed, follow our <a href="/dmca" class={link}>DMCA policy</a>. We block access from people who repeatedly use the service to infringe.
+      </p>
+
+      <h2 class={h2}>5. No warranty</h2>
+      <p>
+        The service is free and is provided “as is” and “as available”. We do not promise that it will always work, be available, be error-free, or give you a particular quality or format, and we make no other warranties, to the extent the law allows.
+      </p>
+
+      <h2 class={h2}>6. Limitation of liability</h2>
+      <p>
+        To the extent the law allows, we are not liable for any indirect or consequential loss, lost data or lost profits, or for any loss caused by how you use downloaded content. Our total liability to you for any claim about the service is limited to {LEGAL.liabilityCap}. Nothing in these terms limits liability that cannot be limited by law, or any rights you have as a consumer that cannot be waived.
+      </p>
+
+      <h2 class={h2}>7. Your responsibility for claims</h2>
+      <p>
+        If someone brings a claim against us because of content you downloaded or how you used the service in breach of these terms, you agree to cover our reasonable costs of dealing with it, to the extent the law allows.
+      </p>
+
+      <h2 class={h2}>8. Governing law</h2>
+      <p>
+        These terms are governed by {LEGAL.governingLaw}. If you are a consumer, you also keep the protection of the mandatory laws of the country where you live.
+      </p>
+
+      <h2 class={h2}>9. Changes to these terms</h2>
+      <p>
+        We may update these terms. We will post the new version on this page and change the date at the top. If you keep using the service after a change, the new terms apply.
+      </p>
+
+      <h2 class={h2}>10. Contact</h2>
       <ul class="list-disc ps-6 space-y-2">
         <li>
           Support:
-          <a href={`mailto:${BRAND.email.support}`} class="text-brand-600 font-semibold hover:underline">{BRAND.email.support}</a>
+          <a href={`mailto:${BRAND.email.support}`} class={link}>{BRAND.email.support}</a>
         </li>
         <li>
           Feedback:
-          <a href={`mailto:${BRAND.email.feedback}`} class="text-brand-600 font-semibold hover:underline">{BRAND.email.feedback}</a>
+          <a href={`mailto:${BRAND.email.feedback}`} class={link}>{BRAND.email.feedback}</a>
         </li>
         <li>
           Privacy:
-          <a href={`mailto:${BRAND.email.privacy}`} class="text-brand-600 font-semibold hover:underline">{BRAND.email.privacy}</a>
+          <a href={`mailto:${BRAND.email.privacy}`} class={link}>{BRAND.email.privacy}</a>
         </li>
         <li>
-          DMCA:
-          <a href={`mailto:${BRAND.email.dmca}`} class="text-brand-600 font-semibold hover:underline">{BRAND.email.dmca}</a>
+          Copyright notices:
+          <a href={`mailto:${BRAND.email.dmca}`} class={link}>{BRAND.email.dmca}</a>
+          (see the <a href="/dmca" class={link}>DMCA policy</a>)
         </li>
       </ul>
       <p>
-        Full list:
-        <a href="/contact" class="text-brand-600 font-semibold hover:underline">pintdownload.app/contact</a>
+        Postal address: {LEGAL.operatorName}, {LEGAL.postalAddress}. All contact options:
+        <a href="/contact" class={link}>Contact page</a>.
       </p>
     </div>
   </div>

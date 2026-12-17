@@ -50,6 +50,8 @@ export interface UiStrings {
     contact: string;
     privacy: string;
     terms: string;
+    /** Link to the English DMCA / copyright takedown page (/dmca). */
+    dmca: string;
     /** Marker after links to English-only pages, e.g. "(English)". Empty on English. */
     englishMarker: string;
     /** "© {year} {brand} · {domain}" */
@@ -173,6 +175,7 @@ export const EN_UI: UiStrings = {
     contact: 'Contact',
     privacy: 'Privacy',
     terms: 'Terms',
+    dmca: 'DMCA',
     englishMarker: '',
     copyright: '© {year} {brand} · {domain}',
     credit: 'Credit original creators when you reuse clips. Independent tool — not affiliated with Pinterest Inc.',
