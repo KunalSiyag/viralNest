@@ -36,7 +36,8 @@ const brandTr = locale === 'tr'; // Turkish caps: brand names in lang="en" (inli
       <div>
         <a
           href={bookmarkletCode}
-          onclick={ui ? `alert(${jsString(ui.bookmarklet.dragAlert)}); return false;` : "alert('Drag this button to your browser Bookmarks Bar to install!'); return false;"}
+          data-bookmarklet
+          data-drag-alert={ui ? ui.bookmarklet.dragAlert : 'Drag this button to your browser Bookmarks Bar to install!'}
           class="inline-flex items-center gap-2 min-h-[3.25rem] px-6 rounded-md bg-stock-canary text-ink-900 t-display text-xl cursor-grab active:cursor-grabbing hover:bg-white transition-colors"
           title={ui ? ui.bookmarklet.dragTitle : 'Drag me to your Bookmarks Bar'}
         >
@@ -88,3 +89,12 @@ const brandTr = locale === 'tr'; // Turkish caps: brand names in lang="en" (inli
     )}
   </div>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a[data-bookmarklet]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      alert(link.dataset.dragAlert ?? '');
+    });
+  });
+</script>

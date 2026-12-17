@@ -30,7 +30,7 @@ const href = `/blog/${post.slug}`;
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       fetchpriority={eager ? 'high' : undefined}
-      onerror="this.onerror=null;this.src='/images/blog/cover-guide.webp';"
+      data-fallback="/images/blog/cover-guide.webp"
     />
   </div>
   <div class="art-paper">
