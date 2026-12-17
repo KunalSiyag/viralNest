@@ -4,6 +4,7 @@
  * Workers Rate Limiting bindings (wrangler.jsonc `ratelimits`, same pattern
  * as /mcp in src/lib/mcp/rate-limit.ts).
  */
+import { env } from 'cloudflare:workers';
 import { RETRY_AFTER_SECONDS, allow, clientKey } from './mcp/rate-limit';
 
 export { RETRY_AFTER_SECONDS };
@@ -65,9 +66,9 @@ export function isSameSiteRequest(request: Request): boolean {
   return !referer || isSiteUrl(referer);
 }
 
-/** Bindings and secrets the adapter puts on locals.runtime.env (empty in tests and astro dev). */
-export function runtimeEnv(locals: unknown): Record<string, unknown> {
-  return ((locals as { runtime?: { env?: Record<string, unknown> } } | undefined)?.runtime?.env ?? {}) as Record<string, unknown>;
+/** The Worker's bindings and secrets (wrangler.jsonc; tests stub `cloudflare:workers`). */
+export function runtimeEnv(): Record<string, unknown> {
+  return (env ?? {}) as unknown as Record<string, unknown>;
 }
 
 /** True while the caller's IP (IPv6: its /48) is under the binding's limit. A missing binding allows. */
