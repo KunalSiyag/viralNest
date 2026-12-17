@@ -380,9 +380,11 @@ export const ISLAND: IslandMessages = {
     collection_empty_board: 'Aucune épingle publique trouvée sur ce tableau. Il est peut-être secret ou vide.',
     collection_empty_profile: 'Aucune épingle publique trouvée sur ce profil. Il est peut-être privé ou vide.',
     collection_unavailable: 'Pinterest n’a pas transmis les épingles de ce tableau pour l’instant. Réessayez dans une minute.',
+    upstream_unavailable: 'Pinterest n’a pas répondu pour l’instant. Réessayez dans une minute.',
     no_media: 'Aucun fichier à télécharger pour ce lien. Vérifiez que l’épingle est publique.',
     access_denied: 'Accès refusé.',
     origin_denied: 'L’accès direct à l’API n’est pas autorisé.',
+    rate_limited: 'Trop de requêtes depuis votre réseau. Patientez une minute, puis réessayez.',
     server_error: 'Impossible de traiter ce lien Pinterest. Vérifiez qu’il s’agit d’une épingle publique valide.',
   },
 

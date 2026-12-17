@@ -1,6 +1,7 @@
 /**
- * Workers Rate Limiting bindings for /mcp (wrangler.jsonc `ratelimits`).
- * A missing binding (astro dev, a plan without the feature) means "allowed".
+ * Workers Rate Limiting bindings for /mcp and the public API routes
+ * (wrangler.jsonc `ratelimits`). A missing binding (astro dev, a plan
+ * without the feature) means "allowed".
  */
 
 export interface RateLimitBinding {
@@ -34,12 +35,15 @@ function isBinding(value: unknown): value is RateLimitBinding {
   return Boolean(value && typeof (value as RateLimitBinding).limit === 'function');
 }
 
-/** True when the request may proceed. Missing bindings and limiter errors allow it. */
-export async function allow(binding: unknown, name: string, key: string): Promise<boolean> {
+/**
+ * True when the request may proceed. Missing bindings and limiter errors allow it.
+ * `scope` prefixes the log events (mcp_rate_limit_missing, api_rate_limit_missing, …).
+ */
+export async function allow(binding: unknown, name: string, key: string, scope = 'mcp'): Promise<boolean> {
   if (!isBinding(binding)) {
     if (!warned.has(name)) {
       warned.add(name);
-      console.warn(JSON.stringify({ evt: 'mcp_rate_limit_missing', binding: name }));
+      console.warn(JSON.stringify({ evt: `${scope}_rate_limit_missing`, binding: name }));
     }
     return true;
   }
@@ -47,7 +51,7 @@ export async function allow(binding: unknown, name: string, key: string): Promis
     const { success } = await binding.limit({ key });
     return success;
   } catch (e) {
-    console.warn(JSON.stringify({ evt: 'mcp_rate_limit_error', binding: name, message: String(e) }));
+    console.warn(JSON.stringify({ evt: `${scope}_rate_limit_error`, binding: name, message: String(e) }));
     return true;
   }
 }

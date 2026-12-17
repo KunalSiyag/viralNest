@@ -28,9 +28,13 @@ export const API_ERROR_KIND: Record<ApiErrorKey, ErrorKind> = {
   collection_empty_profile: 'private',
   // A public board whose pins Pinterest did not send: try again.
   collection_unavailable: 'other',
+  // Pinterest refused (403/429) even after a retry: try again in a minute.
+  upstream_unavailable: 'other',
   no_media: 'private',
   access_denied: 'other',
   origin_denied: 'other',
+  // Per-IP limit on /api/extract: wait a minute.
+  rate_limited: 'other',
   server_error: 'private',
 };
 

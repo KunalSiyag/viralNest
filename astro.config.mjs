@@ -7,6 +7,7 @@ import { existsSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node
 import { fileURLToPath } from 'node:url';
 import { LOCALES, LOCALE_META } from './src/i18n/locales.ts';
 import { PAGE_IDS, indexableAlternatesFor, isLocaleIndexable, isLocaleLive, pathFor } from './src/i18n/routes.ts';
+import { writeCspHeaders } from './scripts/csp-headers.mjs';
 
 // `astro dev` (npm run dev) is the only command that renders in Node.
 const isDevServer = process.argv.slice(2).includes('dev');
@@ -77,6 +78,25 @@ const i18nBuild = {
   },
 };
 
+/**
+ * dist/_headers: script-src hashes of the built pages' inline scripts
+ * (scripts/csp-headers.mjs). A build hook, not postbuild, because
+ * `npm run preview` and `npm run deploy` call `astro build` directly.
+ */
+/** @type {import('astro').AstroIntegration} */
+const cspHeaders = {
+  name: 'pintdownload-csp-headers',
+  hooks: {
+    'astro:build:done': ({ dir, logger }) => {
+      writeCspHeaders({
+        distDir: fileURLToPath(dir),
+        templatePath: fileURLToPath(new URL('./public/_headers', import.meta.url)),
+        log: (line) => logger.info(line),
+      });
+    },
+  },
+};
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://pintdownload.app',
@@ -93,7 +113,7 @@ export default defineConfig({
       enabled: true,
     },
   }),
-  integrations: [tailwind(), react(), i18nBuild],
+  integrations: [tailwind(), react(), i18nBuild, cspHeaders],
   // React 19 SSR defaults to server.browser which uses MessageChannel (missing on Workers).
   // Use the edge build for the Worker bundle so Cloudflare Worker startup succeeds.
   // `astro dev` renders in Node, where the edge build fails ("require is not

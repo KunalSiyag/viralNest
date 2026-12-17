@@ -373,9 +373,11 @@ export const ISLAND: IslandMessages = {
     collection_empty_board: 'Bu panoda herkese açık Pin bulunamadı. Pano gizli ya da boş olabilir.',
     collection_empty_profile: 'Bu profilde herkese açık Pin bulunamadı. Profil gizli ya da boş olabilir.',
     collection_unavailable: 'Pinterest bu panonun Pinlerini şu an göndermedi. Bir dakika sonra tekrar deneyin.',
+    upstream_unavailable: 'Pinterest şu an yanıt vermedi. Bir dakika sonra tekrar deneyin.',
     no_media: 'Bu linkte indirilecek bir şey bulunamadı. Pinin herkese açık olduğunu kontrol edin.',
     access_denied: 'Erişim reddedildi.',
     origin_denied: 'API’nin doğrudan kullanılmasına izin verilmiyor.',
+    rate_limited: 'Ağınızdan çok fazla istek geldi. Bir dakika bekleyip tekrar deneyin.',
     server_error: 'Pinterest linki işlenemedi. Linkin herkese açık ve geçerli bir Pin olduğundan emin olun.',
   },
 

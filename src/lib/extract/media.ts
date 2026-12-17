@@ -305,6 +305,41 @@ export function pickBestVideoUrl(videos: any): string | null {
   return mp4s[0]?.url || null;
 }
 
+/**
+ * Width and height of the file the proxy actually serves. Pinterest's sizes
+ * describe the stream, not this file: V_720P lists its expMp4 …_720w.mp4 as
+ * 1440×2560 although the file is 720×1280, and toPlayablePinVideoUrl may
+ * swap an HLS stream for a smaller progressive MP4. The file name says it:
+ *   …_720w.mp4 → 720 wide;  /720p/ (1080p, 540p, 360p) → that short side;
+ * scaled by the listed aspect ratio and never above the listed size.
+ * A rewritten URL with no size in its name → no size, rather than a wrong one.
+ */
+export function servedVideoSize(
+  listedUrl: string,
+  servedUrl: string,
+  width: unknown,
+  height: unknown,
+): { width?: number; height?: number } {
+  const w = Number(width) || 0;
+  const h = Number(height) || 0;
+  if (!w || !h) return {};
+  const wide = servedUrl.match(/_(\d{3,4})w\.mp4(?:[?#]|$)/i);
+  if (wide) {
+    const sw = Number(wide[1]);
+    if (sw >= w) return { width: w, height: h };
+    return { width: sw, height: Math.round((h * sw) / w) };
+  }
+  const tier = servedUrl.match(/\/(\d{3,4})p\//i);
+  if (tier) {
+    const short = Number(tier[1]);
+    if (short >= Math.min(w, h)) return { width: w, height: h };
+    return w <= h
+      ? { width: short, height: Math.round((h * short) / w) }
+      : { width: Math.round((w * short) / h), height: short };
+  }
+  return servedUrl === listedUrl ? { width: w, height: h } : {};
+}
+
 export function videoQualitiesFromList(videos: any): { label: string; url: string; width?: number; height?: number }[] {
   if (!videos) return [];
   const list = videos.video_list || videos.videoList;
@@ -317,8 +352,7 @@ export function videoQualitiesFromList(videos: any): { label: string; url: strin
       out.push({
         label: key.replace(/^V_/, '').replace(/EXP/i, 'HD ').replace(/HLSV3_MOBILE/i, '720p HD MP4'),
         url,
-        width: item.width,
-        height: item.height,
+        ...servedVideoSize(String(item.url), url, item.width, item.height),
       });
     }
   }

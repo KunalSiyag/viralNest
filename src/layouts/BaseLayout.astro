@@ -444,6 +444,15 @@ const headerScript = `
         }
       })();
     </script>
+    <script is:inline>
+      document.addEventListener('error', function (e) {
+        var img = e.target;
+        if (img instanceof HTMLImageElement && img.dataset.fallback) {
+          img.src = img.dataset.fallback;
+          img.removeAttribute('data-fallback');
+        }
+      }, true);
+    </script>
 
     {adClient && (
       <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClient}`} crossorigin="anonymous"></script>

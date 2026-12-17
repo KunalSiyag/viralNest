@@ -289,6 +289,7 @@ function failureToToolError(f: ExtractFailure, wanted: string): ToolCallResult {
     case 'collection_empty':
       return toolError('private_or_empty', f.error);
     case 'collection_unavailable':
+    case 'upstream_unavailable':
       return UPSTREAM_FAILED();
     case 'no_media':
       return toolError('no_media', f.error);

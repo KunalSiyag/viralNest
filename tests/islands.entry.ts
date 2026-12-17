@@ -234,7 +234,7 @@ describe('/api/extract error codes', () => {
     }
   });
   it('every extractor code the route can emit has a catalog key', () => {
-    for (const code of ['invalid_input', 'blocked', 'not_pinterest', 'left_pinterest', 'removed_or_private', 'avatar_not_found', 'collection_empty', 'no_media', 'access_denied', 'origin_denied', 'server_error']) {
+    for (const code of ['invalid_input', 'blocked', 'not_pinterest', 'left_pinterest', 'removed_or_private', 'avatar_not_found', 'collection_empty', 'no_media', 'access_denied', 'origin_denied', 'server_error', 'upstream_unavailable', 'rate_limited']) {
       assert.ok(apiErrorKey(code, 'board'), code);
     }
     assert.equal(apiErrorKey('collection_empty', 'profile'), 'collection_empty_profile');

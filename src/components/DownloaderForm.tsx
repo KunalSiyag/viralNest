@@ -761,9 +761,11 @@ export default function DownloaderForm({
     filename: string,
   ) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    // Desktop: let the browser stream the file so the OS download bar moves
-    // immediately instead of looking paused while we buffer a blob.
-    if (!needsBlobDownload()) return;
+    // Desktop: let the browser stream a video so the OS download bar moves
+    // immediately instead of looking paused while we buffer a blob. Images,
+    // GIFs and profile pictures are small: fetch them here, so a proxy
+    // failure shows on the receipt instead of as a silent failed download.
+    if (!needsBlobDownload() && /\.(?:mp4|webm|mov)$/i.test(filename)) return;
     e.preventDefault();
     void saveProxyDownload(mediaUrl, filename);
   };
@@ -824,7 +826,22 @@ export default function DownloaderForm({
           timer = setTimeout(stop, ZIP_ITEM_IDLE_MS);
         };
         try {
-          const res = await fetch(url, { signal: item.signal });
+          let res = await fetch(url, { signal: item.signal });
+          if (res.status === 429) {
+            // The proxy's per-IP limit (a very large board): wait as told, once.
+            clearTimeout(timer);
+            const wait = Math.min(60, Number(res.headers.get('retry-after')) || 30) * 1000;
+            await new Promise<void>((resolve) => {
+              const t = setTimeout(resolve, wait);
+              run.signal.addEventListener('abort', () => {
+                clearTimeout(t);
+                resolve();
+              }, { once: true });
+            });
+            if (run.signal.aborted) throw new Error('aborted');
+            timer = setTimeout(stop, ZIP_ITEM_HEADERS_MS);
+            res = await fetch(url, { signal: item.signal });
+          }
           const type = res.headers.get('content-type') || '';
           if (!res.ok || !isMediaContentType(type) || !res.body) throw new Error(`HTTP ${res.status}`);
           touch();

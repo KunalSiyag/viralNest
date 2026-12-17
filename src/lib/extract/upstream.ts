@@ -4,9 +4,53 @@ import { decodeHtmlEntities } from './text';
 import { avatarSizeCandidates, pickBestVideoUrl, upgradePinImageUrl } from './media';
 import type { CollectionPin, FetchLike } from './types';
 
+/**
+ * Shared across one extraction. `refused` is set when Pinterest answers a
+ * page or resource call with 403/429 (throttling; PinResource says
+ * api_error_code 6427 "not permitted") even after one retry, so the caller
+ * can say "try again" instead of "private / empty / removed".
+ */
+export interface UpstreamStatus {
+  refused: boolean;
+  /** Backoff before the single retry (tests pass 0). Default UPSTREAM_RETRY_DELAY_MS. */
+  retryDelayMs?: number;
+}
+
 /** Set by fetchPinResource when Pinterest answers that the pin does not exist. */
-export interface PinLookupStatus {
+export interface PinLookupStatus extends UpstreamStatus {
   notFound: boolean;
+}
+
+export const UPSTREAM_RETRY_DELAY_MS = 600;
+
+/** Pinterest refusing an anonymous caller rather than answering about the pin. */
+export function isUpstreamRefusal(status: number): boolean {
+  return status === 403 || status === 429;
+}
+
+/**
+ * fetch() for Pinterest pages and resource APIs: a 403/429 is retried once
+ * after a short backoff (with jitter). A second refusal marks `upstream` and
+ * is returned to the caller unchanged.
+ */
+export async function fetchPinterest(
+  fetchImpl: FetchLike,
+  url: string,
+  init: RequestInit,
+  upstream?: UpstreamStatus,
+): Promise<Response> {
+  const first = await fetchImpl(url, init);
+  if (!isUpstreamRefusal(first.status)) return first;
+  try {
+    await first.body?.cancel();
+  } catch {
+    // Body already consumed or closed.
+  }
+  const delay = upstream?.retryDelayMs ?? UPSTREAM_RETRY_DELAY_MS;
+  if (delay > 0) await new Promise((r) => setTimeout(r, delay + Math.floor(Math.random() * (delay / 2))));
+  const second = await fetchImpl(url, init);
+  if (upstream && isUpstreamRefusal(second.status)) upstream.refused = true;
+  return second;
 }
 
 /** PinResource error body for a missing pin: {resource_response:{error:{http_status:404, code:50, api_error_code:50}}}. */
@@ -33,17 +77,24 @@ export async function fetchPinResource(
       const endpoint = `https://www.pinterest.com/resource/PinResource/get/?data=${encodeURIComponent(
         JSON.stringify(payload),
       )}&source_url=/pin/${pinId}/`;
-      const res = await fetchImpl(endpoint, {
-        headers: {
-          'User-Agent': BROWSER_UA,
-          Accept: 'application/json, text/javascript, */*; q=0.01',
-          'X-Requested-With': 'XMLHttpRequest',
-          'X-Pinterest-PWS-Handler': 'www/pin/[id].js',
-          Referer: `https://www.pinterest.com/pin/${pinId}/`,
+      const res = await fetchPinterest(
+        fetchImpl,
+        endpoint,
+        {
+          headers: {
+            'User-Agent': BROWSER_UA,
+            Accept: 'application/json, text/javascript, */*; q=0.01',
+            'X-Requested-With': 'XMLHttpRequest',
+            'X-Pinterest-PWS-Handler': 'www/pin/[id].js',
+            Referer: `https://www.pinterest.com/pin/${pinId}/`,
+          },
         },
-      });
+        lookup,
+      );
       if (!res.ok) {
         if (lookup && res.status === 404 && isPinNotFound(await res.json().catch(() => null))) lookup.notFound = true;
+        // Refused twice: the other field set would be refused too.
+        if (isUpstreamRefusal(res.status)) break;
         continue;
       }
       const json = await res.json();
@@ -196,6 +247,7 @@ export async function paginateResourcePins(
   maxTotal: number,
   maxPages: number = 6,
   fetchImpl: FetchLike,
+  upstream?: UpstreamStatus,
 ): Promise<CollectionPin[]> {
   const collected: CollectionPin[] = [];
   let bookmark: string | null | undefined = undefined;
@@ -223,19 +275,24 @@ export async function paginateResourcePins(
         JSON.stringify(payload),
       )}&source_url=${encodeURIComponent(sourceUrl)}`;
 
-      const res = await fetchImpl(endpoint, {
-        headers: {
-          'User-Agent': BROWSER_UA,
-          Accept: 'application/json, text/javascript, */*; q=0.01',
-          'X-Requested-With': 'XMLHttpRequest',
-          // BoardFeedResource answers 403 "Invalid Resource Request" without
-          // the board page's handler and source URL (live, 2026-10).
-          ...(resourceOptions.username
-            ? {}
-            : { 'X-Pinterest-PWS-Handler': 'www/[username]/[slug].js', 'X-Pinterest-Source-Url': sourceUrl }),
-          Referer: `https://www.pinterest.com${sourceUrl}`,
+      const res = await fetchPinterest(
+        fetchImpl,
+        endpoint,
+        {
+          headers: {
+            'User-Agent': BROWSER_UA,
+            Accept: 'application/json, text/javascript, */*; q=0.01',
+            'X-Requested-With': 'XMLHttpRequest',
+            // BoardFeedResource answers 403 "Invalid Resource Request" without
+            // the board page's handler and source URL (live, 2026-10).
+            ...(resourceOptions.username
+              ? {}
+              : { 'X-Pinterest-PWS-Handler': 'www/[username]/[slug].js', 'X-Pinterest-Source-Url': sourceUrl }),
+            Referer: `https://www.pinterest.com${sourceUrl}`,
+          },
         },
-      });
+        upstream,
+      );
 
       if (!res.ok) {
         console.warn(`Pagination ${resourceName} page ${page}: HTTP ${res.status}`);
@@ -300,7 +357,11 @@ export async function resolveAvatarUrl(url: string | null, fetchImpl: FetchLike)
 }
 
 /** Pinterest UserResource avatar as Pinterest gives it (step 2 of the avatar branch). */
-export async function fetchUserResourceAvatar(username: string, fetchImpl: FetchLike): Promise<string | null> {
+export async function fetchUserResourceAvatar(
+  username: string,
+  fetchImpl: FetchLike,
+  upstream?: UpstreamStatus,
+): Promise<string | null> {
   let profileAvatarUrl: string | null = null;
   try {
     const userPayload = {
@@ -310,14 +371,19 @@ export async function fetchUserResourceAvatar(username: string, fetchImpl: Fetch
     const userEndpoint = `https://www.pinterest.com/resource/UserResource/get/?data=${encodeURIComponent(
       JSON.stringify(userPayload),
     )}&source_url=/${username}/`;
-    const userRes = await fetchImpl(userEndpoint, {
-      headers: {
-        'User-Agent': BROWSER_UA,
-        Accept: 'application/json',
-        'X-Requested-With': 'XMLHttpRequest',
-        Referer: `https://www.pinterest.com/${username}/`,
+    const userRes = await fetchPinterest(
+      fetchImpl,
+      userEndpoint,
+      {
+        headers: {
+          'User-Agent': BROWSER_UA,
+          Accept: 'application/json',
+          'X-Requested-With': 'XMLHttpRequest',
+          Referer: `https://www.pinterest.com/${username}/`,
+        },
       },
-    });
+      upstream,
+    );
     if (userRes.ok) {
       const userJson = await userRes.json();
       const userData = userJson?.resource_response?.data;

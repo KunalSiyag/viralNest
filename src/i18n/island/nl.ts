@@ -371,9 +371,11 @@ export const ISLAND: IslandMessages = {
     collection_empty_board: 'We vonden geen openbare pins op dit bord. Misschien is het bord privé of leeg.',
     collection_empty_profile: 'We vonden geen openbare pins op dit profiel. Misschien is het profiel privé of leeg.',
     collection_unavailable: 'Pinterest gaf de pins van dit bord net niet door. Probeer het over een minuut opnieuw.',
+    upstream_unavailable: 'Pinterest reageerde net niet. Probeer het over een minuut opnieuw.',
     no_media: 'We vonden niets om te downloaden bij deze link. Controleer of de pin openbaar is.',
     access_denied: 'Toegang geweigerd.',
     origin_denied: 'De API rechtstreeks gebruiken is niet toegestaan.',
+    rate_limited: 'Te veel verzoeken vanaf je netwerk. Wacht een minuut en probeer het opnieuw.',
     server_error: 'De Pinterest-link kon niet worden verwerkt. Controleer of het een geldige openbare pin is.',
   },
 
