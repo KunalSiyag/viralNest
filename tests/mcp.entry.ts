@@ -131,7 +131,7 @@ async function modern(
   params: Record<string, unknown> = {},
   opts: { headers?: Record<string, string>; meta?: Record<string, unknown> | null; env?: Env } = {},
 ) {
-  const name = typeof params.name === 'string' ? { 'mcp-name': params.name } : {};
+  const name: Record<string, string> = typeof params.name === 'string' ? { 'mcp-name': params.name } : {};
   const body = {
     jsonrpc: '2.0',
     id: nextId++,

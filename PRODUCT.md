@@ -23,7 +23,7 @@ Accurate per-URL-type tools instead of one generic box: single pin (image / vide
 - Blog (Medium-style long-form guides) and an `llms.txt` serve discovery.
 
 ## Capabilities and Constraints
-- Astro 5 static output + React islands, Tailwind 3, deployed as a Cloudflare Worker. API routes: `/api/extract`, `/api/download`, `/api/extract-caption`, `/api/generate-seo`.
+- Astro 5 static output + React islands, Tailwind 3, deployed as a Cloudflare Worker. API routes: `/api/extract` and `/api/download`; the MCP server is at `/mcp`.
 - i18n via client-side language selector (`src/lib/i18n*`).
 - Private/secret boards and pins are out of scope.
 - SEO is the primary acquisition channel: canonical URLs (no trailing slash), JSON-LD, sitemap, RSS, IndexNow, `seo_health_check.py` runs after every build and `tests/seo-invariants.test.mjs` guards invariants.

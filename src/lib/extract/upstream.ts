@@ -2,6 +2,7 @@
 import { BROWSER_UA } from './constants';
 import { decodeHtmlEntities } from './text';
 import { avatarSizeCandidates, pickBestVideoUrl, upgradePinImageUrl } from './media';
+import { isGifUrl, isPinimgUrl } from '../pin-media';
 import type { CollectionPin, FetchLike } from './types';
 
 /**
@@ -12,6 +13,8 @@ import type { CollectionPin, FetchLike } from './types';
  */
 export interface UpstreamStatus {
   refused: boolean;
+  /** Set when a page or pin-feed call got no usable answer (network error or 5xx). */
+  failed?: boolean;
   /** Backoff before the single retry (tests pass 0). Default UPSTREAM_RETRY_DELAY_MS. */
   retryDelayMs?: number;
 }
@@ -296,6 +299,7 @@ export async function paginateResourcePins(
 
       if (!res.ok) {
         console.warn(`Pagination ${resourceName} page ${page}: HTTP ${res.status}`);
+        if (upstream && res.status >= 500) upstream.failed = true;
         break;
       }
 
@@ -323,11 +327,93 @@ export async function paginateResourcePins(
       await new Promise((r) => setTimeout(r, 350));
     } catch (e) {
       console.warn(`Pagination ${resourceName} page ${page} error:`, e);
+      if (upstream) upstream.failed = true;
       break;
     }
   }
 
   return collected;
+}
+
+/** Recent pins of a board or profile as Pinterest's public widget API (pidgets) lists them. */
+export interface PidgetCollection {
+  pins: CollectionPin[];
+  /** Board name, or the profile's display name. */
+  name: string | null;
+  /** Pins on the board or profile as Pinterest counts them. */
+  pinCount: number | null;
+  /** Profile picture at the size the pidget gives (60x60_RS), else null. */
+  avatarUrl: string | null;
+}
+
+const PATH_SEGMENT = /^(?!\.\.?$)[^/?#\\\s]+$/;
+
+/** Board or profile pidget URL on widgets.pinterest.com, null when a path segment is unusable. */
+export function pidgetCollectionUrl(username: string, boardSlug?: string): string | null {
+  if (!PATH_SEGMENT.test(username) || (boardSlug !== undefined && !PATH_SEGMENT.test(boardSlug))) return null;
+  return boardSlug
+    ? `https://widgets.pinterest.com/v3/pidgets/boards/${username}/${boardSlug}/pins/`
+    : `https://widgets.pinterest.com/v3/pidgets/users/${username}/pins/`;
+}
+
+/** A pidget pin; an animated GIF keeps its .gif file (embed.src) instead of the still. */
+function mapPidgetCollectionPin(raw: any): CollectionPin | null {
+  const pin = mapPidgetPin(raw);
+  const gif = raw?.embed?.type === 'gif' && typeof raw.embed.src === 'string' ? raw.embed.src : null;
+  if (pin && !pin.video_url && gif && isPinimgUrl(gif) && isGifUrl(gif)) return { ...pin, image_url: gif };
+  return pin;
+}
+
+/**
+ * One call to the board or profile pidget (the 403/429 retry of
+ * fetchPinterest applies). Pinterest answers with only the most recent pins
+ * (about 50). Null when the call fails or the answer is unusable.
+ */
+export async function fetchPidgetCollection(
+  username: string,
+  boardSlug: string | undefined,
+  fetchImpl: FetchLike,
+  upstream?: UpstreamStatus,
+): Promise<PidgetCollection | null> {
+  const endpoint = pidgetCollectionUrl(username, boardSlug);
+  if (!endpoint) return null;
+  try {
+    const res = await fetchPinterest(
+      fetchImpl,
+      endpoint,
+      {
+        headers: { 'User-Agent': BROWSER_UA, Accept: 'application/json', Referer: 'https://www.pinterest.com/' },
+        redirect: 'manual',
+      },
+      upstream,
+    );
+    if (!res.ok) {
+      console.warn(`Pidget ${boardSlug ? 'board' : 'user'} pins: HTTP ${res.status}`);
+      await res.body?.cancel().catch(() => {});
+      return null;
+    }
+    const data = (await res.json())?.data;
+    const rows: any[] = Array.isArray(data?.pins) ? data.pins : [];
+    const seen = new Set<string>();
+    const pins: CollectionPin[] = [];
+    for (const row of rows) {
+      const pin = mapPidgetCollectionPin(row);
+      if (pin && !seen.has(pin.pin_id)) {
+        seen.add(pin.pin_id);
+        pins.push(pin);
+      }
+    }
+    const owner = data?.user;
+    const source = boardSlug ? data?.board : owner;
+    const rawName = boardSlug ? source?.name : source?.full_name;
+    const name = typeof rawName === 'string' ? decodeHtmlEntities(rawName).trim() || null : null;
+    const pinCount = Number.isInteger(source?.pin_count) && source.pin_count >= 0 ? (source.pin_count as number) : null;
+    const avatar = typeof owner?.image_small_url === 'string' && isPinimgUrl(owner.image_small_url) ? owner.image_small_url : null;
+    return { pins, name, pinCount, avatarUrl: boardSlug ? null : avatar };
+  } catch (e) {
+    console.warn('Pidget collection error:', e);
+    return null;
+  }
 }
 
 /**

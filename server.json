@@ -7,8 +7,9 @@
   "websiteUrl": "https://pintdownload.app/pinterest-mcp-server",
   "icons": [
     {
-      "src": "https://pintdownload.app/images/logo-icon.png",
-      "mimeType": "image/png"
+      "src": "https://pintdownload.app/images/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
     }
   ],
   "remotes": [

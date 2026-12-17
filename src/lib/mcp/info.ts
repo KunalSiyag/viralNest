@@ -8,7 +8,7 @@ export const SERVER_INFO = {
   title: 'PintDownload',
   version: '1.0.0',
   websiteUrl: 'https://pintdownload.app/pinterest-mcp-server',
-  icons: [{ src: 'https://pintdownload.app/images/logo-icon.png', mimeType: 'image/png' }],
+  icons: [{ src: 'https://pintdownload.app/images/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }],
 };
 
 export const INSTRUCTIONS =

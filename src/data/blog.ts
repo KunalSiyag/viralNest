@@ -3,6 +3,7 @@
  * Author attribution: PintDownload Team
  * Posts are long-form articles with cover images.
  */
+import { BRAND } from '../lib/brand';
 import { absoluteUrl } from '../lib/urls';
 
 export type BlogCategory =
@@ -20,6 +21,8 @@ export type BlogCategory =
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Shorter <title> for a post whose title is over 65 characters (titles are never cut). */
+  seoTitle?: string;
   description: string;
   excerpt: string;
   datePublished: string; // YYYY-MM-DD
@@ -131,6 +134,7 @@ export const posts: BlogPost[] = [
   {
     slug: 'best-pinterest-downloader-reddit-community-recommendations',
     title: 'Best Pinterest Downloader in 2026: Reddit Community Recommendations & Tests',
+    seoTitle: 'Best Pinterest Downloader: Reddit Picks and Tests (2026)',
     description:
       'We tested top Pinterest downloaders recommended on Reddit r/Pinterest and r/tools. Compare video quality, bulk board ZIP downloads, safety, and no-watermark tools.',
     excerpt:
@@ -231,6 +235,7 @@ export const posts: BlogPost[] = [
   {
     slug: 'how-to-download-entire-pinterest-board-zip',
     title: 'How to Download an Entire Pinterest Board as ZIP in 2026 (Free & Fast)',
+    seoTitle: 'How to Download a Pinterest Board as a ZIP (2026)',
     description:
       'Learn how to save all images, videos, and pins from any public Pinterest board as a compressed ZIP file on iPhone, Android, Mac, or PC without logging in.',
     excerpt:
@@ -2725,6 +2730,7 @@ export const posts: BlogPost[] = [
   {
     slug: 'pinterest-downloader-what-it-is-how-it-works',
     title: "Pinterest Downloader: What It Is, How It Works, and When to Use One",
+    seoTitle: 'Pinterest Downloader: What It Is and How It Works',
     description:
       "What a Pinterest downloader does: parse public pin pages, find media streams, and save MP4/images offline. When to use pin, board, or profile tools.",
     excerpt:
@@ -2825,6 +2831,7 @@ export const posts: BlogPost[] = [
   {
     slug: 'download-pinterest-profile-full-guide',
     title: 'How to Download Full Pinterest Profiles: Export All Boards & Pins into ZIP Archives (2026)',
+    seoTitle: 'How to Download Pinterest Profile Pins as a ZIP (2026)',
     description:
       'Complete, step-by-step technical guide to downloading full Pinterest profiles. Learn how to extract user boards, download all public profile pins, and export organized ZIP archives.',
     excerpt:
@@ -2885,6 +2892,7 @@ export const posts: BlogPost[] = [
   {
     slug: 'pinterest-mp3-audio-extractor-guide',
     title: 'How to Extract MP3 Audio & Soundtracks from Pinterest Videos & Story Pins (2026)',
+    seoTitle: 'How to Extract MP3 Audio From Pinterest Videos (2026)',
     description:
       'Guide to saving the music, voiceover or sound of a Pinterest video pin as an MP3 made in your browser, and when to keep the MP4 instead.',
     excerpt:
@@ -2983,6 +2991,7 @@ export const posts: BlogPost[] = [
   {
     slug: 'download-pinterest-idea-story-pins-guide',
     title: 'How to Download Pinterest Idea Pins & Story Pins with All Video Pages (2026)',
+    seoTitle: 'How to Download Pinterest Idea Pins and Story Pins (2026)',
     description:
       'Step-by-step tutorial on downloading multi-page Pinterest Idea Pins and Story Pins into HD MP4 videos or full carousel ZIP archives.',
     excerpt:
@@ -3026,6 +3035,7 @@ export const posts: BlogPost[] = [
   {
     slug: "pinterest-seo-keyword-research-guide-2026",
     title: "Pinterest SEO Masterclass 2026: How to Find & Rank for High-Volume Keywords",
+    seoTitle: 'Pinterest SEO 2026: How to Find and Rank for Keywords',
     description: "Learn step-by-step Pinterest SEO and keyword research. Master guided search, text overlays, pin titles, board SEO, and algorithm ranking factors to explode your organic traffic.",
     excerpt: "A comprehensive 2026 guide to mastering Pinterest search intent, finding high-volume long-tail keywords, and ranking #1 in search results.",
     datePublished: "2026-07-26",
@@ -3085,6 +3095,7 @@ export const posts: BlogPost[] = [
   {
     slug: "pinterest-fashion-style-trends-guide-2026",
     title: "Pinterest Fashion & Style Trends 2026: How to Spot & Capitalize on Viral Aesthetics",
+    seoTitle: 'Pinterest Fashion Trends 2026: Spotting Viral Aesthetics',
     description: "How stylists, creators, and fashion brands use Pinterest to spot viral outfit trends, build capsule wardrobe moodboards, analyze search keywords, and curate offline style references.",
     excerpt: "Discover how to tap into viral fashion aesthetics on Pinterest, research trending style keywords, and build visual outfit moodboards.",
     datePublished: "2026-07-26",
@@ -3127,6 +3138,7 @@ export const posts: BlogPost[] = [
   {
     slug: "make-money-on-pinterest-without-website",
     title: "How to Make Money on Pinterest Without a Blog or Website (2026 Guide)",
+    seoTitle: 'Make Money on Pinterest Without a Website (2026 Guide)',
     description: "Proven methods to monetize Pinterest without paying for website hosting. Direct affiliate links, Etsy & Gumroad sales, Idea pin product tags, and Amazon storefront growth.",
     excerpt: "Learn how to turn Pinterest search traffic into passive income without building or hosting a website.",
     datePublished: "2026-07-26",
@@ -3173,6 +3185,7 @@ export const posts: BlogPost[] = [
   {
     slug: "pinterest-video-pins-strategy-guide",
     title: "Pinterest Video Pins Strategy: How to Create High-Converting Vertical Clips",
+    seoTitle: 'Pinterest Video Pins Strategy: Making Vertical Clips',
     description: "Master vertical video pins on Pinterest. Specs, optimal video length, 3-second hook tactics, sound-off captions, and repurposing TikToks/Reels without algorithm penalties.",
     excerpt: "The ultimate guide to creating short-form vertical video pins that capture attention and drive massive clicks in 2026.",
     datePublished: "2026-07-26",
@@ -3214,6 +3227,7 @@ export const posts: BlogPost[] = [
   {
     slug: "pinterest-marketing-etsy-small-business-guide",
     title: "How Small Businesses & Etsy Sellers Can Explode Sales on Pinterest",
+    seoTitle: 'Pinterest Marketing for Etsy Sellers and Small Businesses',
     description: "Actionable Pinterest marketing guide for Etsy sellers and e-commerce shops. Setup product pins, sync catalogs, leverage seasonal search intent 90 days early, and drive store traffic.",
     excerpt: "How small business owners and Etsy creators use Pinterest search intent to turn pin saves into daily shop orders.",
     datePublished: "2026-07-26",
@@ -3259,6 +3273,7 @@ export const posts: BlogPost[] = [
   {
     slug: "designing-high-converting-pinterest-pin-graphics",
     title: "Designing High-Converting Pin Graphics: Templates, Typography & Layout Rules",
+    seoTitle: 'Designing Pin Graphics: Templates, Type and Layout',
     description: "Graphic design rules for high-CTR Pinterest pins. Aspect ratio 2:3, contrast typography, visual hierarchy, split-testing pin designs, and call-to-action placement.",
     excerpt: "Learn the exact visual formulas, color rules, and headline structures that make pinners stop scrolling and click.",
     datePublished: "2026-07-26",
@@ -3299,6 +3314,7 @@ export const posts: BlogPost[] = [
   {
     slug: "pinterest-traffic-strategy-for-bloggers",
     title: "Pinterest for Bloggers: How to Drive 100,000+ Monthly Visitors to Your Blog",
+    seoTitle: 'Pinterest for Bloggers: How to Drive Traffic to Your Blog',
     description: "Complete Pinterest strategy for content creators and bloggers. Learn the fresh pin rule, automated vs manual pinning workflows, evergreen topic selection, and email list growth.",
     excerpt: "Turn Pinterest into your #1 referral traffic source with a simple, repeatable 5-step blogging workflow.",
     datePublished: "2026-07-26",
@@ -3335,6 +3351,7 @@ export const posts: BlogPost[] = [
   {
     slug: "pinterest-interior-design-home-decor-mood-boards",
     title: "Interior Design & Home Decor on Pinterest: Sourcing & Curating Client Mood Boards",
+    seoTitle: 'Home Decor Mood Boards on Pinterest for Interior Design',
     description: "How interior designers and DIY home decorators curate mood boards, analyze 2026 home trends (Japandi, Organic Modern), and download high-resolution pins for offline presentations.",
     excerpt: "A guide for designers and home enthusiasts to organize aesthetic decor concepts into client-ready visual presentations.",
     datePublished: "2026-07-26",
@@ -3370,6 +3387,7 @@ export const posts: BlogPost[] = [
   {
     slug: "pinterest-analytics-masterclass-metrics-traffic-sales",
     title: "Pinterest Analytics Masterclass: Metrics That Actually Drive Outbound Traffic & Sales",
+    seoTitle: 'Pinterest Analytics: Metrics That Drive Traffic and Sales',
     description: "Stop chasing vanity metrics. Learn how to interpret Pinterest Analytics, measure outbound click rates, track conversions in GA4, and double down on high-ROI pins.",
     excerpt: "Master the metrics that matter: how to read Pinterest data to grow real site traffic, email leads, and product sales.",
     datePublished: "2026-07-26",
@@ -3400,6 +3418,7 @@ export const posts: BlogPost[] = [
   {
     slug: "passive-income-printables-pinterest-business-guide",
     title: "How to Start a Passive Income Printables Business with Pinterest Marketing",
+    seoTitle: 'Start a Printables Business With Pinterest Marketing',
     description: "Step-by-step guide to building a printable digital products business. Niche research, Canva product creation, Etsy shop integration, and automated Pinterest traffic generation.",
     excerpt: "Create once, sell forever: how to design printable planners and templates and market them passively with Pinterest.",
     datePublished: "2026-07-26",
@@ -3432,6 +3451,7 @@ export const posts: BlogPost[] = [
   {
     slug: "viral-pinterest-swipe-file-growth-strategy",
     title: "The 6-Figure Viral Pin Swipe File Strategy: How Top Creators Reverse-Engineer Pinterest Content",
+    seoTitle: 'Pinterest Swipe File Strategy: Learn From Viral Pins',
     description: "Exposing how high-earning affiliate marketers and e-commerce brands reverse-engineer viral video pins, scrape top converting hooks, and build offline swipe files without getting shadowbanned.",
     excerpt: "Stop guessing why your pins get 12 views. Learn how top creators build offline viral swipe files, extract 3-second visual hooks, and multiply outbound clicks.",
     datePublished: "2026-07-27",
@@ -3492,6 +3512,7 @@ export const posts: BlogPost[] = [
   {
     slug: "pinterest-account-backup-shadowban-protection-guide",
     title: "The Pinterest Shadowban & Account Takedown Survival Manual: How to Backup & Protect Your Content Legacy",
+    seoTitle: 'Back Up Your Pinterest Account: Shadowban and Takedown Guide',
     description: "Don’t let an automated ban reset years of hard work. Complete guide to backing up your entire Pinterest profile, exporting secret boards as ZIPs, and securing your media assets offline.",
     excerpt: "What happens when 4 years of curated boards vanish overnight? The step-by-step crisis prevention playbook for creators, business owners, and curators.",
     datePublished: "2026-07-27",
@@ -3549,6 +3570,7 @@ export const posts: BlogPost[] = [
   {
     slug: "high-converting-pinterest-mood-boards-client-pitch-guide",
     title: "Crafting Million-Dollar Client Pitch Decks: The Offline Pinterest Mood Board Masterclass",
+    seoTitle: 'Offline Pinterest Mood Boards for Client Pitches',
     description: "How interior designers, brand strategists and creative agencies save Pinterest pins and video in the best quality available to deliver lag-free offline client presentations.",
     excerpt: "Never let spotty boardroom Wi-Fi or broken links ruin a $50k client presentation. Learn how creative directors curate and present Pinterest references offline.",
     datePublished: "2026-07-27",
@@ -3638,6 +3660,14 @@ export const INDEXABLE_BLOG_SLUGS = new Set<string>([
   'pinterest-affiliate-marketing-beginners',
   'sell-digital-products-with-pinterest',
 ]);
+
+/** The post page's <title>: the title plus " — PintDownload Blog" when that fits in 65 characters. */
+export function blogPageTitle(post: BlogPost): string {
+  const base = post.seoTitle ?? post.title;
+  const withBrand = `${base} — ${BRAND.name} Blog`;
+  if (withBrand.length > 65) return base;
+  return withBrand.length < 30 ? `${withBrand} | ${BRAND.domain}` : withBrand;
+}
 
 export function isPostIndexable(post: BlogPost | string): boolean {
   const slug = typeof post === 'string' ? post : post.slug;

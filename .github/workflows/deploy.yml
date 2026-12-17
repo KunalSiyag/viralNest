@@ -14,6 +14,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# The job only reads the repository; Cloudflare access comes from the secrets.
+permissions:
+  contents: read
+
 concurrency:
   group: deploy-production
   cancel-in-progress: false
@@ -66,7 +70,7 @@ jobs:
 
       # Same as `npm run deploy`: keep the Worker bundle out of the static assets.
       - name: Exclude Worker files from assets
-        run: node -e "require('fs').writeFileSync('dist/.assetsignore','_worker.js\n_routes.json\n')"
+        run: node -e "require('fs').writeFileSync('dist/.assetsignore','_worker.js\n_routes.json\n.i18n-routes.json\n')"
 
       # Before deploying: production is still the previous build, the baseline.
       - name: Find URLs this deploy changes

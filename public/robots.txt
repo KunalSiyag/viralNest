@@ -21,34 +21,22 @@ Disallow: /
 User-agent: Pinterestbot/1.0
 Disallow: /
 
-# Major search engines
+# Major search engines and AI / answer-engine crawlers. A crawler named in a
+# group ignores the * group, so the same Disallow lines are repeated here.
 User-agent: Googlebot
-Allow: /
-
 User-agent: Bingbot
-Allow: /
-
 User-agent: Slurp
-Allow: /
-
 User-agent: DuckDuckBot
-Allow: /
-
 User-agent: YandexBot
-Allow: /
-
-# AI / answer-engine crawlers (optional discovery)
 User-agent: GPTBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
+Disallow: /mcp
+Disallow: /embed
+Disallow: /embed/
 
 # Canonical sitemap (dynamic — no rss.xml listed as a page)
 Sitemap: https://pintdownload.app/sitemap.xml

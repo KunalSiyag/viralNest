@@ -7,6 +7,7 @@ import {
   underRateLimit,
 } from '../../lib/api-guard';
 import { BLOCKED_USER_AGENTS, extractPinterest } from '../../lib/extract';
+import { takedownLookup } from '../../lib/takedowns';
 import type { ExtractErrorCode } from '../../lib/extract/types';
 
 export const prerender = false;
@@ -38,7 +39,7 @@ function jsonResponse(body: unknown, status = 200, headers: Record<string, strin
 
 export const POST: APIRoute = async ({ request, locals }) => {
   try {
-    // 1. DMCA / Bot User-Agent Protection
+    // 1. Pinterest's own crawlers get no API (BLOCKED_USER_AGENTS)
     const ua = (request.headers.get('user-agent') || '').toLowerCase();
     if (BLOCKED_USER_AGENTS.some((bot) => ua.includes(bot))) {
       return jsonResponse({ error: 'Access denied.', code: 'access_denied' satisfies ApiExtractErrorCode }, 403);
@@ -62,7 +63,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     // 4. Extraction (src/lib/extract; shared with the MCP server)
     const body = await request.json().catch(() => ({}));
     const { url, intent } = body;
-    const outcome = await extractPinterest({ url, intent });
+    const outcome = await extractPinterest({ url, intent }, { isTakenDown: takedownLookup(runtimeEnv(locals)) });
     if (outcome.ok) return jsonResponse(outcome.body);
     return jsonResponse(
       { error: outcome.error, code: outcome.code },

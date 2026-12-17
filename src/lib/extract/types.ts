@@ -66,6 +66,13 @@ export interface BoardBody {
   username: string | null;
   pins: CollectionPin[];
   pin_count: number;
+  /**
+   * Only on the pidget fallback (Pinterest refused the full pin list): true
+   * when `pins` is just the recent pins Pinterest's widget API lists.
+   */
+  is_partial?: boolean;
+  /** Only on the pidget fallback: the board's or profile's pin count as Pinterest gives it. */
+  total_pin_count?: number;
 }
 
 export interface ProfileBody {
@@ -81,6 +88,13 @@ export interface ProfileBody {
   boards: ProfileBoard[];
   pins: CollectionPin[];
   pin_count: number;
+  /**
+   * Only on the pidget fallback (Pinterest refused the full pin list): true
+   * when `pins` is just the recent pins Pinterest's widget API lists.
+   */
+  is_partial?: boolean;
+  /** Only on the pidget fallback: the board's or profile's pin count as Pinterest gives it. */
+  total_pin_count?: number;
 }
 
 export interface AvatarBody {
@@ -121,6 +135,12 @@ export interface ExtractOptions {
   fetchImpl?: FetchLike;
   /** Backoff before retrying a refused Pinterest call (tests pass 0). Default 600 ms plus jitter. */
   upstreamRetryDelayMs?: number;
+  /**
+   * True for a pin under a takedown (src/lib/takedowns.ts, Workers KV): a link
+   * to it answers 451 'blocked' and board/profile results leave it out.
+   * Undefined: nothing is blocked.
+   */
+  isTakenDown?: (pinId: string) => Promise<boolean>;
 }
 
 export type ExtractErrorCode =
