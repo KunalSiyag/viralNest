@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRAND } from '../lib/brand';
+import { LEGAL, assertLegalFilled } from '../lib/legal';
+
+const h2 = 'text-2xl font-semibold text-ink-900 dark:text-white mt-10';
+const link = 'text-brand-600 font-semibold hover:underline';
+
+assertLegalFilled();
+---
+
+<BaseLayout
+  title={`DMCA & Copyright Takedown Policy — ${BRAND.name}`}
+  description={`How to send ${BRAND.name} a DMCA takedown notice or counter-notice, what we do when we receive one, and our policy on repeat infringers.`}
+  clean
+>
+  <div class="max-w-3xl mx-auto py-8 text-start">
+    <nav class="text-sm font-medium text-ink-500 mb-8 flex flex-wrap items-center gap-2" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-brand-600">Home</a>
+      <span class="text-ink-300" aria-hidden="true">/</span>
+      <span class="text-ink-700 dark:text-slate-300">DMCA Policy</span>
+    </nav>
+
+    <h1 class="font-display text-4xl sm:text-5xl text-ink-900 dark:text-white mb-4">DMCA &amp; Copyright Policy</h1>
+    <p class="text-sm text-ink-400 mb-8">Last updated: December 17, 2026</p>
+
+    <div class="space-y-6 text-ink-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed font-medium">
+      <p>
+        {BRAND.name} respects copyright and responds to notices of claimed infringement under the US Digital Millennium Copyright Act (DMCA), 17 U.S.C. §512. This page explains how to send a notice or a counter-notice and what happens next.
+      </p>
+
+      <h2 class={h2}>Where the files are</h2>
+      <p>
+        {BRAND.name} does not host a library of files. When someone pastes a public Pinterest link, our server looks it up on Pinterest and passes the media from Pinterest’s servers (<code>pinimg.com</code>) through our download proxy to that person. A copy of a file of 20 MB or less may stay in our hosting provider’s cache for up to 10 minutes after a download, and then expires. The original stays on Pinterest. To have it removed at the source, also report it to Pinterest through its
+        <a href="https://help.pinterest.com/en/article/copyright" class={link} rel="noopener">copyright help page</a>.
+      </p>
+
+      <h2 class={h2}>Designated agent</h2>
+      <p>Send copyright notices and counter-notices to our designated agent:</p>
+      <ul class="list-disc ps-6 space-y-2">
+        <li>Name: {LEGAL.dmcaAgentName}</li>
+        <li>Email: <a href={`mailto:${BRAND.email.dmca}`} class={link}>{BRAND.email.dmca}</a></li>
+        <li>Postal address: {LEGAL.operatorName}, {LEGAL.postalAddress}</li>
+      </ul>
+      <p>
+        Email is the fastest way to reach us. Please write in English and send one notice per rights holder.
+      </p>
+
+      <h2 class={h2}>What a notice must include</h2>
+      <p>Under 17 U.S.C. §512(c)(3)(A), your notice must include all of the following:</p>
+      <ol class="list-decimal ps-6 space-y-2">
+        <li>A physical or electronic signature of a person authorized to act for the owner of the copyright (typing your full name works as an electronic signature).</li>
+        <li>Identification of the copyrighted work you say is infringed or, if several works are covered by one notice, a representative list of them.</li>
+        <li>Identification of the material you say is infringing, with enough detail for us to find it: the full Pinterest link of each pin (for example <code class="break-all">https://www.pinterest.com/pin/123456789/</code>), board or profile.</li>
+        <li>Your contact details: name, postal address, telephone number and email address.</li>
+        <li>A statement that you have a good faith belief that use of the material in the way complained of is not authorized by the copyright owner, its agent or the law.</li>
+        <li>A statement that the information in the notice is accurate and, under penalty of perjury, that you are authorized to act on behalf of the owner of the right that is allegedly infringed.</li>
+      </ol>
+      <p>
+        If a notice is missing one of these, we may ask you to complete it before we act.
+      </p>
+
+      <h2 class={h2}>What we do</h2>
+      <ul class="list-disc ps-6 space-y-2">
+        <li>When we receive a complete notice, we promptly disable extraction of each pin you identify. After that, our website and MCP server no longer return download links for it and answer “This content has been removed upon author request.” instead.</li>
+        <li>We do not have user accounts, so there is usually no account holder for us to notify. If the person who posted the material asks us about the block, we may give them a copy of your notice, including your contact details, so they can respond.</li>
+        <li>Because the file itself stays on Pinterest, we recommend that you also report it to Pinterest, as described above.</li>
+      </ul>
+
+      <h2 class={h2}>Counter-notice</h2>
+      <p>
+        If you believe material was blocked by mistake or because it was misidentified, you can send a counter-notice to the agent above. Under 17 U.S.C. §512(g)(3), it must include:
+      </p>
+      <ol class="list-decimal ps-6 space-y-2">
+        <li>Your physical or electronic signature.</li>
+        <li>Identification of the material that was blocked and where it appeared before it was blocked (the Pinterest link).</li>
+        <li>A statement under penalty of perjury that you have a good faith belief that the material was removed or disabled as a result of mistake or misidentification.</li>
+        <li>Your name, address and telephone number, and a statement that you consent to the jurisdiction of the US Federal District Court for the judicial district where your address is (or, if your address is outside the United States, any judicial district in which we may be found), and that you will accept service of process from the person who sent the original notice or that person’s agent.</li>
+      </ol>
+      <p>
+        When we receive a complete counter-notice, we send a copy to the person who sent the original notice and tell them that we will restore access in 10 business days. We then restore access not less than 10 and not more than 14 business days after we received the counter-notice, unless that person first tells us that they have filed a court action seeking to stop the alleged infringement.
+      </p>
+
+      <h2 class={h2}>Repeat infringers</h2>
+      <p>
+        {BRAND.name} has no accounts to close, so our repeat-infringer policy works on access instead: when we learn that the same person, IP address or network repeatedly uses the service to infringe copyright, for example through repeated valid notices about their activity, we block their access to the service. We may also block access when an infringement is serious or obvious, even the first time.
+      </p>
+
+      <h2 class={h2}>False notices</h2>
+      <p>
+        Under 17 U.S.C. §512(f), anyone who knowingly and materially misrepresents that material is infringing, or that it was removed or disabled by mistake or misidentification, may be liable for damages, including costs and attorneys’ fees. Before sending a notice, consider whether the use may be allowed, for example as fair use. If you are not sure, ask a lawyer.
+      </p>
+
+      <h2 class={h2}>Other requests</h2>
+      <p>
+        For copyright questions that are not a formal notice, write to
+        <a href={`mailto:${BRAND.email.dmca}`} class={link}>{BRAND.email.dmca}</a>. For privacy requests, see the
+        <a href="/privacy-policy" class={link}>Privacy Policy</a>. Our <a href="/terms-of-service" class={link}>Terms of Service</a> set out how the service may be used.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

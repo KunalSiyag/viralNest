@@ -35,6 +35,7 @@ export const UI: UiStrings = {
     contact: 'Contact',
     privacy: 'Confidentialité',
     terms: 'Conditions',
+    dmca: 'Droits d’auteur',
     englishMarker: '(en anglais)',
     copyright: '© {year} {brand} · {domain}',
     credit: 'Créditez les créateurs quand vous réutilisez leur contenu. Service indépendant : PintDownload n’est pas affilié à Pinterest Inc.',

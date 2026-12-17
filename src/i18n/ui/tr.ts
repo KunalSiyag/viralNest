@@ -38,6 +38,7 @@ export const UI: UiStrings = {
     contact: 'İletişim',
     privacy: 'Gizlilik',
     terms: 'Kullanım koşulları',
+    dmca: 'Telif hakları',
     englishMarker: '(İngilizce)',
     copyright: '© {year} {brand} · {domain}',
     credit: 'Başkasının içeriğini yeniden paylaşırken içerik üreticisini kaynak gösterin. Bağımsız bir araçtır: PintDownload’un Pinterest Inc. ile bir bağlantısı yoktur.',

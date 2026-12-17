@@ -34,6 +34,7 @@ export const UI: UiStrings = {
     contact: 'Kontak',
     privacy: 'Privasi',
     terms: 'Ketentuan',
+    dmca: 'Hak cipta',
     englishMarker: '(bahasa Inggris)',
     copyright: '© {year} {brand} · {domain}',
     credit: 'Cantumkan nama kreatornya kalau kamu memakai ulang kontennya. Alat independen: PintDownload tidak berafiliasi dengan Pinterest Inc.',

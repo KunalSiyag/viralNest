@@ -34,6 +34,7 @@ export const UI: UiStrings = {
     contact: 'Neem contact op',
     privacy: 'Privacybeleid',
     terms: 'Voorwaarden',
+    dmca: 'Auteursrecht',
     englishMarker: '(Engels)',
     copyright: '© {year} {brand} · {domain}',
     credit: 'Hergebruik je een video of foto, vermeld dan de maker. Onafhankelijke tool: PintDownload is niet verbonden aan Pinterest Inc.',
