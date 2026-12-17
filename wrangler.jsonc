@@ -30,7 +30,12 @@
     { "name": "MCP_TOOL_LIMITER", "namespace_id": "4202", "simple": { "limit": 30, "period": 60 } },
     // All Pinterest-bound MCP tool calls in this location (protects the upstream for the website).
     // 20× the per-client tool limit: draining it takes 20 IPv4 addresses or IPv6 /48s.
-    { "name": "MCP_UPSTREAM_LIMITER", "namespace_id": "4203", "simple": { "limit": 600, "period": 60 } }
+    { "name": "MCP_UPSTREAM_LIMITER", "namespace_id": "4203", "simple": { "limit": 600, "period": 60 } },
+    // Website API, per client IP (src/lib/api-guard.ts; a missing binding allows, like MCP).
+    // POST /api/extract: a person pastes a few links a minute; batch mode sends up to 10 at once.
+    { "name": "API_EXTRACT_LIMITER", "namespace_id": "4204", "simple": { "limit": 30, "period": 60 } },
+    // GET /api/download: one board ZIP fetches up to 250 files through the proxy.
+    { "name": "API_DOWNLOAD_LIMITER", "namespace_id": "4205", "simple": { "limit": 300, "period": 60 } }
   ],
   // Astro sessions binding (app does not use sessions; required by adapter defaults).
   "kv_namespaces": [

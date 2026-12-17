@@ -119,6 +119,8 @@ export interface ExtractOptions {
   expect?: ExpectedLinkType;
   /** Injected for tests. Default calls the global fetch at call time. */
   fetchImpl?: FetchLike;
+  /** Backoff before retrying a refused Pinterest call (tests pass 0). Default 600 ms plus jitter. */
+  upstreamRetryDelayMs?: number;
 }
 
 export type ExtractErrorCode =
@@ -132,6 +134,8 @@ export type ExtractErrorCode =
   | 'collection_empty'
   /** A public board with pins whose pins Pinterest did not hand over (retryable). */
   | 'collection_unavailable'
+  /** Pinterest refused the page or its resource API (403/429) even after a retry (retryable). */
+  | 'upstream_unavailable'
   | 'no_media';
 
 export interface ExtractFailure {

@@ -372,9 +372,11 @@ export const ISLAND: IslandMessages = {
     collection_empty_board: 'Auf dieser Pinnwand wurden keine öffentlichen Pins gefunden. Vielleicht ist sie geheim oder leer.',
     collection_empty_profile: 'Auf diesem Profil wurden keine öffentlichen Pins gefunden. Vielleicht ist es privat oder leer.',
     collection_unavailable: 'Pinterest hat die Pins dieser Pinnwand gerade nicht geliefert. Versuch es in einer Minute noch einmal.',
+    upstream_unavailable: 'Pinterest hat gerade nicht geantwortet. Versuch es in einer Minute noch einmal.',
     no_media: 'Unter diesem Link wurde nichts zum Herunterladen gefunden. Prüf, ob der Pin öffentlich ist.',
     access_denied: 'Zugriff verweigert.',
     origin_denied: 'Die API darf nicht direkt verwendet werden.',
+    rate_limited: 'Zu viele Anfragen aus deinem Netzwerk. Warte eine Minute und versuch es dann noch einmal.',
     server_error: 'Der Pinterest-Link ließ sich nicht verarbeiten. Prüf, ob es ein gültiger öffentlicher Pin ist.',
   },
 

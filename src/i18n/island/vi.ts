@@ -353,9 +353,11 @@ export const ISLAND: IslandMessages = {
     collection_empty_board: 'Không tìm thấy Ghim công khai nào trong bảng này. Đây có thể là bảng bí mật hoặc bảng trống.',
     collection_empty_profile: 'Không tìm thấy Ghim công khai nào trên hồ sơ này. Hồ sơ có thể riêng tư hoặc chưa có Ghim.',
     collection_unavailable: 'Pinterest chưa gửi các Ghim của bảng này. Hãy thử lại sau một phút.',
+    upstream_unavailable: 'Pinterest chưa phản hồi lúc này. Hãy thử lại sau một phút.',
     no_media: 'Không tìm thấy file nào để tải từ link này. Hãy kiểm tra Ghim có công khai không.',
     access_denied: 'Không có quyền truy cập.',
     origin_denied: 'Không được gọi API trực tiếp.',
+    rate_limited: 'Có quá nhiều yêu cầu từ mạng của bạn. Hãy đợi một phút rồi thử lại.',
     server_error: 'Không xử lý được link Pinterest. Hãy chắc rằng đây là link của một Ghim công khai.',
   },
 

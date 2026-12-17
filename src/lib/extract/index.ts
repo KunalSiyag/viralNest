@@ -17,6 +17,8 @@ import {
 } from './classify';
 import { extractAvatar, extractCollection } from './collection';
 import { extractPinFromHtml, extractPinViaResource, pinMetaFromResource } from './pin';
+import { fetchPinterest } from './upstream';
+import type { PinLookupStatus, UpstreamStatus } from './upstream';
 import type {
   ExpectedLinkType,
   ExtractErrorCode,
@@ -55,24 +57,29 @@ function fail(
 const LEFT_PINTEREST_TEXT = 'This link leads away from Pinterest, so there is nothing to download.';
 const REMOVED_TEXT =
   'This pin was removed or made private, so there is nothing to download. Check the link opens on Pinterest.';
+export const UPSTREAM_UNAVAILABLE_TEXT = "Pinterest didn't answer just now. Please try again in a minute.";
 
 /**
  * fetch() that follows redirects itself (at most MAX_REDIRECTS) and only to
  * Pinterest hosts. null when a hop or the final URL leaves Pinterest.
- * Network errors throw, as with a plain fetch.
+ * `hops` lists every URL requested, in order. A 403/429 is retried once
+ * (fetchPinterest). Network errors throw, as with a plain fetch.
  */
 async function fetchOnPinterest(
   url: string,
   init: RequestInit,
   fetchImpl: FetchLike,
-): Promise<{ response: Response; url: string } | null> {
+  upstream?: UpstreamStatus,
+): Promise<{ response: Response; url: string; hops: string[] } | null> {
   let current = url;
+  const hops: string[] = [];
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-    const response = await fetchImpl(current, { ...init, redirect: 'manual' });
+    hops.push(current);
+    const response = await fetchPinterest(fetchImpl, current, { ...init, redirect: 'manual' }, upstream);
     const location = response.status >= 300 && response.status < 400 ? response.headers.get('location') : null;
     if (!location) {
       const finalUrl = response.url || current;
-      return isPinterestRedirectTarget(finalUrl) ? { response, url: finalUrl } : null;
+      return isPinterestRedirectTarget(finalUrl) ? { response, url: finalUrl, hops } : null;
     }
     try {
       await response.body?.cancel();
@@ -89,6 +96,47 @@ async function fetchOnPinterest(
     current = next;
   }
   return null;
+}
+
+/** Pinterest's sign-in wall (/login/?next=…), shown to anonymous visitors it is throttling. */
+export function isLoginGate(url: string): boolean {
+  try {
+    return /^\/login\/?$/i.test(new URL(url).pathname);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The pin a pin.it link was going to when Pinterest's sign-in wall got in the
+ * way: the id in /login/?next=/pin/<id>/…, else the last /pin/<id>/ hop the
+ * redirect chain passed through. Null when neither names a pin.
+ */
+export function pinIdBehindGate(finalUrl: string, hops: string[] = []): string | null {
+  try {
+    const next = new URL(finalUrl).searchParams.get('next');
+    const fromNext = next ? pinIdFromUrl(next) : null;
+    if (fromNext) return fromNext;
+  } catch {
+    // Not a URL: fall back to the hops.
+  }
+  for (let i = hops.length - 1; i >= 0; i--) {
+    const id = pinIdFromUrl(hops[i]);
+    if (id) return id;
+  }
+  return null;
+}
+
+/**
+ * True when the pin page's own data lists carousel slides or story pages
+ * (camelCase relay data or snake_case JSON). The HTML strategies only carry
+ * the cover of such a pin.
+ */
+export function htmlShowsMultiSlidePin(html: string): boolean {
+  return (
+    /"(?:carouselData|carousel_data)"\s*:\s*\{[^{}]{0,200}?"(?:carouselSlots|carousel_slots)"\s*:\s*\[\s*\{/.test(html) ||
+    /"(?:storyPinData|story_pin_data)"\s*:\s*\{[^{}]{0,400}?"pages"\s*:\s*\[\s*\{/.test(html)
+  );
 }
 
 const KIND_NOUN: Record<UrlKind, string> = {
@@ -122,6 +170,10 @@ export function wrongLinkTypeMessage(expect: ExpectedLinkType, actual: UrlKind):
 export async function extractPinterest(req: ExtractRequest, opts: ExtractOptions = {}): Promise<ExtractOutcome> {
   const fetchImpl = opts.fetchImpl ?? defaultFetch;
   const { url, intent } = req;
+  // One status for every Pinterest call in this extraction: PinResource also
+  // records "Pin not found" here (MCP uses it to tell a missing pin from one without media).
+  const upstream: PinLookupStatus = { notFound: false, refused: false, retryDelayMs: opts.upstreamRetryDelayMs };
+  const upstreamFail = () => fail(503, 'upstream_unavailable', UPSTREAM_UNAVAILABLE_TEXT);
 
   if (!url || typeof url !== 'string' || !url.trim()) {
     return fail(400, 'invalid_input', 'Please enter a valid Pinterest link.');
@@ -151,9 +203,16 @@ export async function extractPinterest(req: ExtractRequest, opts: ExtractOptions
         targetUrl,
         { method: 'GET', headers: { 'User-Agent': BROWSER_UA } },
         fetchImpl,
+        upstream,
       );
       if (!shortRes) return fail(400, 'left_pinterest', LEFT_PINTEREST_TEXT);
       targetUrl = shortRes.url;
+      // A pin.it link to a public pin can end on the sign-in wall
+      // (/login/?next=/pin/<id>/sent/…): the pin id is still in the chain.
+      if (isLoginGate(targetUrl)) {
+        const gatedPinId = pinIdBehindGate(targetUrl, shortRes.hops);
+        if (gatedPinId) targetUrl = `https://www.pinterest.com/pin/${gatedPinId}/`;
+      }
     } catch (e) {
       console.warn('Shortlink resolution warning:', e);
     }
@@ -174,9 +233,15 @@ export async function extractPinterest(req: ExtractRequest, opts: ExtractOptions
         },
       },
       fetchImpl,
+      upstream,
     );
     if (!page) return fail(400, 'left_pinterest', LEFT_PINTEREST_TEXT);
-    if (page.response.ok) {
+    if (page.response.ok && isLoginGate(page.url) && !isLoginGate(targetUrl)) {
+      // Pinterest put its sign-in wall in front of the page: keep the link,
+      // use no HTML, and count it as a refusal.
+      upstream.refused = true;
+      await page.response.body?.cancel().catch(() => {});
+    } else if (page.response.ok) {
       html = await page.response.text();
       targetUrl = page.url;
     }
@@ -197,7 +262,7 @@ export async function extractPinterest(req: ExtractRequest, opts: ExtractOptions
     }
   })();
   if (landedOnError || (isShortLink && classified.kind === 'other')) {
-    return fail(404, 'removed_or_private', REMOVED_TEXT);
+    return upstream.refused ? upstreamFail() : fail(404, 'removed_or_private', REMOVED_TEXT);
   }
 
   // MCP only: stop before any PinResource / pidget / pagination work.
@@ -213,8 +278,9 @@ export async function extractPinterest(req: ExtractRequest, opts: ExtractOptions
 
   // ── Avatar-only intent (profile-picture downloader) ──────────────
   if (intent === 'avatar' && (classified.kind === 'profile' || classified.kind === 'board')) {
-    const body = await extractAvatar(html, { ...classified, kind: classified.kind }, fetchImpl);
+    const body = await extractAvatar(html, { ...classified, kind: classified.kind }, fetchImpl, upstream);
     if (!body) {
+      if (upstream.refused) return upstreamFail();
       return fail(
         400,
         'avatar_not_found',
@@ -226,12 +292,11 @@ export async function extractPinterest(req: ExtractRequest, opts: ExtractOptions
 
   // ── Single pin via PinResource (carousel + story slides) ─────────────
   // Prefer this over HTML: pidgets/og only return the cover image.
-  // PinResource answering "Pin not found" (MCP uses it to tell a missing pin from one without media).
-  const pinLookup = { notFound: false };
-  if (classified.kind === 'pin' || targetUrl.includes('/pin/')) {
+  const isPinLink = classified.kind === 'pin' || targetUrl.includes('/pin/');
+  if (isPinLink) {
     const pinId = pinIdFromUrl(targetUrl);
     if (pinId) {
-      const fromResource = await extractPinViaResource(pinId, html, fetchImpl, pinLookup);
+      const fromResource = await extractPinViaResource(pinId, html, fetchImpl, upstream);
       if (fromResource) {
         const { creator, externalLink } = pinMetaFromResource(fromResource.data);
         return {
@@ -256,8 +321,10 @@ export async function extractPinterest(req: ExtractRequest, opts: ExtractOptions
       cap,
       fetchImpl,
       defaultCap,
+      upstream,
     );
     if ('error' in result) {
+      if (upstream.refused) return upstreamFail();
       return result.unavailable
         ? fail(503, 'collection_unavailable', result.error)
         : fail(400, 'collection_empty', result.error);
@@ -270,13 +337,20 @@ export async function extractPinterest(req: ExtractRequest, opts: ExtractOptions
   // ── Single pin extraction (HTML strategies 1–4) ──────────────────────
   const body = await extractPinFromHtml(html, targetUrl, fetchImpl);
   if (!body) {
+    if (upstream.refused) return upstreamFail();
     // MCP only, so the /api/extract body stays as it was.
-    if (opts.expect && pinLookup.notFound) return fail(404, 'removed_or_private', REMOVED_TEXT);
+    if (opts.expect && upstream.notFound) return fail(404, 'removed_or_private', REMOVED_TEXT);
     return fail(
       400,
       'no_media',
       'Could not find downloadable media for this link. Please check if the Pin is public.',
     );
+  }
+  // PinResource refused, so this body came from the HTML strategies, which
+  // carry only the cover of a carousel or story pin. Say "try again" instead
+  // of handing out one slide; with no page HTML either, nothing can tell.
+  if (upstream.refused && isPinLink && (!html || (body.media_count <= 1 && htmlShowsMultiSlidePin(html)))) {
+    return upstreamFail();
   }
   return {
     ok: true,

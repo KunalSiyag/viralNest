@@ -379,9 +379,11 @@ export const ISLAND: IslandMessages = {
     collection_empty_board: 'Non troviamo Pin pubblici in questa bacheca. Potrebbe essere segreta o vuota.',
     collection_empty_profile: 'Non troviamo Pin pubblici in questo profilo. Potrebbe essere privato o vuoto.',
     collection_unavailable: 'Pinterest non ha inviato i Pin di questa bacheca in questo momento. Riprova tra un minuto.',
+    upstream_unavailable: 'Pinterest non ha risposto in questo momento. Riprova tra un minuto.',
     no_media: 'Non troviamo niente da scaricare in questo link. Controlla che il Pin sia pubblico.',
     access_denied: 'Accesso negato.',
     origin_denied: 'L’uso diretto dell’API non è consentito.',
+    rate_limited: 'Troppe richieste dalla tua rete. Aspetta un minuto e riprova.',
     server_error: 'Non riusciamo a elaborare il link di Pinterest. Controlla che sia un Pin pubblico valido.',
   },
 

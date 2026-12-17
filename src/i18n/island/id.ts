@@ -352,9 +352,11 @@ export const ISLAND: IslandMessages = {
     collection_empty_board: 'Tidak ada Pin publik di papan ini. Mungkin papannya privat atau kosong.',
     collection_empty_profile: 'Tidak ada Pin publik di profil ini. Mungkin profilnya privat atau kosong.',
     collection_unavailable: 'Pinterest belum mengirim Pin dari papan ini. Coba lagi dalam semenit.',
+    upstream_unavailable: 'Pinterest belum merespons saat ini. Coba lagi dalam semenit.',
     no_media: 'Tidak ada file yang bisa diunduh dari tautan ini. Pastikan Pin-nya publik.',
     access_denied: 'Akses ditolak.',
     origin_denied: 'API ini tidak boleh dipakai langsung.',
+    rate_limited: 'Terlalu banyak permintaan dari jaringan kamu. Tunggu semenit, lalu coba lagi.',
     server_error: 'Tautan Pinterest gagal diproses. Pastikan itu tautan Pin publik yang valid.',
   },
 
