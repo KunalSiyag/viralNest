@@ -114,7 +114,7 @@ export async function handleMcpRequest(request: Request, env: Record<string, unk
     );
   }
 
-  // Same DMCA / brand-protection bot list as /api/extract.
+  // Same user-agent block list as /api/extract (Pinterest's crawlers).
   const ua = (request.headers.get('user-agent') || '').toLowerCase();
   if (BLOCKED_USER_AGENTS.some((bot) => ua.includes(bot))) {
     return finalize(jsonRpcError(403, ACCESS_DENIED_CODE, 'Access denied.'), null);

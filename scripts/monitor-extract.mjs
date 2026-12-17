@@ -71,6 +71,14 @@ function firstPin(body) {
   return { url: pin.image_url, kind: 'image', facts: `${pins.length} pins` };
 }
 
+/** A board or profile served by the widget API fallback passes, with a warning: Pinterest refused the full list. */
+function collectionPin(body) {
+  const file = firstPin(body);
+  if (!body.is_partial) return file;
+  const total = Number.isInteger(body.total_pin_count) ? ` of ${body.total_pin_count}` : '';
+  return { ...file, warning: `Pinterest refused the full pin list; the widget API fallback listed ${body.pins.length}${total} pins` };
+}
+
 /**
  * pick(body) checks the /api/extract body and returns the file to download:
  * its URL, the kind of file expected (image, gif or video) and a short note.
@@ -118,14 +126,14 @@ const CHECKS = [
     name: 'board',
     pick(body) {
       need(body.is_board === true, 'not a board result');
-      return firstPin(body);
+      return collectionPin(body);
     },
   },
   {
     name: 'profile',
     pick(body) {
       need(body.is_profile === true && body.is_board === false, 'not a profile result');
-      return firstPin(body);
+      return collectionPin(body);
     },
   },
   {
@@ -326,6 +334,7 @@ async function runCheck(check, attempt) {
     const body = await extract(check, result);
     const file = check.pick(body);
     result.facts = file.facts;
+    result.warning = file.warning;
     result.file = file.url;
     await download(check, file, result);
     result.ok = true;
@@ -341,6 +350,7 @@ function printResult(r) {
   const steps = [r.extract && `extract ${r.extract}`, r.download && `download ${r.download}`].filter(Boolean).join(' | ');
   console.log(`${status}  ${r.name.padEnd(8)} ${r.attempt > 1 ? '(retry) ' : ''}${steps}`.trimEnd());
   if (r.facts) console.log(`      ${''.padEnd(8)} ${r.facts}`);
+  if (r.warning) console.log(`      ${''.padEnd(8)} warning: ${r.warning}`);
   if (r.error) console.log(`      ${''.padEnd(8)} error: ${r.error}`);
   console.log(`      ${''.padEnd(8)} link: ${r.link}`);
   if (r.file) console.log(`      ${''.padEnd(8)} file: ${r.file}`);
@@ -369,8 +379,10 @@ function writeSummary(results, elapsedMs) {
     '| Check | Result | Extract | Download | Detail |',
     '| --- | --- | --- | --- | --- |',
     ...results.map((r) => {
-      const result = r.ok ? (r.firstError ? 'PASS on retry' : 'PASS') : 'FAIL';
-      const detail = r.ok ? [r.facts, r.firstError && `first try: ${r.firstError}`].filter(Boolean).join('; ') : r.error;
+      const result = r.ok ? `${r.firstError ? 'PASS on retry' : 'PASS'}${r.warning ? ' (partial)' : ''}` : 'FAIL';
+      const detail = r.ok
+        ? [r.facts, r.warning, r.firstError && `first try: ${r.firstError}`].filter(Boolean).join('; ')
+        : r.error;
       return `| [${r.name}](${r.link}) | ${result} | ${cell(r.extract)} | ${cell(r.download)} | ${cell(detail)} |`;
     }),
     '',
@@ -410,6 +422,7 @@ async function main() {
   for (const r of results) {
     if (!r.ok) annotate('error', `${r.name} check failed`, `${r.error} (${r.link})`);
     else if (r.firstError) annotate('warning', `${r.name} check passed on retry`, `First try: ${r.firstError} (${r.link})`);
+    if (r.ok && r.warning) annotate('warning', `${r.name} check passed on the fallback`, `${r.warning} (${r.link})`);
   }
   writeSummary(results, Date.now() - started);
   console.log(

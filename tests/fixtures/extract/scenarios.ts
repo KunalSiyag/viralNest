@@ -23,7 +23,7 @@
  *     public board whose pins never arrive (collection_unavailable, 503).
  */
 
-export type RouteResult = Response | Promise<Response> | null | undefined;
+export type RouteResult = Response | Promise<Response | null | undefined> | null | undefined;
 export type Route = (url: string, init?: RequestInit) => RouteResult;
 
 export interface Scenario {

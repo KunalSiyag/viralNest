@@ -1,7 +1,13 @@
 /** Board / profile collection and profile-picture extraction (moved from /api/extract). */
 import { metaContent } from './text';
 import { extractAvatarFromHtml, isPinimgAvatarUrl } from './media';
-import { fetchUserResourceAvatar, hydrateCollectionPins, paginateResourcePins, resolveAvatarUrl } from './upstream';
+import {
+  fetchPidgetCollection,
+  fetchUserResourceAvatar,
+  hydrateCollectionPins,
+  paginateResourcePins,
+  resolveAvatarUrl,
+} from './upstream';
 import type { UpstreamStatus } from './upstream';
 import type { AvatarBody, BoardBody, FetchLike, ProfileBody } from './types';
 
@@ -260,6 +266,75 @@ export async function extractCollection(
 
 export const COLLECTION_UNAVAILABLE_TEXT =
   'Pinterest did not send the pins of this board just now. Try again in a minute.';
+
+/** Profile avatar from the page, else the pidget's (60x60_RS, a size every avatar also has at 280x280_RS). */
+function profileAvatarCandidate(html: string, username: string | undefined, pidgetAvatar: string | null): string | null {
+  const fromHtml = html ? extractAvatarFromHtml(html, username) : null;
+  if (fromHtml) return fromHtml;
+  const ogImage = html ? metaContent(html, 'og:image') || metaContent(html, 'twitter:image') : null;
+  if (ogImage && isPinimgAvatarUrl(ogImage)) return ogImage;
+  return pidgetAvatar ? pidgetAvatar.replace(/\/(?:30x30|60x60|75x75)_RS\//, '/280x280_RS/') : null;
+}
+
+/**
+ * Fallback for a board or profile whose page or pin feed Pinterest refused
+ * (or failed to send): the recent pins its public widget API lists, in one
+ * call. The body is marked `is_partial` unless the pidget listed every pin,
+ * with `total_pin_count` when Pinterest gives one. `html` may be empty.
+ * Null when the pidget is refused, fails or lists no pins.
+ */
+export async function extractCollectionFromPidget(
+  html: string,
+  targetUrl: string,
+  classified: Classified,
+  cap: number,
+  fetchImpl: FetchLike,
+  upstream?: UpstreamStatus,
+): Promise<{ kind: 'board'; body: BoardBody } | { kind: 'profile'; body: ProfileBody } | null> {
+  const { username, boardSlug } = classified;
+  if (!username || (classified.kind === 'board' && !boardSlug)) return null;
+  const found = await fetchPidgetCollection(username, classified.kind === 'board' ? boardSlug : undefined, fetchImpl, upstream);
+  if (!found || found.pins.length === 0) return null;
+
+  const pins = found.pins.slice(0, cap);
+  const title = found.name || collectionTitleFromHtml(html, classified.kind, username, boardSlug);
+  const partial = {
+    is_partial: found.pinCount == null || found.pins.length < found.pinCount,
+    ...(found.pinCount == null ? {} : { total_pin_count: found.pinCount }),
+  };
+
+  if (classified.kind === 'board') {
+    const body: BoardBody = {
+      platform: 'pinterest',
+      is_board: true,
+      is_profile: false,
+      board_title: title,
+      board_url: targetUrl,
+      username,
+      pins,
+      pin_count: pins.length,
+      ...partial,
+    };
+    return { kind: 'board', body };
+  }
+
+  const body: ProfileBody = {
+    platform: 'pinterest',
+    is_board: false,
+    is_profile: true,
+    profile_title: title,
+    profile_url: targetUrl,
+    profile_avatar_url: await resolveAvatarUrl(profileAvatarCandidate(html, username, found.avatarUrl), fetchImpl),
+    username,
+    board_title: title,
+    board_url: targetUrl,
+    boards: html ? extractBoardsFromReduxState(html) : [],
+    pins,
+    pin_count: pins.length,
+    ...partial,
+  };
+  return { kind: 'profile', body };
+}
 
 /**
  * Avatar-only intent (profile-picture downloader). Null when no avatar is found.

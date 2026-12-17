@@ -7,7 +7,14 @@
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { POST as extractRoute, RATE_LIMITED_TEXT } from '../src/pages/api/extract';
-import { GET as downloadRoute, EDGE_CACHE_MAX_BYTES, MAX_UPSTREAM_FETCHES } from '../src/pages/api/download';
+import {
+  GET as downloadRoute,
+  EDGE_CACHE_MAX_BYTES,
+  MAX_MEDIA_REDIRECTS,
+  MAX_UPSTREAM_FETCHES,
+  isProxyableUrl,
+  servedContentType,
+} from '../src/pages/api/download';
 import { isSameSiteRequest, isSiteRequest, isSiteUrl } from '../src/lib/api-guard';
 import { UPSTREAM_UNAVAILABLE_TEXT, extractPinterest, htmlShowsMultiSlidePin, isLoginGate, pinIdBehindGate } from '../src/lib/extract';
 import { EN_ISLAND } from '../src/i18n/island/en';
@@ -337,6 +344,91 @@ describe('SEC-02 /api/download', () => {
     const big = await callDownload(downloadRequest({ url: img('1200x', 10) }), { caches: cache });
     assert.equal(big.response.status, 200);
     assert.equal(cache.puts.length, 0);
+  });
+});
+
+// ── SEC-06/07: media files only, from Pinterest's CDN only ──────────────────
+
+describe('SEC-06/07 /api/download serves media files only', () => {
+  const redirect = (location: string) => new Response(null, { status: 302, headers: { location } });
+
+  it('serves the image and video types and refuses anything that can run script', () => {
+    const file = img('1200x', 20);
+    assert.equal(servedContentType('image/jpeg', file), 'image/jpeg');
+    assert.equal(servedContentType('image/jpg', file), 'image/jpeg');
+    assert.equal(servedContentType('IMAGE/WEBP', file), 'image/webp');
+    assert.equal(servedContentType('video/mp4; codecs="avc1.64001F"', file), 'video/mp4');
+    for (const type of ['image/svg+xml', 'text/html', 'text/html; charset=utf-8', 'application/xml', 'text/plain', 'application/javascript']) {
+      assert.equal(servedContentType(type, file), null, type);
+    }
+  });
+
+  it('reads a missing or generic binary type from the file extension, never as SVG or HTML', () => {
+    assert.equal(servedContentType(null, 'https://i.pinimg.com/originals/aa/bb/cc/x.gif'), 'image/gif');
+    assert.equal(servedContentType('application/octet-stream', 'https://v1.pinimg.com/videos/mc/720p/aa/bb/cc/x.mp4?t=1'), 'video/mp4');
+    assert.equal(servedContentType('application/octet-stream', 'https://i.pinimg.com/originals/aa/bb/cc/x.svg'), null);
+    assert.equal(servedContentType('', 'https://i.pinimg.com/originals/aa/bb/cc/x.html'), null);
+    assert.equal(servedContentType(null, 'https://i.pinimg.com/originals/aa/bb/cc/x'), null);
+  });
+
+  it('fetches only https URLs on pinimg.com', () => {
+    assert.equal(isProxyableUrl(img('1200x', 21)), true);
+    assert.equal(isProxyableUrl(img('1200x', 21).replace('https:', 'http:')), false);
+    assert.equal(isProxyableUrl('https://i.pinimg.com.example.com/x.jpg'), false);
+    assert.equal(isProxyableUrl('https://example.com/i.pinimg.com/x.jpg'), false);
+  });
+
+  it('refuses an SVG or HTML answer from the CDN', async () => {
+    const file = img('1200x', 22);
+    for (const type of ['image/svg+xml', 'text/html; charset=utf-8']) {
+      cdn((url) => (url === file ? new Response('<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>', { headers: { 'content-type': type } }) : null));
+      const { response, bytes } = await callDownload(downloadRequest({ url: file, filename: 'a.jpg' }));
+      assert.equal(response.status, 400, type);
+      assert.match(response.headers.get('content-type')!, /^text\/plain/);
+      assert.doesNotMatch(new TextDecoder().decode(bytes), /svg/);
+    }
+  });
+
+  it('sends nosniff and a sandbox CSP with media and with errors', async () => {
+    const file = img('1200x', 23);
+    cdn((url) => (url === file ? jpeg(10) : null));
+    const served = await callDownload(downloadRequest({ url: file, filename: 'a.jpg' }));
+    const refused = await callDownload(downloadRequest({ url: 'https://example.com/a.jpg' }));
+    assert.equal(served.response.status, 200);
+    assert.equal(refused.response.status, 400);
+    for (const { response } of [served, refused]) {
+      assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+      assert.equal(response.headers.get('content-security-policy'), "default-src 'none'; sandbox");
+    }
+  });
+
+  it('follows a redirect to another pinimg.com file', async () => {
+    const file = img('1200x', 24);
+    const moved = 'https://v1.pinimg.com/moved/aa/bb/cc/24.jpg';
+    const calls = cdn((url) => (url === file ? redirect(moved) : url === moved ? jpeg(12) : null));
+    const { response, bytes } = await callDownload(downloadRequest({ url: file, filename: 'a.jpg' }));
+    assert.equal(response.status, 200);
+    assert.equal(bytes.length, 12);
+    assert.ok(calls.some((c) => c.url === moved), 'the redirect target was fetched');
+  });
+
+  it('never follows a redirect off https pinimg.com', async () => {
+    const file = img('1200x', 25);
+    for (const target of ['https://example.com/25.jpg', 'http://i.pinimg.com/1200x/aa/bb/cc/25.jpg', 'javascript:alert(1)']) {
+      const calls = cdn((url) => (url === file ? redirect(target) : url === target ? jpeg(12) : null));
+      const { response } = await callDownload(downloadRequest({ url: file, filename: 'a.jpg' }));
+      assert.equal(response.status, 400, target);
+      assert.ok(!calls.some((c) => c.url === target), `fetched ${target}`);
+    }
+  });
+
+  it(`gives up after ${MAX_MEDIA_REDIRECTS} redirects, within the fetch budget`, async () => {
+    const calls = cdn((url) => redirect(`https://i.pinimg.com/hop${Number(url.match(/hop(\d+)/)?.[1] ?? 0) + 1}.jpg`));
+    const { response } = await callDownload(downloadRequest({ url: img('1200x', 26), filename: 'a.jpg' }));
+    assert.equal(response.status, 400);
+    assert.ok(calls.length <= MAX_UPSTREAM_FETCHES, `${calls.length} upstream fetches`);
+    assert.ok(calls.some((c) => c.url.endsWith(`/hop${MAX_MEDIA_REDIRECTS}.jpg`)));
+    assert.ok(!calls.some((c) => c.url.endsWith(`/hop${MAX_MEDIA_REDIRECTS + 1}.jpg`)), 'followed one redirect too many');
   });
 });
 

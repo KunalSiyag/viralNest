@@ -13,13 +13,10 @@ interface Props {
 
 const { ui, locale = 'en' } = Astro.props;
 
-const enBookmarkletCode = `javascript:(function(){var u=location.href;if(u.indexOf('pinterest.com')===-1&&u.indexOf('pin.it')===-1){alert('Please open a Pinterest page first!');return;}window.open('https://pintdownload.app/?url='+encodeURIComponent(u)+'&auto=true','_blank');})();`;
-/** Localized: opens the locale home and accepts every Pinterest country domain (pinterest.de, tr.pinterest.com …). */
+/** Opens the locale home and accepts every Pinterest country domain (pinterest.de, pinterest.co.uk, tr.pinterest.com …). */
 const jsString = (v: string) => JSON.stringify(v).replace(/</g, '\\u003c');
-const localizedBookmarkletCode = ui
-  ? `javascript:(function(){var h=location.hostname;if(!/(^|\\.)pinterest\\.[a-z.]+$/.test(h)&&h!=='pin.it'){alert(${jsString(ui.bookmarklet.notPinterest)});return;}window.open('https://pintdownload.app${localeHome(locale)}?url='+encodeURIComponent(location.href)+'&auto=true','_blank');})();`
-  : '';
-const bookmarkletCode = ui ? localizedBookmarkletCode : enBookmarkletCode;
+const notPinterest = ui ? ui.bookmarklet.notPinterest : 'Please open a Pinterest page first!';
+const bookmarkletCode = `javascript:(function(){var h=location.hostname;if(!/(^|\\.)pinterest\\.[a-z.]+$/.test(h)&&h!=='pin.it'){alert(${jsString(notPinterest)});return;}window.open('https://pintdownload.app${localeHome(locale)}?url='+encodeURIComponent(location.href)+'&auto=true','_blank');})();`;
 const kbd = (html: string) =>
   html
     .replace(/<code dir="ltr" translate="no">/g, '<kbd class="px-1.5 py-0.5 rounded bg-white/10 font-semibold text-white" dir="ltr">')

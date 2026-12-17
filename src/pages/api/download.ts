@@ -6,12 +6,7 @@ import {
   runtimeEnv,
   underRateLimit,
 } from '../../lib/api-guard';
-import {
-  isGifUrl,
-  isMediaContentType,
-  isPinimgUrl,
-  pinMediaCandidates,
-} from '../../lib/pin-media';
+import { isPinimgUrl, pinMediaCandidates } from '../../lib/pin-media';
 
 export const prerender = false;
 
@@ -46,20 +41,64 @@ const BODY_IDLE_TIMEOUT_MS = 20000;
  */
 export const MAX_CANDIDATES = 8;
 export const MAX_UPSTREAM_FETCHES = 10;
+/** Redirects followed per upstream fetch; every hop must stay on https *.pinimg.com. */
+export const MAX_MEDIA_REDIRECTS = 3;
 /** Successful full downloads stay in the edge cache this long. */
 export const EDGE_CACHE_SECONDS = 600;
 /** Bigger files are streamed but not cached: the cache copy is held while the client reads. */
 export const EDGE_CACHE_MAX_BYTES = 20 * 1024 * 1024;
 
 /**
- * On every answer: never stored by browsers or shared caches, and never
- * rendered inside another site's page (<img> and <video> ignore
- * Content-Disposition, so this is what stops hotlinking).
+ * On every answer: never stored by browsers or shared caches, never rendered
+ * inside another site's page (<img> and <video> ignore Content-Disposition,
+ * so this is what stops hotlinking), and never sniffed or run as a document
+ * on this origin when opened on its own.
  */
 const BASE_HEADERS: Record<string, string> = {
   'Cache-Control': 'no-store',
   'Cross-Origin-Resource-Policy': 'same-site',
+  'X-Content-Type-Options': 'nosniff',
+  'Content-Security-Policy': "default-src 'none'; sandbox",
 };
+
+/** The only types the proxy serves: no SVG, HTML or anything else that can run script. */
+const SERVED_TYPES: Record<string, string> = {
+  'image/jpeg': 'image/jpeg',
+  'image/jpg': 'image/jpeg',
+  'image/png': 'image/png',
+  'image/gif': 'image/gif',
+  'image/webp': 'image/webp',
+  'video/mp4': 'video/mp4',
+  'video/webm': 'video/webm',
+};
+
+const TYPE_BY_EXTENSION: Record<string, string> = {
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  gif: 'image/gif',
+  webp: 'image/webp',
+  mp4: 'video/mp4',
+  webm: 'video/webm',
+};
+
+/** An https URL on Pinterest's CDN: the only thing the proxy fetches, redirects included. */
+export function isProxyableUrl(url: string): boolean {
+  return /^https:\/\//i.test(url) && isPinimgUrl(url);
+}
+
+/**
+ * The Content-Type to serve for an upstream answer, or null when it is not an
+ * allowed media file. A missing or generic binary type is read from the URL's
+ * extension; any other type (SVG, HTML, text…) is refused.
+ */
+export function servedContentType(contentType: string | null, url: string): string | null {
+  const type = (contentType || '').toLowerCase().split(';')[0].trim();
+  if (SERVED_TYPES[type]) return SERVED_TYPES[type];
+  if (type && type !== 'application/octet-stream' && type !== 'binary/octet-stream') return null;
+  const ext = url.split(/[?#]/)[0].match(/\.([a-z0-9]{2,5})$/i)?.[1]?.toLowerCase();
+  return (ext && TYPE_BY_EXTENSION[ext]) || null;
+}
 
 function textResponse(body: string, status: number, extra: Record<string, string> = {}): Response {
   return new Response(body, {
@@ -87,15 +126,6 @@ export function mediaCacheKey(requestUrl: URL, mediaUrl: string): string {
   return `${requestUrl.origin}/__media-cache/?url=${encodeURIComponent(mediaUrl)}`;
 }
 
-function fallbackType(url: string): string {
-  if (/\.mp4(\?|$)/i.test(url)) return 'video/mp4';
-  if (/\.webm(\?|$)/i.test(url)) return 'video/webm';
-  if (/\.gif(\?|$)/i.test(url)) return 'image/gif';
-  if (/\.png(\?|$)/i.test(url)) return 'image/png';
-  if (/\.webp(\?|$)/i.test(url)) return 'image/webp';
-  return 'image/jpeg';
-}
-
 function safeFilename(name: string): string {
   const cleaned = name.replace(/[/\\?%*:|"<>]/g, '_').replace(/\s+/g, '_').trim();
   return cleaned.slice(0, 120) || 'pinterest_download';
@@ -104,39 +134,60 @@ function safeFilename(name: string): string {
 /** Upstream fetches left for this download (MAX_UPSTREAM_FETCHES). */
 type FetchBudget = { left: number };
 
+/** An upstream answer the proxy may serve, with the Content-Type it gets. */
+type MediaAnswer = { res: Response; type: string };
+
+/**
+ * fetch() that follows at most MAX_MEDIA_REDIRECTS redirects itself, each to
+ * an https *.pinimg.com URL (a redirect anywhere else ends the attempt), and
+ * counts every request against the download's budget. Null when it gives up.
+ */
+async function fetchOnPinimg(
+  url: string,
+  init: RequestInit,
+  budget: FetchBudget,
+): Promise<{ res: Response; url: string } | null> {
+  let current = url;
+  for (let hop = 0; hop <= MAX_MEDIA_REDIRECTS; hop++) {
+    if (budget.left <= 0) return null;
+    budget.left--;
+    const res = await fetch(current, { ...init, redirect: 'manual' });
+    const location = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
+    if (!location) return { res, url: current };
+    await res.body?.cancel().catch(() => {});
+    let next: string;
+    try {
+      next = new URL(location, current).toString();
+    } catch {
+      return null;
+    }
+    if (!isProxyableUrl(next)) return null;
+    current = next;
+  }
+  return null;
+}
+
 async function fetchMedia(
   url: string,
   signal: AbortSignal,
   range: string | null | undefined,
   budget: FetchBudget,
-): Promise<Response | null> {
+): Promise<MediaAnswer | null> {
   for (const base of FETCH_ATTEMPTS) {
     if (signal.aborted || budget.left <= 0) return null;
-    budget.left--;
     try {
       const headers: Record<string, string> = { ...base };
       if (range) headers.Range = range;
-      const res = await fetch(url, { headers, redirect: 'follow', signal });
+      const answer = await fetchOnPinimg(url, { headers, signal }, budget);
+      if (!answer) continue;
+      const { res } = answer;
       // 200 full body or 206 partial — both are usable media.
-      if (!(res.ok || res.status === 206) || !res.body) {
-        try {
-          await res.body?.cancel();
-        } catch {
-          /* ignore */
-        }
+      const type = res.ok || res.status === 206 ? servedContentType(res.headers.get('content-type'), answer.url) : null;
+      if (!type || !res.body) {
+        await res.body?.cancel().catch(() => {});
         continue;
       }
-      const contentType = res.headers.get('content-type');
-      const looksLikeFile = /\.(mp4|webm|gif|jpe?g|png|webp)(\?|$)/i.test(url);
-      if (!isMediaContentType(contentType) && !(looksLikeFile && !contentType)) {
-        try {
-          await res.body.cancel();
-        } catch {
-          /* ignore */
-        }
-        continue;
-      }
-      return res;
+      return { res, type };
     } catch {
       continue;
     }
@@ -154,7 +205,7 @@ async function fetchFirstWorking(
   urls: string[],
   range: string | null | undefined,
   budget: FetchBudget,
-): Promise<{ res: Response; url: string } | null> {
+): Promise<{ res: Response; url: string; type: string } | null> {
   for (let i = 0; i < urls.length && budget.left > 0; i += PROBE_BATCH) {
     const batch = urls.slice(i, i + PROBE_BATCH);
     const controllers = batch.map(() => new AbortController());
@@ -166,16 +217,16 @@ async function fetchFirstWorking(
     );
     try {
       for (let idx = 0; idx < batch.length; idx++) {
-        const res = await attempts[idx];
-        if (!res) continue;
+        const answer = await attempts[idx];
+        if (!answer) continue;
         controllers.forEach((c, other) => {
           if (other !== idx) c.abort();
         });
         attempts.forEach((pending, other) => {
           if (other === idx) return;
-          pending.then((r) => r?.body?.cancel().catch(() => {})).catch(() => {});
+          pending.then((r) => r?.res.body?.cancel().catch(() => {})).catch(() => {});
         });
-        return { res, url: batch[idx] };
+        return { res: answer.res, url: batch[idx], type: answer.type };
       }
     } finally {
       timers.forEach(clearTimeout);
@@ -222,8 +273,7 @@ function withIdleTimeout(
 }
 
 /** Response headers for a media body (from the CDN or the edge cache). */
-function mediaHeaders(source: Response, usedUrl: string, disposition: string, cacheState: 'HIT' | 'MISS'): Headers {
-  const contentType = source.headers.get('content-type') || fallbackType(usedUrl);
+function mediaHeaders(source: Response, contentType: string, disposition: string, cacheState: 'HIT' | 'MISS'): Headers {
   const headers = new Headers(BASE_HEADERS);
   headers.set('Content-Type', contentType);
   headers.set('Content-Disposition', disposition);
@@ -232,9 +282,6 @@ function mediaHeaders(source: Response, usedUrl: string, disposition: string, ca
   if (contentLength) headers.set('Content-Length', contentLength);
   const contentRange = source.headers.get('content-range');
   if (contentRange) headers.set('Content-Range', contentRange);
-  if (isGifUrl(usedUrl) || contentType.includes('gif')) {
-    headers.set('X-Content-Type-Options', 'nosniff');
-  }
   headers.set('X-Media-Cache', cacheState);
   return headers;
 }
@@ -253,7 +300,7 @@ export const GET: APIRoute = async ({ request, locals }) => {
       return textResponse('Missing media URL', 400);
     }
 
-    if (!isPinimgUrl(mediaUrl)) {
+    if (!isProxyableUrl(mediaUrl)) {
       return textResponse('Invalid media URL host', 400);
     }
 
@@ -281,23 +328,25 @@ export const GET: APIRoute = async ({ request, locals }) => {
       const hit = await cache
         .match(new Request(cacheKey, range ? { headers: { Range: range } } : undefined))
         .catch(() => undefined);
-      if (hit?.body && (hit.status === 200 || hit.status === 206)) {
+      const hitType = hit ? servedContentType(hit.headers.get('content-type'), mediaUrl) : null;
+      if (hit?.body && hitType && (hit.status === 200 || hit.status === 206)) {
         return new Response(hit.body, {
           status: hit.status === 206 ? 206 : 200,
-          headers: mediaHeaders(hit, mediaUrl, disposition, 'HIT'),
+          headers: mediaHeaders(hit, hitType, disposition, 'HIT'),
         });
       }
     }
 
     const budget: FetchBudget = { left: MAX_UPSTREAM_FETCHES };
-    const found = await fetchFirstWorking(pinMediaCandidates(mediaUrl).slice(0, MAX_CANDIDATES), range, budget);
+    const candidates = pinMediaCandidates(mediaUrl).filter(isProxyableUrl).slice(0, MAX_CANDIDATES);
+    const found = await fetchFirstWorking(candidates, range, budget);
     if (!found?.res.body) {
       console.warn(`Pinterest CDN returned no media for ${mediaUrl}`);
       return textResponse('Failed to retrieve media from Pinterest servers', 400);
     }
 
-    const { res: fetchRes, url: usedUrl } = found;
-    const headers = mediaHeaders(fetchRes, usedUrl, disposition, 'MISS');
+    const { res: fetchRes, type: contentType } = found;
+    const headers = mediaHeaders(fetchRes, contentType, disposition, 'MISS');
     const contentLength = fetchRes.headers.get('content-length');
     const size = contentLength ? Number(contentLength) : NaN;
 

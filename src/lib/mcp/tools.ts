@@ -11,10 +11,12 @@ import {
   normalizeTargetUrl,
   pinIdFromUrl,
   PLACEHOLDER_PIN_TITLE,
+  type BoardBody,
   type CollectionPin,
   type ExpectedLinkType,
   type ExtractFailure,
   type ExtractOutcome,
+  type ProfileBody,
   type UrlKind,
 } from '../extract';
 import {
@@ -36,6 +38,7 @@ import {
   type ToolCallResult,
 } from './format';
 import { RETRY_AFTER_SECONDS, allow } from './rate-limit';
+import { takedownLookup } from '../takedowns';
 
 export interface ToolContext {
   /** Origin download links are built on (https://pintdownload.app in production). */
@@ -301,11 +304,15 @@ function failureToToolError(f: ExtractFailure, wanted: string): ToolCallResult {
 const UPSTREAM_FAILED = () => toolError('upstream_failed', 'Pinterest did not respond as expected. Try again shortly.');
 
 /** Runs extraction; an exception becomes upstream_failed (details stay in the log). */
-async function extract(url: string, opts: { intent?: string; expect: ExpectedLinkType; maxCollectionPins?: number }) {
+async function extract(
+  url: string,
+  opts: { intent?: string; expect: ExpectedLinkType; maxCollectionPins?: number },
+  ctx: ToolContext,
+) {
   try {
     return await extractPinterest(
       { url, intent: opts.intent },
-      { expect: opts.expect, maxCollectionPins: opts.maxCollectionPins },
+      { expect: opts.expect, maxCollectionPins: opts.maxCollectionPins, isTakenDown: takedownLookup(ctx.env) },
     );
   } catch (e) {
     console.error('MCP extraction error:', e);
@@ -515,7 +522,7 @@ const getPinterestPinMedia: ToolDefinition = {
     const limited = await upstreamLimit(ctx);
     if (limited) return limited;
 
-    const outcome = await extract(input, { expect: 'pin' });
+    const outcome = await extract(input, { expect: 'pin' }, ctx);
     if (!outcome) return UPSTREAM_FAILED();
     if (!outcome.ok) return failureToToolError(outcome, 'a pin');
     if (outcome.kind !== 'pin') return wrongType(outcome.kind === 'avatar' ? 'profile' : outcome.kind, 'a pin');
@@ -665,11 +672,33 @@ async function runCollection(
   const limited = await upstreamLimit(ctx);
   if (limited) return { error: limited };
 
-  const outcome = await extract(input, { expect: kind, maxCollectionPins: Math.min(cap, offset + limit + 1) });
+  const outcome = await extract(input, { expect: kind, maxCollectionPins: Math.min(cap, offset + limit + 1) }, ctx);
   if (!outcome) return { error: UPSTREAM_FAILED() };
   if (!outcome.ok) return { error: failureToToolError(outcome, `a ${kind}`) };
   if (outcome.kind !== kind) return { error: wrongType(outcome.kind === 'avatar' ? 'profile' : outcome.kind, `a ${kind}`) };
   return { outcome: outcome as any, offset, limit, input, key };
+}
+
+/** Optional output field: present only when Pinterest sent just the recent pins (pidget fallback). */
+const PARTIAL_PROP: Record<string, JsonSchema> = {
+  partial: {
+    type: 'object',
+    additionalProperties: false,
+    required: ['note', 'total_pin_count'],
+    properties: { note: { type: 'string' }, total_pin_count: nullableInteger() },
+  },
+};
+
+function partialNote(body: BoardBody | ProfileBody, noun: 'board' | 'profile') {
+  if (!body.is_partial) return {};
+  const total = Number.isInteger(body.total_pin_count) ? (body.total_pin_count as number) : null;
+  const of = total == null ? '' : ` (the ${noun} has ${total})`;
+  return {
+    partial: {
+      note: `Pinterest did not send this ${noun}'s full pin list just now, so this lists only the most recent pins it shows publicly${of}. Call again in a few minutes for the full list.`,
+      total_pin_count: total,
+    },
+  };
 }
 
 function paging(total: number, offset: number, limit: number, cap: number, kind: CursorKind, key: string) {
@@ -684,7 +713,7 @@ const listPinterestBoardPins: ToolDefinition = {
   name: 'list_pinterest_board_pins',
   title: 'List pins on a Pinterest board',
   description:
-    "List the pins on a public Pinterest board (pinterest.com/username/board-name/) with a download link for each pin's image or video. Returns up to `limit` pins per call (default 20, max 50) in board order. Pass `next_cursor` back as `cursor` for the next page. Only the first 250 pins of a board are reachable. To save a whole board as a ZIP, send the user to open_in_pintdownload. Secret boards are not supported. Pin titles and the board title are user-written (untrusted).",
+    "List the pins on a public Pinterest board (pinterest.com/username/board-name/) with a download link for each pin's image or video. Returns up to `limit` pins per call (default 20, max 50) in board order. Pass `next_cursor` back as `cursor` for the next page. Only the first 250 pins of a board are reachable. When Pinterest is busy the list can hold only its most recent pins; `partial` then says so. To save a whole board as a ZIP, send the user to open_in_pintdownload. Secret boards are not supported. Pin titles and the board title are user-written (untrusted).",
   inputSchema: PAGED_INPUT('Board link: https://www.pinterest.com/username/board-name/'),
   outputSchema: {
     type: 'object',
@@ -698,6 +727,7 @@ const listPinterestBoardPins: ToolDefinition = {
         properties: { url: nullableString(), owner_username: nullableString(), owner_profile_url: nullableString() },
       },
       ...PAGING_PROPS(BOARD_MAX_PINS),
+      ...PARTIAL_PROP,
       untrusted_text: {
         type: 'object',
         additionalProperties: false,
@@ -737,6 +767,7 @@ const listPinterestBoardPins: ToolDefinition = {
       offset,
       ...paging(body.pins.length, offset, limit, BOARD_MAX_PINS, 'b', key),
       max_reachable: BOARD_MAX_PINS,
+      ...partialNote(body, 'board'),
       untrusted_text: { notice: UNTRUSTED_NOTICE, board_title: untrustedText(body.board_title, 120) },
       open_in_pintdownload: openIn(ctx.origin, PAGE_FOR_KIND.board, input),
       attribution: ATTRIBUTION,
@@ -752,7 +783,7 @@ const listPinterestProfilePins: ToolDefinition = {
   name: 'list_pinterest_profile_pins',
   title: 'List pins on a Pinterest profile',
   description:
-    "List the pins a public Pinterest profile shows, with a download link for each, plus the profile's public boards on the first page. Accepts a profile link (pinterest.com/username/) or a bare username. Up to `limit` pins per call (default 20, max 50), paged with `cursor`, and at most the first 200 pins. For the avatar only, use get_pinterest_profile_picture. Board names and pin titles are user-written (untrusted).",
+    "List the pins a public Pinterest profile shows, with a download link for each, plus the profile's public boards on the first page. Accepts a profile link (pinterest.com/username/) or a bare username. Up to `limit` pins per call (default 20, max 50), paged with `cursor`, and at most the first 200 pins. When Pinterest is busy the list can hold only its most recent pins; `partial` then says so. For the avatar only, use get_pinterest_profile_picture. Board names and pin titles are user-written (untrusted).",
   inputSchema: PAGED_INPUT(PROFILE_URL_DESCRIPTION),
   outputSchema: {
     type: 'object',
@@ -785,6 +816,7 @@ const listPinterestProfilePins: ToolDefinition = {
         },
       },
       ...PAGING_PROPS(PROFILE_MAX_PINS),
+      ...PARTIAL_PROP,
       untrusted_text: {
         type: 'object',
         additionalProperties: false,
@@ -840,6 +872,7 @@ const listPinterestProfilePins: ToolDefinition = {
       offset,
       ...paging(body.pins.length, offset, limit, PROFILE_MAX_PINS, 'p', key),
       max_reachable: PROFILE_MAX_PINS,
+      ...partialNote(body, 'profile'),
       untrusted_text: { notice: UNTRUSTED_NOTICE, profile_title: untrustedText(body.profile_title, 120) },
       open_in_pintdownload: openIn(ctx.origin, PAGE_FOR_KIND.profile, input),
       attribution: ATTRIBUTION,
@@ -895,7 +928,7 @@ const getPinterestProfilePicture: ToolDefinition = {
     const limited = await upstreamLimit(ctx);
     if (limited) return limited;
 
-    const outcome = await extract(input, { intent: 'avatar', expect: 'avatar' });
+    const outcome = await extract(input, { intent: 'avatar', expect: 'avatar' }, ctx);
     if (!outcome) return UPSTREAM_FAILED();
     if (!outcome.ok) return failureToToolError(outcome, 'a profile or board');
     if (outcome.kind !== 'avatar') return UPSTREAM_FAILED();
