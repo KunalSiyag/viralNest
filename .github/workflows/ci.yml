@@ -38,5 +38,8 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Generate Astro types
+        run: npx astro sync
+
       - name: Type check
         run: npx tsc --noEmit
