@@ -32,7 +32,7 @@
 
 ## Languages
 
-English lives at the site root. Localized versions are written for each language, not translated word for word from English, and live under a language prefix, such as `/es`; each page lists its versions with `hreflang`, and the sitemap repeats them. Released languages:
+English lives at the site root and is the only version open to search engines. Localized versions, written for each language rather than translated word for word, are online under a language prefix such as `/es`, but are not released for search yet: they are marked `noindex`, carry no `hreflang` links and are left out of the sitemap. Languages online:
 
 - English (en): https://pintdownload.app/
 - Español (es): https://pintdownload.app/es
@@ -58,4 +58,4 @@ English lives at the site root. Localized versions are written for each language
 
 ## API
 
-- Programmatic access: use the MCP server above. `/api/extract` is the website's internal endpoint and rejects other origins.
+- Programmatic access: use the MCP server above. `/api/extract` is the website's internal endpoint: it answers only the site's own pages and is rate-limited per IP address.

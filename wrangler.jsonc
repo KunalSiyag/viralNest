@@ -42,6 +42,13 @@
     {
       "binding": "SESSION",
       "id": "bb6408e9b56e457e9df7782970831caa"
+    },
+    // Takedowns: the key takedowns:pins lists blocked pin ids, so blocking one needs no
+    // deploy (src/lib/takedowns.ts, docs/takedowns.md). Same namespace as SESSION, which
+    // the app never writes to.
+    {
+      "binding": "TAKEDOWNS",
+      "id": "bb6408e9b56e457e9df7782970831caa"
     }
   ],
   // Zone routes (same account as pintdownload.app). Prefer routes over "Custom domain"

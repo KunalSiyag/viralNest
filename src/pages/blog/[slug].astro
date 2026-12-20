@@ -7,6 +7,7 @@ import {
   getAdjacentPosts,
   getPostsByCategory,
   isPostIndexable,
+  blogPageTitle,
   BLOG_AUTHOR,
   BLOG_PUBLISHER,
   getCoverUrl,
@@ -89,13 +90,7 @@ const toolLinks = [
   { href: '/pinterest-board-downloader', label: 'Board ZIP' },
 ];
 
-let postTitle = `${post.title} — ${BRAND.name} Blog`;
-if (postTitle.length > 65) {
-  postTitle = post.title.length <= 65 ? post.title : `${post.title.slice(0, 62)}...`;
-}
-if (postTitle.length < 30) {
-  postTitle = `${postTitle} | ${BRAND.domain}`;
-}
+const postTitle = blogPageTitle(post);
 
 let postDesc = post.description.trim();
 if (postDesc.length < 110) {

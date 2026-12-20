@@ -1,59 +1,27 @@
 import React, { useState } from 'react';
-import { Copy, Check, Sparkles, FileText, Hash, RefreshCw, Key, Cpu } from 'lucide-react';
-
-interface GeneratedResult {
-  titles: string[];
-  descriptions: string[];
-  hashtags: string[];
-  mode?: string;
-}
+import { Copy, Check, FileText, Hash, RefreshCw, ListChecks } from 'lucide-react';
+import { TEMPLATE_CATEGORIES, pinTemplates, titleSetCount, type PinTemplates } from '../lib/pin-seo-templates';
 
 export default function TitleGenerator() {
   const [keyword, setKeyword] = useState('');
-  const [category, setCategory] = useState('General');
-  const [apiKey, setApiKey] = useState('');
-  const [showKeyInput, setShowKeyInput] = useState(false);
+  const [category, setCategory] = useState<string>('General');
   const [copiedIndex, setCopiedIndex] = useState<string | null>(null);
-  const [result, setResult] = useState<GeneratedResult | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [result, setResult] = useState<PinTemplates | null>(null);
+  const [shownKeyword, setShownKeyword] = useState('');
+  const [titleSet, setTitleSet] = useState(0);
 
-  const categories = [
-    'General',
-    'Fashion & Style',
-    'Home & DIY',
-    'Food & Recipes',
-    'Business & Marketing',
-    'Travel & Lifestyle',
-    'Tech & Digital'
-  ];
-
-  const handleGenerate = async (e: React.FormEvent) => {
+  const handleGenerate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!keyword.trim()) return;
+    setTitleSet(0);
+    setShownKeyword(keyword.trim());
+    setResult(pinTemplates(keyword, category, 0));
+  };
 
-    setIsGenerating(true);
-    setErrorMsg(null);
-
-    try {
-      const res = await fetch('/api/generate-seo', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ keyword, category, apiKey }),
-      });
-
-      if (!res.ok) {
-        throw new Error(`API returned status ${res.status}`);
-      }
-
-      const data = await res.json();
-      setResult(data);
-    } catch (err: any) {
-      console.error('Error generating AI titles:', err);
-      setErrorMsg('Failed to connect to AI server. Please try again.');
-    } finally {
-      setIsGenerating(false);
-    }
+  const showOtherTitles = () => {
+    const next = titleSet + 1;
+    setTitleSet(next);
+    setResult(pinTemplates(shownKeyword, category, next));
   };
 
   const copyToClipboard = (text: string, id: string) => {
@@ -69,55 +37,19 @@ export default function TitleGenerator() {
         onSubmit={handleGenerate}
         className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden"
       >
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-6">
-          <div className="flex items-start gap-3 min-w-0">
-            <div className="shrink-0 p-2.5 rounded-2xl bg-red-100 dark:bg-red-950/60 text-rose-700 dark:text-rose-300">
-              <Cpu className="w-6 h-6" />
-            </div>
-            <div>
-              <h2 className="t-display text-3xl leading-none text-slate-900 dark:text-white">
-                AI-Powered Pinterest SEO Generator
-              </h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
-                Generates original, non-templated titles, descriptions, and hashtags using AI LLM reasoning.
-              </p>
-            </div>
+        <div className="flex items-start gap-3 min-w-0 mb-6">
+          <div className="shrink-0 p-2.5 rounded-2xl bg-red-100 dark:bg-red-950/60 text-rose-700 dark:text-rose-300">
+            <ListChecks className="w-6 h-6" />
           </div>
-
-          <button
-            type="button"
-            onClick={() => setShowKeyInput(!showKeyInput)}
-            className="self-start shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-800 hover:border-rose-500 text-slate-600 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition-all"
-            title="Custom Gemini API Key"
-          >
-            <Key className="w-3.5 h-3.5" />
-            <span>{showKeyInput ? 'Hide Key' : 'Gemini Key (Optional)'}</span>
-          </button>
-        </div>
-
-        {/* Optional Custom API Key Input */}
-        {showKeyInput && (
-          <div className="mb-6 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 animate-fadeIn">
-            <label htmlFor="gemini-api-key-input" className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
-              Google Gemini API Key (Optional)
-            </label>
-            <input
-              id="gemini-api-key-input"
-              name="apiKey"
-              type="password"
-              value={apiKey}
-              onChange={(e) => setApiKey(e.target.value)}
-              placeholder="Paste your free Google AI Studio key here (or leave blank to use default AI)"
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C8281A] text-sm"
-              spellCheck={false}
-              autoComplete="off"
-              aria-label="Google Gemini API Key"
-            />
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
-              Provide your own key for unlimited direct 100% LLM inference generation.
+          <div>
+            <h2 className="t-display text-3xl leading-none text-slate-900 dark:text-white">
+              Pin Title &amp; Hashtag Templates
+            </h2>
+            <p className="text-sm text-slate-500 dark:text-slate-400">
+              Fixed templates filled in with your keyword. Replace the [brackets] with your own details before you post.
             </p>
           </div>
-        )}
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
           <div className="sm:col-span-2">
@@ -150,7 +82,7 @@ export default function TitleGenerator() {
               className="w-full px-4 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#C8281A] text-base"
               aria-label="Niche Category"
             >
-              {categories.map((c) => (
+              {TEMPLATE_CATEGORIES.map((c) => (
                 <option key={c} value={c}>
                   {c}
                 </option>
@@ -161,25 +93,11 @@ export default function TitleGenerator() {
 
         <button
           type="submit"
-          disabled={isGenerating}
-          className="w-full py-4 px-6 rounded-2xl bg-slate-900 hover:bg-brand-600 text-white font-extrabold text-base sm:text-lg transition-colors flex items-center justify-center gap-2 disabled:opacity-70 touch-manipulation focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#C8281A]"
+          className="w-full py-4 px-6 rounded-2xl bg-slate-900 hover:bg-brand-600 text-white font-extrabold text-base sm:text-lg transition-colors flex items-center justify-center gap-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#C8281A]"
         >
-          {isGenerating ? (
-            <>
-              <RefreshCw className="w-5 h-5 animate-spin" aria-hidden="true" />
-              <span>AI Engine Thinking &amp; Writing…</span>
-            </>
-          ) : (
-            <>
-              <Sparkles className="w-5 h-5" aria-hidden="true" />
-              <span>Generate AI Titles &amp; Descriptions</span>
-            </>
-          )}
+          <ListChecks className="w-5 h-5" aria-hidden="true" />
+          <span>Fill In Title &amp; Description Templates</span>
         </button>
-
-        {errorMsg && (
-          <p className="text-red-500 text-sm mt-3 text-center font-semibold">{errorMsg}</p>
-        )}
       </form>
 
       {/* Generated Results */}
@@ -189,19 +107,22 @@ export default function TitleGenerator() {
           <div className="flex items-center justify-between px-2">
             <div className="flex items-center gap-2">
               <span className="text-xs px-2.5 py-1 rounded-full font-bold uppercase bg-red-100 dark:bg-red-950 text-rose-700 dark:text-rose-300">
-                {result.mode === 'ai-gemini' ? 'Direct LLM Mode' : 'AI Reasoning Mode'}
+                Templates
               </span>
               <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
-                Topic: <strong className="text-slate-900 dark:text-white">"{keyword}"</strong>
+                Topic: <strong className="text-slate-900 dark:text-white">"{shownKeyword}"</strong>
               </span>
             </div>
-            <button
-              onClick={handleGenerate}
-              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-rose-700 dark:text-rose-400 hover:underline"
-            >
-              <RefreshCw className="w-3.5 h-3.5" />
-              <span>Regenerate Creative Ideas</span>
-            </button>
+            {titleSetCount(category) > 1 && (
+              <button
+                type="button"
+                onClick={showOtherTitles}
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-rose-700 dark:text-rose-400 hover:underline"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                <span>Show Other Title Templates</span>
+              </button>
+            )}
           </div>
 
           {/* Titles Section */}
@@ -209,7 +130,7 @@ export default function TitleGenerator() {
             <div className="flex items-center gap-2 mb-4 text-rose-600 dark:text-rose-400 font-bold">
               <FileText className="w-5 h-5" />
               <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
-                AI Generated Pin Titles
+                Pin Title Templates
               </h3>
             </div>
             <div className="space-y-3">
@@ -222,6 +143,7 @@ export default function TitleGenerator() {
                     {title}
                   </span>
                   <button
+                    type="button"
                     onClick={() => copyToClipboard(title, `title-${i}`)}
                     className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-400 transition-all shrink-0"
                     title="Copy Title"
@@ -240,9 +162,9 @@ export default function TitleGenerator() {
           {/* Descriptions Section */}
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-lg">
             <div className="flex items-center gap-2 mb-4 text-rose-600 dark:text-rose-400 font-bold">
-              <Sparkles className="w-5 h-5" />
+              <FileText className="w-5 h-5" />
               <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
-                AI Copywritten Pin Descriptions
+                Pin Description Templates
               </h3>
             </div>
             <div className="space-y-4">
@@ -255,6 +177,7 @@ export default function TitleGenerator() {
                     {desc}
                   </p>
                   <button
+                    type="button"
                     onClick={() => copyToClipboard(desc, `desc-${i}`)}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-400 transition-all"
                   >
@@ -276,10 +199,11 @@ export default function TitleGenerator() {
               <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-bold">
                 <Hash className="w-5 h-5" />
                 <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
-                  Targeted Hashtags
+                  Hashtags From Your Keyword
                 </h3>
               </div>
               <button
+                type="button"
                 onClick={() => copyToClipboard(result.hashtags.join(' '), 'all-tags')}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#C8281A] text-white text-xs font-bold hover:bg-rose-600 transition-all shadow-xs"
               >

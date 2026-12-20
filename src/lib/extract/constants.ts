@@ -47,18 +47,7 @@ export const PROFILE_SUB_PATHS = new Set([
 export const BLOCKED_USER_AGENTS = [
   'pinterest',
   'pinterestbot',
-  'markmonitor',
-  'corsearch',
-  'opsec',
-  'brandsec',
-  'removeyourmedia',
-  'picscout',
 ];
-
-/** Registered DMCA / Takedown Pin IDs (populatable upon request) */
-export const BLOCKED_PINS = new Set<string>([
-  // Example: '123456789'
-]);
 
 /**
  * Registrable Pinterest domains: pinterest.com and the country domains

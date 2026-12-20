@@ -142,11 +142,11 @@ export default defineConfig({
     '/blog/using-viralnest-on-phone-android-ios':
       '/blog/using-pintdownload-on-phone-android-ios',
     '/blog/how-to-save-and-organize-pinterest-ideas':
-      '/blog/tips-to-organize-downloaded-pinterest-videos',
+      '/blog/save-pinterest-offline-without-account',
     '/blog/why-pinterest-does-not-always-let-you-download-videos-directly':
       '/blog/pinterest-downloader-what-it-is-how-it-works',
     '/blog/how-to-use-pinterest-to-find-video-ideas-for-reels-tiktok-shorts':
-      '/blog/study-smarter-with-pinterest-videos',
+      '/blog/how-to-download-pinterest-videos-fast-and-easy',
     '/blog/how-to-find-original-source-of-pinterest-image':
       '/blog/understanding-file-formats-mp4-webm-gif-jpg-png',
   },

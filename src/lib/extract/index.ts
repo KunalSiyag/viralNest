@@ -6,7 +6,7 @@
  * Unexpected exceptions propagate: callers map them (generic 400 on
  * /api/extract, `upstream_failed` on MCP).
  */
-import { BLOCKED_PINS, BROWSER_UA, MAX_REDIRECTS } from './constants';
+import { BROWSER_UA, MAX_REDIRECTS } from './constants';
 import {
   classifyPinterestUrl,
   isPinterestRedirectTarget,
@@ -15,11 +15,12 @@ import {
   normalizeTargetUrl,
   pinIdFromUrl,
 } from './classify';
-import { extractAvatar, extractCollection } from './collection';
+import { extractAvatar, extractCollection, extractCollectionFromPidget } from './collection';
 import { extractPinFromHtml, extractPinViaResource, pinMetaFromResource } from './pin';
 import { fetchPinterest } from './upstream';
 import type { PinLookupStatus, UpstreamStatus } from './upstream';
 import type {
+  CollectionPin,
   ExpectedLinkType,
   ExtractErrorCode,
   ExtractFailure,
@@ -31,7 +32,7 @@ import type {
 } from './types';
 
 export * from './types';
-export { BLOCKED_PINS, BLOCKED_USER_AGENTS, BROWSER_UA, PINTEREST_DOMAINS } from './constants';
+export { BLOCKED_USER_AGENTS, BROWSER_UA, PINTEREST_DOMAINS } from './constants';
 export {
   classifyPinterestUrl,
   isPinterestHostname,
@@ -58,6 +59,7 @@ const LEFT_PINTEREST_TEXT = 'This link leads away from Pinterest, so there is no
 const REMOVED_TEXT =
   'This pin was removed or made private, so there is nothing to download. Check the link opens on Pinterest.';
 export const UPSTREAM_UNAVAILABLE_TEXT = "Pinterest didn't answer just now. Please try again in a minute.";
+const BLOCKED_TEXT = 'This content has been removed upon author request.';
 
 /**
  * fetch() that follows redirects itself (at most MAX_REDIRECTS) and only to
@@ -174,18 +176,27 @@ export async function extractPinterest(req: ExtractRequest, opts: ExtractOptions
   // records "Pin not found" here (MCP uses it to tell a missing pin from one without media).
   const upstream: PinLookupStatus = { notFound: false, refused: false, retryDelayMs: opts.upstreamRetryDelayMs };
   const upstreamFail = () => fail(503, 'upstream_unavailable', UPSTREAM_UNAVAILABLE_TEXT);
+  // Takedowns (src/lib/takedowns.ts): the pin in the link as given, the pin
+  // a pin.it link or a redirect lands on, and the pins of a board or profile.
+  const takenDown = async (pinId: string | null) => Boolean(pinId && opts.isTakenDown && (await opts.isTakenDown(pinId)));
+  // A /pin/ link's id as numbers, or as written (Pinterest's e1_… ids).
+  const linkTakenDown = async (link: string) =>
+    (await takenDown(pinIdFromUrl(link))) || (await takenDown(link.match(/\/pin\/([\w-]+)/)?.[1] ?? null));
+  const blocked = () => fail(451, 'blocked', BLOCKED_TEXT);
+  const withoutTakenDown = async <B extends { pins: CollectionPin[]; pin_count: number }>(body: B): Promise<B> => {
+    const isTakenDown = opts.isTakenDown;
+    if (!isTakenDown) return body;
+    const flags = await Promise.all(body.pins.map((pin) => isTakenDown(pin.pin_id)));
+    if (!flags.includes(true)) return body;
+    const pins = body.pins.filter((_, i) => !flags[i]);
+    return { ...body, pins, pin_count: pins.length };
+  };
 
   if (!url || typeof url !== 'string' || !url.trim()) {
     return fail(400, 'invalid_input', 'Please enter a valid Pinterest link.');
   }
 
   let targetUrl = normalizeTargetUrl(url);
-
-  // Pin Takedown / Blacklist Check
-  const pinIdCheck = targetUrl.match(/\/pin\/(?:[\w-]+--)?(\d+)/);
-  if (pinIdCheck?.[1] && BLOCKED_PINS.has(pinIdCheck[1])) {
-    return fail(451, 'blocked', 'This content has been removed upon author request.');
-  }
 
   if (!isPinterestUrl(targetUrl)) {
     return fail(
@@ -194,6 +205,8 @@ export async function extractPinterest(req: ExtractRequest, opts: ExtractOptions
       'Invalid link. Please enter a valid Pinterest link (e.g., https://pinterest.com/pin/... or https://pin.it/...)',
     );
   }
+
+  if (await linkTakenDown(targetUrl)) return blocked();
 
   // Resolve pin.it shortlink or follow redirects (Pinterest hosts only)
   const isShortLink = isShortLinkUrl(targetUrl);
@@ -216,6 +229,7 @@ export async function extractPinterest(req: ExtractRequest, opts: ExtractOptions
     } catch (e) {
       console.warn('Shortlink resolution warning:', e);
     }
+    if (await linkTakenDown(targetUrl)) return blocked();
   }
 
   // Fetch Pinterest page HTML
@@ -244,9 +258,12 @@ export async function extractPinterest(req: ExtractRequest, opts: ExtractOptions
     } else if (page.response.ok) {
       html = await page.response.text();
       targetUrl = page.url;
+    } else if (page.response.status >= 500) {
+      upstream.failed = true;
     }
   } catch (fetchErr: any) {
     console.error('Fetch error for Pinterest URL:', fetchErr);
+    upstream.failed = true;
   }
 
   const classified = classifyPinterestUrl(targetUrl);
@@ -295,6 +312,7 @@ export async function extractPinterest(req: ExtractRequest, opts: ExtractOptions
   const isPinLink = classified.kind === 'pin' || targetUrl.includes('/pin/');
   if (isPinLink) {
     const pinId = pinIdFromUrl(targetUrl);
+    if (await linkTakenDown(targetUrl)) return blocked();
     if (pinId) {
       const fromResource = await extractPinViaResource(pinId, html, fetchImpl, upstream);
       if (fromResource) {
@@ -311,27 +329,30 @@ export async function extractPinterest(req: ExtractRequest, opts: ExtractOptions
   }
 
   // ── Board / Profile collection extraction ────────────────────────────
-  if ((classified.kind === 'board' || classified.kind === 'profile') && html) {
+  if (classified.kind === 'board' || classified.kind === 'profile') {
+    const collection = { ...classified, kind: classified.kind };
     const defaultCap = classified.kind === 'profile' ? 200 : 250;
     const cap = Math.min(defaultCap, opts.maxCollectionPins ?? defaultCap);
-    const result = await extractCollection(
-      html,
-      targetUrl,
-      { ...classified, kind: classified.kind },
-      cap,
-      fetchImpl,
-      defaultCap,
-      upstream,
-    );
-    if ('error' in result) {
+    const result = html
+      ? await extractCollection(html, targetUrl, collection, cap, fetchImpl, defaultCap, upstream)
+      : null;
+    let found = result && !('error' in result) ? result : null;
+    // Pinterest refused or failed the page or the pin feed: its widget API
+    // usually still lists the recent pins (the body says they are partial).
+    if (!found && (upstream.refused || upstream.failed || (result && 'error' in result && result.unavailable))) {
+      found = await extractCollectionFromPidget(html, targetUrl, collection, cap, fetchImpl, upstream);
+    }
+    if (found) {
+      return found.kind === 'board'
+        ? { ok: true, status: 200, kind: 'board', body: await withoutTakenDown(found.body), meta: collectionMeta() }
+        : { ok: true, status: 200, kind: 'profile', body: await withoutTakenDown(found.body), meta: collectionMeta() };
+    }
+    if (result && 'error' in result) {
       if (upstream.refused) return upstreamFail();
       return result.unavailable
         ? fail(503, 'collection_unavailable', result.error)
         : fail(400, 'collection_empty', result.error);
     }
-    return result.kind === 'board'
-      ? { ok: true, status: 200, kind: 'board', body: result.body, meta: collectionMeta() }
-      : { ok: true, status: 200, kind: 'profile', body: result.body, meta: collectionMeta() };
   }
 
   // ── Single pin extraction (HTML strategies 1–4) ──────────────────────

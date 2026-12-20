@@ -24,7 +24,7 @@ const faqSchema = {
       "name": "How does the Pinterest Title & Tag Generator work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Enter any keyword or topic, select your niche category, and our tool generates search-optimized pin titles, click-through descriptions, and trending hashtag clusters instantly."
+        "text": "Enter a keyword or topic and pick a niche. The tool fills fixed pin title, description and hashtag templates with your keyword, in your browser. It does not use AI. Replace the parts in [brackets] with your own details before you post."
       }
     },
     {
@@ -32,7 +32,7 @@ const faqSchema = {
       "name": "Is this Pinterest SEO generator free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes! The PintDownload Pinterest SEO Generator is 100% free with unlimited generations and no account sign-up required."
+        "text": "Yes. It is free, needs no account, and nothing you type is sent to a server."
       }
     }
   ]
@@ -41,8 +41,9 @@ const faqSchema = {
 
 <BaseLayout
   title="Pinterest SEO Title & Tag Generator — Free Pin Keyword Tool"
-  description="Generate high-converting, keyword-rich titles and tags for your Pinterest pins and boards to rank higher and get more traffic for free."
+  description="Turn a keyword into pin title, description and hashtag templates you can edit. Fixed templates, free, in your browser, no sign-up."
   jsonLd={[webAppSchema, faqSchema]}
+  noindex
 >
   <div class="flex flex-col items-center justify-center py-8 sm:py-12 text-center">
 
@@ -51,7 +52,7 @@ const faqSchema = {
     </h1>
 
     <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl mb-8 leading-relaxed">
-      Boost your pin click-through rate and rank higher in Pinterest guided search with AI-optimized titles, descriptions, and trending hashtag clusters.
+      Type a keyword and pick a niche to get pin titles, descriptions and hashtags built from fixed templates. Fill in the [brackets] with your own details before you post. It runs in your browser and does not use AI.
     </p>
 
     {/* React Generator Component */}
@@ -61,16 +62,16 @@ const faqSchema = {
   <section class="max-w-4xl mx-auto my-12 p-6 sm:p-8 rounded-3xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800">
     <h2 class="text-2xl font-black text-slate-900 dark:text-white mb-4">Why Pinterest Pin Titles & Hashtags Matter for Ranking</h2>
     <p class="text-slate-600 dark:text-slate-400 text-base leading-relaxed mb-4">
-      Pinterest operates as a visual search engine. When you upload a pin, Pinterest's search algorithm reads your pin title, text overlay, and pin description to index your content under specific search clusters.
+      Pinterest operates as a visual search engine. When you upload a pin, Pinterest reads your pin title, text overlay and description to decide which searches it can show up in.
     </p>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
       <div class="p-4 rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-        <h3 class="font-bold text-slate-900 dark:text-white mb-2">High CTR Titles</h3>
-        <p class="text-sm text-slate-500 dark:text-slate-400">Including numbers, power words, and primary keywords near the front of your pin title increases user clicks by up to 40%.</p>
+        <h3 class="font-bold text-slate-900 dark:text-white mb-2">Clear Titles</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Put the main keyword near the front of the title and say what the pin shows. A number or a season helps when it is true for your pin.</p>
       </div>
       <div class="p-4 rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-        <h3 class="font-bold text-slate-900 dark:text-white mb-2">Long-Tail Hashtags</h3>
-        <p class="text-sm text-slate-500 dark:text-slate-400">Adding 5-10 relevant niche hashtags helps Pinterest categorize your fresh pins under related visual search topics.</p>
+        <h3 class="font-bold text-slate-900 dark:text-white mb-2">Specific Hashtags</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Keywords in the title and description matter most. A few specific hashtags that describe the pin can add context.</p>
       </div>
     </div>
   </section>
