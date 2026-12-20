@@ -446,9 +446,15 @@ describe('MCP routing guard', () => {
     assert.ok(wrangler.assets.run_worker_first.includes('/api/*'));
   });
 
-  it('ratelimits declares the three MCP limiters', () => {
+  it('ratelimits declares the three MCP limiters and the two website API limiters', () => {
     const names = (wrangler.ratelimits || []).map((r: any) => r.name).sort();
-    assert.deepEqual(names, ['MCP_REQUEST_LIMITER', 'MCP_TOOL_LIMITER', 'MCP_UPSTREAM_LIMITER']);
+    assert.deepEqual(names, [
+      'API_DOWNLOAD_LIMITER',
+      'API_EXTRACT_LIMITER',
+      'MCP_REQUEST_LIMITER',
+      'MCP_TOOL_LIMITER',
+      'MCP_UPSTREAM_LIMITER',
+    ]);
     for (const r of wrangler.ratelimits) {
       assert.match(r.namespace_id, /^\d+$/);
       assert.ok([10, 60].includes(r.simple.period));

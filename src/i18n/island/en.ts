@@ -375,9 +375,11 @@ export const EN_ISLAND: IslandMessages = {
     collection_empty_profile:
       'Could not find public pins on this Pinterest profile. The profile may be private or empty.',
     collection_unavailable: 'Pinterest did not send the pins of this board just now. Try again in a minute.',
+    upstream_unavailable: "Pinterest didn't answer just now. Please try again in a minute.",
     no_media: 'Could not find downloadable media for this link. Please check if the Pin is public.',
     access_denied: 'Access denied.',
     origin_denied: 'Direct API scraping is unauthorized.',
+    rate_limited: 'Too many requests from your network. Please wait a minute and try again.',
     server_error: 'Failed to process Pinterest link. Please ensure the link is a valid public Pin.',
   },
 

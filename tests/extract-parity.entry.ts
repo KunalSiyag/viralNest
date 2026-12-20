@@ -29,9 +29,11 @@ async function run(scenario: (typeof SCENARIOS)[number]): Promise<Recorded> {
   console.warn = () => {};
   console.error = () => {};
   try {
+    // The site's pages send their Origin on every POST; /api/extract requires
+    // it (exact hostname). Scenarios that test the check set their own.
     const request = new Request('https://pintdownload.app/api/extract', {
       method: 'POST',
-      headers: { 'content-type': 'application/json', ...(scenario.headers ?? {}) },
+      headers: { 'content-type': 'application/json', origin: 'https://pintdownload.app', ...(scenario.headers ?? {}) },
       body: scenario.body,
     });
     const response = await (POST as any)({ request });

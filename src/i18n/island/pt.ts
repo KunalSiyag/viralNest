@@ -377,9 +377,11 @@ export const ISLAND: IslandMessages = {
     collection_empty_board: 'Não encontramos pins públicos nesta pasta. Ela pode ser secreta ou estar vazia.',
     collection_empty_profile: 'Não encontramos pins públicos neste perfil. Ele pode ser privado ou estar vazio.',
     collection_unavailable: 'O Pinterest não enviou os pins desta pasta agora. Tente de novo em um minuto.',
+    upstream_unavailable: 'O Pinterest não respondeu agora. Tente de novo em um minuto.',
     no_media: 'Não encontramos nada para baixar neste link. Confira se o pin é público.',
     access_denied: 'Acesso negado.',
     origin_denied: 'Não é permitido usar a API diretamente.',
+    rate_limited: 'Muitas solicitações vindas da sua rede. Aguarde um minuto e tente de novo.',
     server_error: 'Não conseguimos processar o link do Pinterest. Confira se é um pin público válido.',
   },
 

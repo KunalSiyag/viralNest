@@ -47,7 +47,7 @@ export const prerender = true;
         </div>
         <div class="perf" aria-hidden="true"></div>
         <div class="stub">
-          <button type="button" onclick="window.location.reload()" class="stub-btn">Try again</button>
+          <button type="button" data-reload class="stub-btn">Try again</button>
         </div>
       </div>
     </div>
@@ -69,4 +69,10 @@ export const prerender = true;
       </a>
     </p>
   </section>
+
+  <script>
+    document.querySelectorAll('[data-reload]').forEach((button) => {
+      button.addEventListener('click', () => window.location.reload());
+    });
+  </script>
 </BaseLayout>

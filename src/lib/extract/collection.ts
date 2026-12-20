@@ -2,6 +2,7 @@
 import { metaContent } from './text';
 import { extractAvatarFromHtml, isPinimgAvatarUrl } from './media';
 import { fetchUserResourceAvatar, hydrateCollectionPins, paginateResourcePins, resolveAvatarUrl } from './upstream';
+import type { UpstreamStatus } from './upstream';
 import type { AvatarBody, BoardBody, FetchLike, ProfileBody } from './types';
 
 type Classified = { kind: 'board' | 'profile'; username?: string; boardSlug?: string };
@@ -132,6 +133,7 @@ export async function extractCollection(
   cap: number,
   fetchImpl: FetchLike,
   idLimit: number = cap,
+  upstream?: UpstreamStatus,
 ): Promise<
   | { kind: 'board'; body: BoardBody }
   | { kind: 'profile'; body: ProfileBody }
@@ -166,6 +168,7 @@ export async function extractCollection(
         maxTotal,
         8,
         fetchImpl,
+        upstream,
       );
 
       if (paginatedPins.length > 0) {
@@ -265,6 +268,7 @@ export async function extractAvatar(
   html: string,
   classified: Classified,
   fetchImpl: FetchLike,
+  upstream?: UpstreamStatus,
 ): Promise<AvatarBody | null> {
   // Strategy: extract the actual avatar (not pin collage) in priority order:
   //  1. Parse avatar from embedded HTML/Redux state (most reliable)
@@ -278,7 +282,7 @@ export async function extractAvatar(
 
   // ── 2. Pinterest UserResource API ──────────────────────────────
   if (!profileAvatarUrl && classified.username) {
-    profileAvatarUrl = await fetchUserResourceAvatar(classified.username, fetchImpl);
+    profileAvatarUrl = await fetchUserResourceAvatar(classified.username, fetchImpl, upstream);
   }
 
   // ── 3. og:image fallback — ONLY if it's actually an avatar ─────

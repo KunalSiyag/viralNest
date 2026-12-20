@@ -236,6 +236,9 @@ export function pinMediaCandidates(url: string): string[] {
     candidates.push(imageStem.replace('/__SIZE__/', '/1200x/'));
     candidates.push(imageStem.replace('/__SIZE__/', '/736x/'));
     candidates.push(imageStem.replace('/__SIZE__/', '/564x/'));
+    // Last resort: some files exist only at full size, e.g. profile pictures
+    // whose /1200x/ copy 403s while /originals/ serves the 400×400 JPEG.
+    candidates.push(imageStem.replace('/__SIZE__/', '/originals/'));
   }
 
   const prefix = url.match(VIDEO_PREFIX)?.[1];

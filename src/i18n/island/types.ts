@@ -48,9 +48,11 @@ export type ApiErrorKey =
   | 'collection_empty_board'
   | 'collection_empty_profile'
   | 'collection_unavailable'
+  | 'upstream_unavailable'
   | 'no_media'
   | 'access_denied'
   | 'origin_denied'
+  | 'rate_limited'
   | 'server_error';
 
 /** lib/audio Mp3Error codes. */

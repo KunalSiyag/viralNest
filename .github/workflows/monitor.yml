@@ -1,0 +1,50 @@
+name: Extraction monitor
+
+# Every hour, scripts/monitor-extract.mjs sends one known-good public Pinterest
+# link per format (image, video, GIF, carousel, board, profile, profile picture)
+# through /api/extract on pintdownload.app and fetches the first KiB of one file
+# from each result through /api/download: 14 requests, 2 s apart, plus one retry
+# per failed check. A check that still fails fails the run. No secrets.
+#
+# GitHub emails a failed scheduled run to whoever last changed the cron line
+# below (if their Settings → Notifications → System → Actions includes email).
+# In a public repo GitHub turns the schedule off after 60 days without repository
+# activity; turn it back on from the Actions tab.
+
+on:
+  schedule:
+    # Minute 23: away from the top of the hour, when GitHub delays scheduled runs most.
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: extraction-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    name: Extract and download known-good pins
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout the monitor script
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/monitor-extract.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Node built-ins only, so no npm ci. The step summary gets a table of every check.
+      - name: Run the extraction checks
+        env:
+          BASE_URL: https://pintdownload.app
+        run: node scripts/monitor-extract.mjs

@@ -17,6 +17,7 @@ import {
   pickBestImageFromImagesMap,
   pickBestVideoUrl,
   pickThumbFromImagesMap,
+  servedVideoSize,
   upgradePinImageUrl,
   videoQualitiesFromList,
 } from './media';
@@ -302,8 +303,7 @@ export async function extractPinFromHtml(
                 videoQualities.push({
                   label: key.replace('V_', '').replace('EXP', 'HD '),
                   url,
-                  width: item.width,
-                  height: item.height,
+                  ...servedVideoSize(String(item.url), url, item.width, item.height),
                 });
               }
             }
