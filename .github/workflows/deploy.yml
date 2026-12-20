@@ -45,7 +45,7 @@ jobs:
           fi
 
       - name: Checkout Codebase
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # The commit the SEO build checked, not whatever main is now.
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
