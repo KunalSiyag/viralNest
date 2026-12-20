@@ -1,7 +1,7 @@
 name: CI
 
-# Unit and contract tests on every pull request. The build and the SEO health
-# check run in seo-automation.yml on main (or from the Actions tab).
+# Tests and the type check on every pull request. The build and the SEO
+# health check run in seo-automation.yml on main (or from the Actions tab).
 
 on:
   pull_request:
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   test:
-    name: npm test
+    name: Tests and type check
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -37,3 +37,9 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+      - name: Generate Astro types
+        run: npx astro sync
+
+      - name: Type check
+        run: npx tsc --noEmit

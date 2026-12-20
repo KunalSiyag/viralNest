@@ -6,6 +6,7 @@
  */
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { env as workerEnv } from 'cloudflare:workers';
 import { POST as extractRoute, RATE_LIMITED_TEXT } from '../src/pages/api/extract';
 import {
   GET as downloadRoute,
@@ -72,8 +73,21 @@ function extractRequest(headers: Record<string, string> = {}, body: unknown = { 
   });
 }
 
+/** Runs a route with these Worker bindings (the `cloudflare:workers` stub) and edge cache (global `caches`). */
+async function withRuntime<T>(runtime: { env?: Record<string, unknown>; caches?: unknown }, run: () => Promise<T>): Promise<T> {
+  const g = globalThis as { caches?: unknown };
+  Object.assign(workerEnv, runtime.env ?? {});
+  g.caches = runtime.caches;
+  try {
+    return await run();
+  } finally {
+    for (const key of Object.keys(workerEnv)) delete workerEnv[key];
+    delete g.caches;
+  }
+}
+
 async function callExtract(request: Request, env: Record<string, unknown> = {}) {
-  const response: Response = await (extractRoute as any)({ request, locals: { runtime: { env } } });
+  const response: Response = await withRuntime({ env }, () => (extractRoute as any)({ request, locals: {} }));
   const text = await response.text();
   return { response, body: text ? JSON.parse(text) : null };
 }
@@ -233,12 +247,14 @@ function memoryCache() {
   };
 }
 
-async function callDownload(request: Request, runtime: Record<string, unknown> = {}) {
+async function callDownload(request: Request, runtime: { env?: Record<string, unknown>; caches?: unknown } = {}) {
   const pending: Promise<unknown>[] = [];
-  const response: Response = await (downloadRoute as any)({
-    request,
-    locals: { runtime: { env: {}, ctx: { waitUntil: (p: Promise<unknown>) => pending.push(p) }, ...runtime } },
-  });
+  const response: Response = await withRuntime(runtime, () =>
+    (downloadRoute as any)({
+      request,
+      locals: { cfContext: { waitUntil: (p: Promise<unknown>) => pending.push(p) } },
+    }),
+  );
   const bytes = new Uint8Array(await response.arrayBuffer());
   await Promise.all(pending);
   return { response, bytes };

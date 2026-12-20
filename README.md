@@ -6,7 +6,7 @@ It also runs a public [MCP server](#mcp-server) so AI assistants can do the same
 
 ## Stack
 
-- [Astro 5](https://astro.build) (static pages plus server routes) with React islands and Tailwind CSS 3
+- [Astro 7](https://astro.build) (static pages plus server routes) with React islands and Tailwind CSS 3
 - Deployed as one Cloudflare Worker (`wrangler.jsonc`, entry `src/worker.ts`)
 - Node 22
 

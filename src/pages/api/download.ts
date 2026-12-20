@@ -117,8 +117,12 @@ type Runtime = {
   ctx?: { waitUntil(promise: Promise<unknown>): void };
 };
 
+/** The Workers edge cache (global `caches`) and the request's ExecutionContext (`locals.cfContext`). */
 function runtimeOf(locals: unknown): Runtime {
-  return (locals as { runtime?: Runtime } | undefined)?.runtime ?? {};
+  return {
+    caches: (globalThis as { caches?: Runtime['caches'] }).caches,
+    ctx: (locals as { cfContext?: Runtime['ctx'] } | undefined)?.cfContext,
+  };
 }
 
 /** One cache entry per CDN file, whatever filename or disposition the link asks for. */
@@ -310,7 +314,7 @@ export const GET: APIRoute = async ({ request, locals }) => {
       return textResponse('Inline playback is only available on pintdownload.app.', 403);
     }
 
-    if (!(await underRateLimit(runtimeEnv(locals), DOWNLOAD_LIMITER, request))) {
+    if (!(await underRateLimit(runtimeEnv(), DOWNLOAD_LIMITER, request))) {
       return textResponse('Too many downloads from your network. Please wait a minute and try again.', 429, {
         'Retry-After': String(RETRY_AFTER_SECONDS),
       });

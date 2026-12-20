@@ -37,7 +37,7 @@ function jsonResponse(body: unknown, status = 200, headers: Record<string, strin
   });
 }
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   try {
     // 1. Pinterest's own crawlers get no API (BLOCKED_USER_AGENTS)
     const ua = (request.headers.get('user-agent') || '').toLowerCase();
@@ -52,7 +52,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }
 
     // 3. Per-IP rate limit (wrangler.jsonc API_EXTRACT_LIMITER)
-    if (!(await underRateLimit(runtimeEnv(locals), EXTRACT_LIMITER, request))) {
+    if (!(await underRateLimit(runtimeEnv(), EXTRACT_LIMITER, request))) {
       return jsonResponse(
         { error: RATE_LIMITED_TEXT, code: 'rate_limited' satisfies ApiExtractErrorCode },
         429,
@@ -63,7 +63,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     // 4. Extraction (src/lib/extract; shared with the MCP server)
     const body = await request.json().catch(() => ({}));
     const { url, intent } = body;
-    const outcome = await extractPinterest({ url, intent }, { isTakenDown: takedownLookup(runtimeEnv(locals)) });
+    const outcome = await extractPinterest({ url, intent }, { isTakenDown: takedownLookup(runtimeEnv()) });
     if (outcome.ok) return jsonResponse(outcome.body);
     return jsonResponse(
       { error: outcome.error, code: outcome.code },
