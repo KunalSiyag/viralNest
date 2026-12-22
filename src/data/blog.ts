@@ -57,7 +57,7 @@ export const posts: BlogPost[] = [
     excerpt:
       'Step-by-step: save a public Pinterest profile picture in the largest available size — including PFP, DP, and avatar links — without an account.',
     datePublished: '2026-08-18',
-    dateModified: '2026-08-18',
+    dateModified: '2026-12-22',
     category: 'Guide',
     tags: [
       'pinterest profile picture download',
@@ -77,7 +77,7 @@ export const posts: BlogPost[] = [
       <ul>
         <li><strong>Works:</strong> public profile avatars. If you can open <code>pinterest.com/username/</code> while logged out, the picture is in scope.</li>
         <li><strong>Does not work:</strong> private or secret accounts, deleted profiles, or login-only pages.</li>
-        <li><strong>Quality cap:</strong> Pinterest typically hosts avatars around 600×600. A downloader cannot invent 4K pixels that were never uploaded.</li>
+        <li><strong>Size:</strong> there is no fixed size. PintDownload saves the largest copy Pinterest serves for that picture, up to the original upload. A downloader cannot invent pixels that were never uploaded.</li>
       </ul>
       <p>If you only need to <strong>view a Pinterest profile picture full size</strong> before saving, extract first — PintDownload shows the largest public CDN file, then you download.</p>
 
@@ -127,7 +127,7 @@ export const posts: BlogPost[] = [
       <h3>Is this the same as “download Pinterest profile”?</h3>
       <p>People use that phrase both ways. This article is the <em>avatar</em>. A “Pinterest profile downloader” ZIP saves pins from the profile feed, not the circle photo.</p>
       <h3>What size is a full-size Pinterest profile picture?</h3>
-      <p>Whatever the user uploaded, usually capped near 600×600 by Pinterest. If the result is still soft, the original upload was small.</p>
+      <p>It depends on what the account uploaded. PintDownload saves the largest copy Pinterest serves, up to the original upload. On 12 brand profiles we checked in December 2026, that ranged from 165 to 1,218&nbsp;px wide, and half were 600&nbsp;px or more. If the result is still soft, Pinterest only has a small copy.</p>
       <p class="text-sm">Related: <a href="/pinterest-profile-picture-downloader">Pinterest Profile Picture Downloader</a> · <a href="/pinterest-profile-downloader">Pinterest Profile Downloader</a> · <a href="/pinterest-image-downloader">Pinterest Image Downloader</a></p>
     `,
   },
