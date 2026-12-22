@@ -139,7 +139,7 @@
     "howToDescription": "Copia un link pubblico di Pinterest, incollalo su PintDownload, controlla il risultato e salva il file o lo ZIP."
   },
   "guides": {
-    "title": "Guide passo passo",
+    "title": "Guida passo passo",
     "intro": "Istruzioni per dispositivo e per destinazione, con i nomi dei menu che vedi sullo schermo.",
     "items": [
       {
@@ -147,24 +147,6 @@
         "tag": "Guida",
         "title": "Come scaricare video da Pinterest",
         "blurb": "Il metodo completo, dal link all’MP4, su iPhone, Android e PC."
-      },
-      {
-        "page": "how-to-download-pinterest-video-in-gallery",
-        "tag": "Galleria",
-        "title": "Salvare i video di Pinterest in Galleria",
-        "blurb": "Far comparire il video in Galleria o nell’app Foto, e cosa fare se non lo trovi."
-      },
-      {
-        "page": "download-pinterest-videos-iphone-android",
-        "tag": "iPhone",
-        "title": "Video di Pinterest su iPhone e Android",
-        "blurb": "Safari su iPhone, Chrome su Android: i passaggi senza installare app."
-      },
-      {
-        "page": "how-to-download-pinterest-video-on-laptop",
-        "tag": "PC",
-        "title": "Scaricare video da Pinterest su PC",
-        "blurb": "Windows, Mac o Chromebook: copia l’URL e salva l’MP4 nella cartella Download."
       }
     ]
   },

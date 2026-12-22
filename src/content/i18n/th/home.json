@@ -118,7 +118,7 @@
       },
       {
         "q": "โหลดแล้วไฟล์ไปอยู่ที่ไหน?",
-        "a": "บน iPhone และไอแพดที่ใช้ Safari ไฟล์อยู่ในแอปไฟล์ › ดาวน์โหลด บน Android อยู่ในโฟลเดอร์ดาวน์โหลด และขึ้นในแกลเลอรี่หรือ Google Photos ส่วนบนคอมอยู่ในโฟลเดอร์ Downloads (ดาวน์โหลด) ดูวิธีย้ายเข้าอัลบั้มรูปได้ใน[[download-pinterest-videos-iphone-android|คู่มือโหลดลงมือถือ]]"
+        "a": "บน iPhone และไอแพดที่ใช้ Safari ไฟล์อยู่ในแอปไฟล์ › ดาวน์โหลด บน Android อยู่ในโฟลเดอร์ดาวน์โหลด และขึ้นในแกลเลอรี่หรือ Google Photos ส่วนบนคอมอยู่ในโฟลเดอร์ Downloads (ดาวน์โหลด) ดูวิธีย้ายเข้าอัลบั้มรูปได้ใน[[how-to-download-pinterest-videos|คู่มือโหลดวิดีโอ Pinterest]]"
       },
       {
         "q": "อะไรที่โหลดไม่ได้?",
@@ -147,18 +147,6 @@
         "tag": "คู่มือ",
         "title": "วิธีโหลดวิดีโอ Pinterest",
         "blurb": "ครบทุกขั้น ตั้งแต่คัดลอกลิงก์จนได้ไฟล์ MP4 พร้อมทางแก้เมื่อโหลดไม่ได้"
-      },
-      {
-        "page": "download-pinterest-videos-iphone-android",
-        "tag": "มือถือ",
-        "title": "โหลดวิดีโอ Pinterest บนมือถือ",
-        "blurb": "iPhone ไอแพด และ Android พร้อมวิธีย้ายไฟล์เข้าอัลบั้มรูปหรือแกลเลอรี่"
-      },
-      {
-        "page": "how-to-download-pinterest-video-on-laptop",
-        "tag": "คอม",
-        "title": "โหลดวิดีโอ Pinterest ลงคอม",
-        "blurb": "Windows, Mac หรือ Chromebook คัดลอกลิงก์จากแถบที่อยู่ แล้วเซฟ MP4 ลงเครื่อง"
       },
       {
         "page": "pinterest-video-downloader-chrome",

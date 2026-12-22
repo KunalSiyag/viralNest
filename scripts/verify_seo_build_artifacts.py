@@ -33,7 +33,8 @@ MONEY = {
 }
 
 INDEXABLE_BLOG = "blog/how-to-download-pinterest-videos-fast-and-easy/index.html"
-WEAK_BLOG = "blog/pinterest-for-long-flights-and-layovers/index.html"
+REMOVED_BLOG = "/blog/pinterest-for-long-flights-and-layovers"
+RETIRED_PAGE = "/download-pinterest-videos-iphone-android"
 
 
 def find_out() -> Path:
@@ -81,6 +82,27 @@ def load_routes(out: Path) -> dict:
 
 def html_file_for(out: Path, path: str) -> Path:
     return out / "index.html" if path == "/" else out / path.lstrip("/") / "index.html"
+
+
+def load_redirects(out: Path) -> dict[str, str]:
+    """dist/_redirects (Astro `redirects`, written by the Cloudflare adapter): source → target."""
+    fp = out / "_redirects"
+    rules: dict[str, str] = {}
+    if fp.exists():
+        for line in read(fp).splitlines():
+            parts = line.split()
+            if len(parts) >= 2 and parts[0].startswith("/"):
+                rules[parts[0]] = parts[1]
+    return rules
+
+
+def site_path(href: str) -> str | None:
+    """Site-relative path of an internal href (no query, fragment or trailing slash), else None."""
+    m = re.match(r"^(?:https?://(?:www\.)?pintdownload\.app)?(/[^?#\s]*)", href)
+    if not m or href.startswith("//"):
+        return None
+    p = m.group(1)
+    return p if p == "/" else p.rstrip("/") or "/"
 
 
 def main() -> int:
@@ -221,26 +243,45 @@ def main() -> int:
             errors.append("sitemap missing indexable blog post")
         if "/blog/how-to-download-pinterest-profile-picture" not in sm:
             errors.append("sitemap missing profile-picture guide")
-        if "/blog/pinterest-for-long-flights-and-layovers" in sm:
-            errors.append("sitemap must not list noindex weak blog post")
+        if REMOVED_BLOG in sm:
+            errors.append("sitemap must not list a removed blog post")
         if "/blog/pinterest-fashion-style-trends-guide-2026" in sm:
             errors.append("sitemap must not list noindex fashion post")
 
     # Blog robots policy
     idx_blog = out / INDEXABLE_BLOG
-    weak_blog = out / WEAK_BLOG
     if idx_blog.exists():
         r = (meta_content(read(idx_blog), "robots") or "").lower()
         if "noindex" in r:
             errors.append(f"indexable blog has noindex: {r}")
     else:
         errors.append(f"missing indexable blog html {INDEXABLE_BLOG}")
-    if weak_blog.exists():
-        r = (meta_content(read(weak_blog), "robots") or "").lower()
-        if "noindex" not in r:
-            errors.append(f"weak blog missing noindex: {r}")
-    else:
-        errors.append(f"missing weak blog html {WEAK_BLOG}")
+
+    # Redirects: removed and retired URLs 301 to a built page, and nothing links to them
+    redirects = load_redirects(out)
+    for required in (REMOVED_BLOG, RETIRED_PAGE):
+        if required not in redirects:
+            errors.append(f"_redirects has no rule for {required}")
+    for src, dst in redirects.items():
+        if html_file_for(out, src).exists():
+            errors.append(f"redirect source is still built: {src}")
+        if not html_file_for(out, dst).exists():
+            errors.append(f"redirect target is not a built page: {src} -> {dst}")
+    for feed in ("sitemap.xml", "rss.xml"):
+        fp = out / feed
+        if fp.exists():
+            text = read(fp)
+            for src in redirects:
+                if f"https://pintdownload.app{src}<" in text:
+                    errors.append(f"{feed} lists redirected URL {src}")
+    linked: dict[str, str] = {}
+    for html_file in out.rglob("*.html"):
+        for href in re.findall(r'href="([^"]+)"', read(html_file)):
+            p = site_path(href)
+            if p in redirects and p not in linked:
+                linked[p] = str(html_file.relative_to(out))
+    for p, where in sorted(linked.items()):
+        errors.append(f"{where} links to redirected URL {p}")
 
     # Sitewide forbidden meta in all HTML
     for html_file in out.rglob("*.html"):
@@ -275,6 +316,7 @@ def main() -> int:
     print(f"   Money titles unique: {len(titles)}")
     print(f"   Localized pages checked: {sum(len(v) for v in local_titles.values())} across {len(local_titles)} locale(s)")
     print(f"   Sitemap + noindex policy verified")
+    print(f"   Redirects verified: {len(redirects)} rules, no built page or internal link uses a redirected URL")
     return 0
 
 

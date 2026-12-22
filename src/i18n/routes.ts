@@ -25,9 +25,6 @@ export const PAGE_IDS = [
   'pinterest-to-mp4',
   'pinterest-video-downloader-chrome',
   'how-to-download-pinterest-videos',
-  'how-to-download-pinterest-video-in-gallery',
-  'how-to-download-pinterest-video-on-laptop',
-  'download-pinterest-videos-iphone-android',
 ] as const;
 export type PageId = (typeof PAGE_IDS)[number];
 
@@ -82,9 +79,6 @@ export const PAGES: Record<PageId, PageDef> = {
   'pinterest-to-mp4': { en: '/pinterest-to-mp4', template: 'tool', variant: 'video', field: 'tangerine' },
   'pinterest-video-downloader-chrome': { en: '/pinterest-video-downloader-chrome', template: 'tool', variant: 'hub', field: 'red' },
   'how-to-download-pinterest-videos': { en: '/how-to-download-pinterest-videos', template: 'guide', variant: 'video', field: 'tangerine' },
-  'how-to-download-pinterest-video-in-gallery': { en: '/how-to-download-pinterest-video-in-gallery', template: 'guide', variant: 'video', field: 'tangerine' },
-  'how-to-download-pinterest-video-on-laptop': { en: '/how-to-download-pinterest-video-on-laptop', template: 'guide', variant: 'video', field: 'tangerine' },
-  'download-pinterest-videos-iphone-android': { en: '/download-pinterest-videos-iphone-android', template: 'guide', variant: 'video', field: 'tangerine' },
 };
 
 /**
@@ -130,9 +124,6 @@ export const SLUGS: Record<Locale, Partial<Record<PageId, SlugEntry>>> = {
     'pinterest-to-mp4': { slug: 'pinterest-a-mp4', status: 'live' },
     'pinterest-video-downloader-chrome': { slug: 'descargar-videos-pinterest-chrome', status: 'live' },
     'how-to-download-pinterest-videos': { slug: 'como-descargar-videos-pinterest', status: 'live' },
-    'how-to-download-pinterest-video-in-gallery': { slug: 'guardar-videos-pinterest-galeria', status: 'live' },
-    'how-to-download-pinterest-video-on-laptop': { slug: 'descargar-videos-pinterest-pc', status: 'live' },
-    'download-pinterest-videos-iphone-android': { slug: 'descargar-videos-pinterest-celular', status: 'live' },
   },
   pt: {
     'home': { slug: '', status: 'live' },
@@ -149,9 +140,6 @@ export const SLUGS: Record<Locale, Partial<Record<PageId, SlugEntry>>> = {
     'pinterest-to-mp4': { slug: 'pinterest-para-mp4', status: 'live' },
     'pinterest-video-downloader-chrome': { slug: 'baixar-video-pinterest-chrome', status: 'live' },
     'how-to-download-pinterest-videos': { slug: 'como-baixar-video-do-pinterest', status: 'live' },
-    'how-to-download-pinterest-video-in-gallery': { slug: 'como-salvar-video-do-pinterest-na-galeria', status: 'live' },
-    'how-to-download-pinterest-video-on-laptop': { slug: 'como-baixar-video-do-pinterest-no-pc', status: 'live' },
-    'download-pinterest-videos-iphone-android': { slug: 'baixar-video-pinterest-iphone-android', status: 'live' },
   },
   fr: {
     'home': { slug: '', status: 'live' },
@@ -166,9 +154,6 @@ export const SLUGS: Record<Locale, Partial<Record<PageId, SlugEntry>>> = {
     'pinterest-to-mp4': { slug: 'convertisseur-pinterest-mp4', status: 'live' },
     'pinterest-video-downloader-chrome': { slug: 'telecharger-video-pinterest-chrome', status: 'live' },
     'how-to-download-pinterest-videos': { slug: 'comment-telecharger-une-video-pinterest', status: 'live' },
-    'how-to-download-pinterest-video-in-gallery': { slug: 'enregistrer-video-pinterest-galerie', status: 'live' },
-    'how-to-download-pinterest-video-on-laptop': { slug: 'telecharger-video-pinterest-pc', status: 'live' },
-    'download-pinterest-videos-iphone-android': { slug: 'telecharger-video-pinterest-iphone', status: 'live' },
   },
   de: {
     'home': { slug: '', status: 'live' },
@@ -184,9 +169,6 @@ export const SLUGS: Record<Locale, Partial<Record<PageId, SlugEntry>>> = {
     'pinterest-to-mp4': { slug: 'pinterest-in-mp4-umwandeln', status: 'live' },
     'pinterest-video-downloader-chrome': { slug: 'pinterest-video-downloader-chrome', status: 'live' },
     'how-to-download-pinterest-videos': { slug: 'pinterest-videos-speichern', status: 'live' },
-    'how-to-download-pinterest-video-in-gallery': { slug: 'pinterest-video-in-galerie-speichern', status: 'live' },
-    'how-to-download-pinterest-video-on-laptop': { slug: 'pinterest-video-herunterladen-pc', status: 'live' },
-    'download-pinterest-videos-iphone-android': { slug: 'pinterest-video-herunterladen-iphone-android', status: 'live' },
   },
   it: {
     'home': { slug: '', status: 'live' },
@@ -198,9 +180,6 @@ export const SLUGS: Record<Locale, Partial<Record<PageId, SlugEntry>>> = {
     'pinterest-audio-downloader': { slug: 'scaricare-audio-da-pinterest', status: 'gated-audio' },
     'pinterest-to-mp4': { slug: 'convertitore-pinterest-mp4', status: 'live' },
     'how-to-download-pinterest-videos': { slug: 'come-scaricare-video-da-pinterest', status: 'live' },
-    'how-to-download-pinterest-video-in-gallery': { slug: 'come-salvare-video-pinterest-in-galleria', status: 'live' },
-    'how-to-download-pinterest-video-on-laptop': { slug: 'come-scaricare-video-da-pinterest-su-pc', status: 'live' },
-    'download-pinterest-videos-iphone-android': { slug: 'scaricare-video-pinterest-iphone-android', status: 'live' },
   },
   nl: {
     'home': { slug: '', status: 'live' },
@@ -210,7 +189,6 @@ export const SLUGS: Record<Locale, Partial<Record<PageId, SlugEntry>>> = {
     'pinterest-gif-downloader': { slug: 'pinterest-gif-downloaden', status: 'live' },
     'pinterest-board-downloader': { slug: 'pinterest-bord-downloaden', status: 'live' },
     'how-to-download-pinterest-videos': { slug: 'hoe-pinterest-video-downloaden', status: 'live' },
-    'how-to-download-pinterest-video-in-gallery': { slug: 'pinterest-video-opslaan', status: 'live' },
   },
   id: {
     'home': { slug: '', status: 'live' },
@@ -224,9 +202,6 @@ export const SLUGS: Record<Locale, Partial<Record<PageId, SlugEntry>>> = {
     'pinterest-to-mp4': { slug: 'pinterest-ke-mp4', status: 'live' },
     'pinterest-video-downloader-chrome': { slug: 'download-video-pinterest-di-chrome', status: 'live' },
     'how-to-download-pinterest-videos': { slug: 'cara-download-video-pinterest', status: 'live' },
-    'how-to-download-pinterest-video-in-gallery': { slug: 'cara-menyimpan-video-pinterest-ke-galeri', status: 'live' },
-    'how-to-download-pinterest-video-on-laptop': { slug: 'cara-download-video-pinterest-di-laptop', status: 'live' },
-    'download-pinterest-videos-iphone-android': { slug: 'cara-download-video-pinterest-di-hp', status: 'live' },
   },
   tr: {
     'home': { slug: '', status: 'live' },
@@ -241,9 +216,6 @@ export const SLUGS: Record<Locale, Partial<Record<PageId, SlugEntry>>> = {
     'pinterest-4k-downloader': { slug: 'pinterest-4k-video-indir', status: 'gated-4k' },
     'pinterest-to-mp4': { slug: 'pinterest-mp4-donusturucu', status: 'live' },
     'how-to-download-pinterest-videos': { slug: 'pinterestten-video-nasil-indirilir', status: 'live' },
-    'how-to-download-pinterest-video-in-gallery': { slug: 'pinterest-video-galeriye-kaydetme', status: 'live' },
-    'how-to-download-pinterest-video-on-laptop': { slug: 'pinterest-video-indir-pc', status: 'live' },
-    'download-pinterest-videos-iphone-android': { slug: 'pinterest-video-indir-iphone-android', status: 'live' },
   },
   vi: {
     'home': { slug: '', status: 'live' },
@@ -259,9 +231,6 @@ export const SLUGS: Record<Locale, Partial<Record<PageId, SlugEntry>>> = {
     'pinterest-to-mp4': { slug: 'chuyen-video-pinterest-sang-mp4', status: 'live' },
     'pinterest-video-downloader-chrome': { slug: 'tai-video-pinterest-tren-chrome', status: 'live' },
     'how-to-download-pinterest-videos': { slug: 'cach-tai-video-pinterest', status: 'live' },
-    'how-to-download-pinterest-video-in-gallery': { slug: 'luu-video-pinterest-vao-thu-vien-anh', status: 'live' },
-    'how-to-download-pinterest-video-on-laptop': { slug: 'tai-video-pinterest-ve-may-tinh', status: 'live' },
-    'download-pinterest-videos-iphone-android': { slug: 'tai-video-pinterest-ve-dien-thoai', status: 'live' },
   },
   ru: {
     'home': { slug: '', status: 'live' },
@@ -272,9 +241,6 @@ export const SLUGS: Record<Locale, Partial<Record<PageId, SlugEntry>>> = {
     'pinterest-board-downloader': { slug: 'skachat-dosku-pinterest', status: 'live' },
     'pinterest-profile-picture-downloader': { slug: 'skachat-avatarku-s-pinterest', status: 'live' },
     'how-to-download-pinterest-videos': { slug: 'kak-skachat-video-s-pinterest', status: 'live' },
-    'how-to-download-pinterest-video-in-gallery': { slug: 'kak-sohranit-video-s-pinterest-v-galereyu', status: 'live' },
-    'how-to-download-pinterest-video-on-laptop': { slug: 'kak-skachat-video-s-pinterest-na-kompyuter', status: 'live' },
-    'download-pinterest-videos-iphone-android': { slug: 'skachat-video-s-pinterest-na-iphone-i-android', status: 'live' },
   },
   th: {
     'home': { slug: '', status: 'live' },
@@ -288,8 +254,6 @@ export const SLUGS: Record<Locale, Partial<Record<PageId, SlugEntry>>> = {
     'pinterest-4k-downloader': { slug: 'pinterest-hd-downloader', status: 'gated-4k' },
     'pinterest-video-downloader-chrome': { slug: 'pinterest-video-downloader-chrome', status: 'live' },
     'how-to-download-pinterest-videos': { slug: 'how-to-download-pinterest-videos', status: 'live' },
-    'how-to-download-pinterest-video-on-laptop': { slug: 'how-to-download-pinterest-video-on-laptop', status: 'live' },
-    'download-pinterest-videos-iphone-android': { slug: 'download-pinterest-videos-iphone-android', status: 'live' },
   },
   ar: {
     'home': { slug: '', status: 'live' },
@@ -302,11 +266,81 @@ export const SLUGS: Record<Locale, Partial<Record<PageId, SlugEntry>>> = {
     'pinterest-4k-downloader': { slug: 'pinterest-4k-downloader', status: 'gated-4k' },
     'pinterest-to-mp4': { slug: 'pinterest-to-mp4', status: 'live' },
     'how-to-download-pinterest-videos': { slug: 'how-to-download-pinterest-videos', status: 'live' },
-    'how-to-download-pinterest-video-in-gallery': { slug: 'how-to-download-pinterest-video-in-gallery', status: 'live' },
-    'how-to-download-pinterest-video-on-laptop': { slug: 'how-to-download-pinterest-video-on-laptop', status: 'live' },
-    'download-pinterest-videos-iphone-android': { slug: 'download-pinterest-videos-iphone-android', status: 'live' },
   },
 };
+
+/**
+ * Pages taken out of the route map and the live page that replaced each one.
+ * retiredRedirects() 301s their old English and localized paths to the
+ * replacement in the same locale (astro.config.mjs `redirects`). Dec 2026: the
+ * thin phone, gallery and laptop video guides were folded into the how-to guide.
+ */
+export const RETIRED_PAGES: Record<string, { replacedBy: PageId; en: string; slugs: Partial<Record<Locale, string>> }> = {
+  'download-pinterest-videos-iphone-android': {
+    replacedBy: 'how-to-download-pinterest-videos',
+    en: '/download-pinterest-videos-iphone-android',
+    slugs: {
+      es: 'descargar-videos-pinterest-celular',
+      pt: 'baixar-video-pinterest-iphone-android',
+      fr: 'telecharger-video-pinterest-iphone',
+      de: 'pinterest-video-herunterladen-iphone-android',
+      it: 'scaricare-video-pinterest-iphone-android',
+      id: 'cara-download-video-pinterest-di-hp',
+      tr: 'pinterest-video-indir-iphone-android',
+      vi: 'tai-video-pinterest-ve-dien-thoai',
+      ru: 'skachat-video-s-pinterest-na-iphone-i-android',
+      th: 'download-pinterest-videos-iphone-android',
+      ar: 'download-pinterest-videos-iphone-android',
+    },
+  },
+  'how-to-download-pinterest-video-in-gallery': {
+    replacedBy: 'how-to-download-pinterest-videos',
+    en: '/how-to-download-pinterest-video-in-gallery',
+    slugs: {
+      es: 'guardar-videos-pinterest-galeria',
+      pt: 'como-salvar-video-do-pinterest-na-galeria',
+      fr: 'enregistrer-video-pinterest-galerie',
+      de: 'pinterest-video-in-galerie-speichern',
+      it: 'come-salvare-video-pinterest-in-galleria',
+      nl: 'pinterest-video-opslaan',
+      id: 'cara-menyimpan-video-pinterest-ke-galeri',
+      tr: 'pinterest-video-galeriye-kaydetme',
+      vi: 'luu-video-pinterest-vao-thu-vien-anh',
+      ru: 'kak-sohranit-video-s-pinterest-v-galereyu',
+      ar: 'how-to-download-pinterest-video-in-gallery',
+    },
+  },
+  'how-to-download-pinterest-video-on-laptop': {
+    replacedBy: 'how-to-download-pinterest-videos',
+    en: '/how-to-download-pinterest-video-on-laptop',
+    slugs: {
+      es: 'descargar-videos-pinterest-pc',
+      pt: 'como-baixar-video-do-pinterest-no-pc',
+      fr: 'telecharger-video-pinterest-pc',
+      de: 'pinterest-video-herunterladen-pc',
+      it: 'come-scaricare-video-da-pinterest-su-pc',
+      id: 'cara-download-video-pinterest-di-laptop',
+      tr: 'pinterest-video-indir-pc',
+      vi: 'tai-video-pinterest-ve-may-tinh',
+      ru: 'kak-skachat-video-s-pinterest-na-kompyuter',
+      th: 'how-to-download-pinterest-video-on-laptop',
+      ar: 'how-to-download-pinterest-video-on-laptop',
+    },
+  },
+};
+
+/** Old path → the replacement's path in the same locale (English when that locale is not routed). */
+export function retiredRedirects(): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const page of Object.values(RETIRED_PAGES)) {
+    out[page.en] = PAGES[page.replacedBy].en;
+    for (const locale of LOCALES) {
+      const slug = page.slugs[locale];
+      if (slug) out[`/${locale}/${slug}`] = pathFor(page.replacedBy, locale) ?? PAGES[page.replacedBy].en;
+    }
+  }
+  return out;
+}
 
 /* ------------------------------------------------------------------ */
 /* Release / preview switches                                          */

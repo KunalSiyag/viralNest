@@ -7,7 +7,8 @@ import cloudflare from '@astrojs/cloudflare';
 import { existsSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { LOCALES, LOCALE_META } from './src/i18n/locales.ts';
-import { PAGE_IDS, indexableAlternatesFor, isLocaleIndexable, isLocaleLive, pathFor } from './src/i18n/routes.ts';
+import { PAGE_IDS, indexableAlternatesFor, isLocaleIndexable, isLocaleLive, pathFor, retiredRedirects } from './src/i18n/routes.ts';
+import { removedPostRedirects } from './src/data/blog.ts';
 import { writeCspHeaders } from './scripts/csp-headers.mjs';
 
 /**
@@ -174,5 +175,9 @@ export default defineConfig({
       '/blog/how-to-download-pinterest-videos-fast-and-easy',
     '/blog/how-to-find-original-source-of-pinterest-image':
       '/blog/understanding-file-formats-mp4-webm-gif-jpg-png',
+    // Posts removed from the blog (REMOVED_POSTS in src/data/blog.ts)
+    ...removedPostRedirects(),
+    // Retired pages, English and localized (RETIRED_PAGES in src/i18n/routes.ts)
+    ...retiredRedirects(),
   },
 });

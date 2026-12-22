@@ -29,8 +29,7 @@
     "lede": "L’option de l’appli quand elle existe, **PintDownload** avec le lien, ou l’enregistrement d’écran : trois façons d’enregistrer une vidéo Pinterest, sur téléphone comme sur ordinateur."
   },
   "intro": [
-    "Pinterest ne propose pas toujours de télécharger ses vidéos. Ce guide compare les trois méthodes qui marchent, dit ce que chacune donne vraiment, et renvoie vers les étapes détaillées pour chaque appareil.",
-    "Vous voulez directement les étapes pour votre appareil ? Voyez [[download-pinterest-videos-iphone-android|le guide iPhone]], [[how-to-download-pinterest-video-in-gallery|le guide galerie Android]] ou [[how-to-download-pinterest-video-on-laptop|le guide PC et Mac]]."
+    "Pinterest ne propose pas toujours de télécharger ses vidéos. Ce guide compare les trois méthodes qui marchent, dit ce que chacune donne vraiment, et détaille les étapes pour chaque appareil."
   ],
   "sections": [
     {
@@ -45,9 +44,9 @@
         "Quand l’option n’existe pas, ou si vous n’avez pas de compte, copiez le lien de l’épingle (**icône de partage** › **Copier le lien**), collez-le dans le ticket ci-dessus et touchez **Télécharger la vidéo**. Vous récupérez le MP4 public, souvent en 720p, en 1080p quand l’épingle le propose, sans logo ajouté. Où le retrouver ensuite :"
       ],
       "list": [
-        "Sur iPhone, le MP4 arrive d’abord dans **Fichiers** : [[download-pinterest-videos-iphone-android|comment le mettre dans Photos]].",
-        "Sur Android, il arrive dans **Téléchargements** : [[how-to-download-pinterest-video-in-gallery|comment le voir dans la Galerie]].",
-        "Sur ordinateur, il arrive dans le dossier **Téléchargements** : [[how-to-download-pinterest-video-on-laptop|le guide PC et Mac]]."
+        "Sur iPhone, le MP4 arrive d’abord dans **Fichiers** : ouvrez-le, touchez **Partager** puis **Enregistrer la vidéo** pour le mettre dans Photos.",
+        "Sur Android, il arrive dans **Téléchargements**, et la Galerie l’affiche en général dans l’album des téléchargements.",
+        "Sur ordinateur (Windows, Mac ou Chromebook), il arrive dans le dossier **Téléchargements**."
       ]
     },
     {

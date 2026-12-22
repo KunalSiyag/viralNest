@@ -30,8 +30,7 @@
     "lede": "Ba bước cho điện thoại và máy tính, cùng cách xử lý khi video **bị mờ**, **mất tiếng** hoặc **không tải được**."
   },
   "intro": [
-    "Pinterest không có nút tải cho phần lớn Ghim video, còn nút **Lưu** thì chỉ thêm Ghim vào bảng của bạn. Thứ Ghim nào cũng có là một **link**, và từ link đó PintDownload tìm ra file MP4 công khai của video. Dưới đây là cách làm đầy đủ và cách xử lý khi không tải được.",
-    "Cần các bước cho một thiết bị cụ thể? Xem hướng dẫn [[download-pinterest-videos-iphone-android|tải video Pinterest về điện thoại]], [[how-to-download-pinterest-video-on-laptop|tải video Pinterest về máy tính]] và [[how-to-download-pinterest-video-in-gallery|lưu video vào thư viện ảnh]]."
+    "Pinterest không có nút tải cho phần lớn Ghim video, còn nút **Lưu** thì chỉ thêm Ghim vào bảng của bạn. Thứ Ghim nào cũng có là một **link**, và từ link đó PintDownload tìm ra file MP4 công khai của video. Dưới đây là cách làm đầy đủ và cách xử lý khi không tải được."
   ],
   "sections": [
     {
@@ -75,7 +74,7 @@
     {
       "h2": "Video tải về nằm ở đâu",
       "paragraphs": [
-        "Trong thư mục **Tải xuống** của điện thoại hoặc máy tính. Android thường hiện video luôn trong thư viện ảnh. Trên iPhone, Safari lưu video vào app **Tệp**, và bạn cần thêm một bước để đưa sang app Ảnh, như trong hướng dẫn [[how-to-download-pinterest-video-in-gallery|lưu video Pinterest vào thư viện ảnh]].",
+        "Trong thư mục **Tải xuống** của điện thoại hoặc máy tính. Android thường hiện video luôn trong thư viện ảnh. Trên iPhone, Safari lưu video vào app **Tệp**, và bạn cần thêm một bước để đưa sang app Ảnh: mở video trong app **Tệp**, bấm **Chia sẻ** rồi chọn **Lưu video**.",
         "Nếu bạn dùng lại video trong bài đăng của mình, nhớ ghi nguồn tác giả."
       ]
     }

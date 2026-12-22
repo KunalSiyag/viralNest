@@ -29,8 +29,7 @@
     "lede": "Panduan lengkap menyimpan video Pinterest **tanpa aplikasi tambahan**: salin tautan, unduh MP4, simpan ke HP atau laptop. Plus solusinya kalau videonya tidak mau terunduh."
   },
   "intro": [
-    "Untuk banyak Pin video, opsi unduh di aplikasi tidak ada, dan pusat bantuan Pinterest sendiri menyebut tidak semua Pin bisa diunduh. Jadi untuk video kamu sering perlu jalan lain. Yang dimiliki setiap Pin adalah **tautan**, dan dari tautan itu PintDownload menemukan MP4 publik videonya. Berikut cara lengkapnya, plus apa yang dicek kalau gagal.",
-    "Butuh langkah untuk perangkat tertentu? Ada panduan [[download-pinterest-videos-iphone-android|download di HP]], [[how-to-download-pinterest-video-in-gallery|menyimpan ke galeri]], dan [[how-to-download-pinterest-video-on-laptop|download di laptop]]."
+    "Untuk banyak Pin video, opsi unduh di aplikasi tidak ada, dan pusat bantuan Pinterest sendiri menyebut tidak semua Pin bisa diunduh. Jadi untuk video kamu sering perlu jalan lain. Yang dimiliki setiap Pin adalah **tautan**, dan dari tautan itu PintDownload menemukan MP4 publik videonya. Berikut cara lengkapnya, plus apa yang dicek kalau gagal."
   ],
   "sections": [
     {
@@ -123,7 +122,7 @@
       },
       {
         "q": "Di mana video yang sudah didownload?",
-        "a": "Di folder **Unduhan** HP atau laptop. Di iPhone, video masuk ke app **File** dulu; pindahkan ke **Foto** lewat **Bagikan** › **Simpan Video**. Detailnya ada di [[how-to-download-pinterest-video-in-gallery|panduan menyimpan ke galeri]]."
+        "a": "Di folder **Unduhan** HP atau laptop. Di iPhone, video masuk ke app **File** dulu; pindahkan ke **Foto** lewat **Bagikan** › **Simpan Video**."
       },
       {
         "q": "Kualitas videonya HD?",

@@ -29,8 +29,7 @@
     "lede": "Kann man Pinterest-Videos herunterladen? Ja, mit dem Link. Die Anleitung für **iPhone**, **Android** und **PC**, ohne App."
   },
   "intro": [
-    "Pinterest selbst bietet bei vielen Videos keinen Download an, und **Merken** legt den Pin nur auf eine Pinnwand. Eine echte Datei bekommst du über den Link des Pins: kopieren, bei PintDownload einfügen, als MP4 speichern. So geht’s auf jedem Gerät.",
-    "Für jedes Gerät gibt es eine eigene Anleitung: [[download-pinterest-videos-iphone-android|iPhone & Android]], [[how-to-download-pinterest-video-on-laptop|PC und Laptop]] sowie [[how-to-download-pinterest-video-in-gallery|Video in der Galerie speichern]]."
+    "Pinterest selbst bietet bei vielen Videos keinen Download an, und **Merken** legt den Pin nur auf eine Pinnwand. Eine echte Datei bekommst du über den Link des Pins: kopieren, bei PintDownload einfügen, als MP4 speichern. So geht’s auf jedem Gerät."
   ],
   "sections": [
     {
@@ -42,7 +41,7 @@
         "Video-Pin öffnen und auf **Teilen** tippen.",
         "**Link kopieren** wählen; kopiert wird ein Kurzlink wie `https://pin.it/…`.",
         "pintdownload.app in Safari oder Chrome öffnen, den Link einfügen, **Video herunterladen** und dann **MP4 herunterladen** tippen.",
-        "Das MP4 liegt jetzt in Downloads. Wie es in die Galerie kommt, steht in der [[how-to-download-pinterest-video-in-gallery|Galerie-Anleitung]]."
+        "Das MP4 liegt jetzt in Downloads. Am iPhone öffnest du es in der Dateien-App, tippst auf **Teilen** und dann auf **Video sichern**. Auf Android zeigt die Galerie es meist im Album „Download“."
       ]
     },
     {

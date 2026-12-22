@@ -121,7 +121,7 @@
       },
       {
         "q": "Funciona no iPhone, no Android e no PC?",
-        "a": "Sim. Abra pintdownload.app no Safari, no Chrome ou no Edge. No celular, o guia [[how-to-download-pinterest-video-in-gallery|salvar vídeo do Pinterest na galeria]] mostra como levar o vídeo para a Galeria ou para o app Fotos."
+        "a": "Sim. Abra pintdownload.app no Safari, no Chrome ou no Edge. No celular, o guia [[how-to-download-pinterest-videos|como baixar vídeo do Pinterest]] mostra como levar o vídeo para a Galeria ou para o app Fotos."
       }
     ]
   },
@@ -134,7 +134,7 @@
     "howToDescription": "Copie um link público do Pinterest, cole no PintDownload, confira o resultado e salve o arquivo ou o ZIP."
   },
   "guides": {
-    "title": "Guias passo a passo",
+    "title": "Guia passo a passo",
     "intro": "Instruções por aparelho e por destino, com os nomes dos menus que aparecem na sua tela.",
     "items": [
       {
@@ -142,24 +142,6 @@
         "tag": "Guia",
         "title": "Como baixar vídeo do Pinterest",
         "blurb": "Pelo botão do próprio app, quando ele aparece, ou pelo link: no celular e no PC."
-      },
-      {
-        "page": "how-to-download-pinterest-video-in-gallery",
-        "tag": "Galeria",
-        "title": "Salvar vídeo do Pinterest na galeria",
-        "blurb": "Para o vídeo aparecer na Galeria ou no app Fotos, e o que fazer quando não aparece."
-      },
-      {
-        "page": "download-pinterest-videos-iphone-android",
-        "tag": "Celular",
-        "title": "Vídeo do Pinterest no iPhone e Android",
-        "blurb": "Passos no Safari do iPhone e no Chrome do Android, sem instalar app."
-      },
-      {
-        "page": "how-to-download-pinterest-video-on-laptop",
-        "tag": "PC",
-        "title": "Baixar vídeo do Pinterest no PC",
-        "blurb": "Windows, Mac ou Chromebook: copie o link e salve o MP4 na pasta Downloads."
       }
     ]
   },

@@ -124,12 +124,6 @@ export const TOOL_LINKS = [
     badge: 'GIF',
   },
   {
-    href: '/download-pinterest-videos-iphone-android',
-    title: 'iPhone & Android Gallery Saver',
-    blurb: 'Save Pinterest videos directly to your phone camera roll.',
-    badge: 'Mobile',
-  },
-  {
     href: '/pinterest-carousel-downloader',
     title: 'Carousel Downloader',
     blurb: 'Download all photos and slides from multi-image pins.',
@@ -140,18 +134,6 @@ export const TOOL_LINKS = [
     title: 'Bookmarklet',
     blurb: 'One click on a Pinterest page opens it in PintDownload. No extension.',
     badge: 'Chrome',
-  },
-  {
-    href: '/how-to-download-pinterest-video-in-gallery',
-    title: 'Gallery Video Saver',
-    blurb: 'Step-by-step guide to saving Pinterest videos in phone gallery.',
-    badge: 'Gallery',
-  },
-  {
-    href: '/how-to-download-pinterest-video-on-laptop',
-    title: 'Laptop & PC Downloader',
-    blurb: 'Download Pinterest videos as MP4 on Mac, Windows, & PC.',
-    badge: 'PC',
   },
   {
     href: '/pinterest-profile-picture-downloader',
@@ -196,10 +178,7 @@ export const SITEMAP_ROUTES: SitemapRoute[] = [
   { path: '/pinterest-gif-downloader', changefreq: 'weekly', priority: 0.9 },
   { path: '/pinterest-to-mp4', changefreq: 'weekly', priority: 0.9 },
   { path: '/pinterest-carousel-downloader', changefreq: 'weekly', priority: 0.9 },
-  { path: '/download-pinterest-videos-iphone-android', changefreq: 'weekly', priority: 0.9 },
   { path: '/pinterest-video-downloader-chrome', changefreq: 'weekly', priority: 0.88 },
-  { path: '/how-to-download-pinterest-video-in-gallery', changefreq: 'weekly', priority: 0.88 },
-  { path: '/how-to-download-pinterest-video-on-laptop', changefreq: 'weekly', priority: 0.88 },
   { path: '/pinterest-4k-downloader', changefreq: 'weekly', priority: 0.85 },
   { path: '/pinterest-story-downloader', changefreq: 'weekly', priority: 0.85 },
   { path: '/pinterest-audio-downloader', changefreq: 'weekly', priority: 0.82 },

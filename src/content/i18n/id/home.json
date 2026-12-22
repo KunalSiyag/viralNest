@@ -122,7 +122,7 @@
       },
       {
         "q": "Bisa di HP Android, iPhone, dan laptop? Harus install aplikasi?",
-        "a": "Bisa di semuanya, cukup lewat browser seperti Chrome, Safari, Edge, atau Samsung Internet. Tidak perlu aplikasi atau APK. Langkah per perangkat ada di panduan [[download-pinterest-videos-iphone-android|download di HP]] dan [[how-to-download-pinterest-video-on-laptop|download di laptop]]."
+        "a": "Bisa di semuanya, cukup lewat browser seperti Chrome, Safari, Edge, atau Samsung Internet. Tidak perlu aplikasi atau APK. Langkah per perangkat ada di [[how-to-download-pinterest-videos|panduan cara download video Pinterest]]."
       },
       {
         "q": "Berapa kuota internet yang terpakai?",
@@ -147,24 +147,6 @@
         "tag": "Panduan",
         "title": "Cara download video Pinterest",
         "blurb": "Cara lengkap dari tautan sampai MP4, di HP atau laptop, tanpa aplikasi tambahan."
-      },
-      {
-        "page": "how-to-download-pinterest-video-in-gallery",
-        "tag": "Galeri",
-        "title": "Cara menyimpan video Pinterest ke galeri",
-        "blurb": "Supaya videonya muncul di Galeri atau app Foto, dan apa yang dicek kalau tidak muncul."
-      },
-      {
-        "page": "download-pinterest-videos-iphone-android",
-        "tag": "HP",
-        "title": "Cara download video Pinterest di HP",
-        "blurb": "Safari di iPhone dan Chrome di Android, tanpa install aplikasi dari Play Store."
-      },
-      {
-        "page": "how-to-download-pinterest-video-on-laptop",
-        "tag": "Laptop",
-        "title": "Cara download video Pinterest di laptop",
-        "blurb": "Windows, MacBook, atau Chromebook: salin alamat Pin, simpan MP4 ke folder Unduhan."
       }
     ]
   },
