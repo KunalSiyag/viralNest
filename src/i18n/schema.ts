@@ -141,7 +141,7 @@ export const PageContent = z
               blurb: Plain.refine(maxCp(110), { message: 'guides.items[].blurb ≤ 110' }),
             }),
           )
-          .min(2)
+          .min(1)
           .max(6),
       })
       .optional(),

@@ -105,7 +105,7 @@
       },
       {
         "q": "Куда сохраняется скачанный файл?",
-        "a": "На Android — в папку «Загрузки», и «Галерея» или «Google Фото» показывают его в альбоме загрузок. На iPhone Safari кладёт файл в **«Файлы» → «Загрузки»**: оттуда видео можно сохранить в «Фото». На компьютере ищите его в папке «Загрузки». Подробнее — в инструкции [[how-to-download-pinterest-video-in-gallery|как сохранить видео в галерею]]."
+        "a": "На Android — в папку «Загрузки», и «Галерея» или «Google Фото» показывают его в альбоме загрузок. На iPhone Safari кладёт файл в **«Файлы» → «Загрузки»**: оттуда видео можно сохранить в «Фото». На компьютере ищите его в папке «Загрузки». Подробнее — в инструкции [[how-to-download-pinterest-videos|как скачать видео с Pinterest]]."
       },
       {
         "q": "Будет ли водяной знак?",
@@ -125,7 +125,7 @@
       },
       {
         "q": "Работает ли на телефоне и компьютере?",
-        "a": "Да. Откройте pintdownload.app в браузере телефона или ПК. Есть пошаговые инструкции для [[download-pinterest-videos-iphone-android|iPhone и Android]] и для [[how-to-download-pinterest-video-on-laptop|компьютера]]."
+        "a": "Да. Откройте pintdownload.app в браузере телефона или ПК. Пошаговая [[how-to-download-pinterest-videos|инструкция]] есть и для телефона, и для компьютера."
       }
     ]
   },
@@ -138,7 +138,7 @@
     "howToDescription": "Скопируйте публичную ссылку Pinterest, вставьте её в PintDownload и сохраните файл или ZIP-архив."
   },
   "guides": {
-    "title": "Пошаговые инструкции",
+    "title": "Пошаговая инструкция",
     "intro": "Отдельно для телефона и компьютера, с теми названиями кнопок, которые вы увидите на экране.",
     "items": [
       {
@@ -146,24 +146,6 @@
         "tag": "Инструкция",
         "title": "Как скачать видео с Pinterest",
         "blurb": "Весь путь от ссылки до MP4 и что делать, если видео не скачивается."
-      },
-      {
-        "page": "how-to-download-pinterest-video-in-gallery",
-        "tag": "Галерея",
-        "title": "Как сохранить видео с Pinterest в галерею",
-        "blurb": "Чтобы ролик оказался в «Галерее» на Android или в «Фото» на iPhone."
-      },
-      {
-        "page": "download-pinterest-videos-iphone-android",
-        "tag": "Телефон",
-        "title": "Видео с Pinterest на iPhone и Android",
-        "blurb": "Шаги в Safari и Chrome, без приложений из App Store, Google Play и RuStore."
-      },
-      {
-        "page": "how-to-download-pinterest-video-on-laptop",
-        "tag": "ПК",
-        "title": "Как скачать видео с Pinterest на компьютер",
-        "blurb": "Windows, Mac или Chromebook: копируете адрес пина и сохраняете MP4 в «Загрузки»."
       }
     ]
   },

@@ -29,6 +29,9 @@ import {
   INDEXABLE_BLOG_SLUGS,
   getIndexablePosts,
   getAllPosts,
+  getPostBySlug,
+  REMOVED_POSTS,
+  removedPostRedirects,
 } from '../src/data/blog';
 
 describe('absoluteUrl / normalizeCanonical', () => {
@@ -158,19 +161,44 @@ describe('blog indexation allowlist', () => {
   it('core guides are indexable; lifestyle fluff is not', () => {
     assert.equal(isPostIndexable('how-to-download-pinterest-videos-fast-and-easy'), true);
     assert.equal(isPostIndexable('how-to-download-pinterest-profile-picture'), true);
-    assert.equal(isPostIndexable('make-money-on-pinterest-without-website'), true);
+    assert.equal(isPostIndexable('pinterest-account-backup-shadowban-protection-guide'), true);
     assert.equal(isPostIndexable('pinterest-for-long-flights-and-layovers'), false);
     assert.equal(isPostIndexable('pinterest-fashion-style-trends-guide-2026'), false);
     assert.equal(INDEXABLE_BLOG_SLUGS.size > 10, true);
   });
 
-  it('getIndexablePosts is a strict subset of getAllPosts', () => {
+  it('getIndexablePosts keeps the allowlisted posts, and every allowlisted slug is a post', () => {
     const all = getAllPosts();
     const indexed = getIndexablePosts();
     assert.equal(indexed.length > 0, true);
-    assert.equal(indexed.length < all.length, true);
+    assert.equal(indexed.length <= all.length, true);
     for (const p of indexed) {
       assert.equal(isPostIndexable(p), true);
+    }
+    for (const slug of INDEXABLE_BLOG_SLUGS) {
+      assert.ok(getPostBySlug(slug), `allowlisted slug ${slug} is not a post`);
+    }
+  });
+});
+
+describe('removed blog posts', () => {
+  it('are gone from the blog and 301 to a live page', () => {
+    const live = new Set(getAllPosts().map((p) => `/blog/${p.slug}`));
+    live.add('/blog');
+    assert.equal(Object.keys(REMOVED_POSTS).length, 27);
+    for (const [from, to] of Object.entries(removedPostRedirects())) {
+      const slug = from.slice('/blog/'.length);
+      assert.equal(getPostBySlug(slug), undefined, `${slug} is still a post`);
+      assert.equal(isPostIndexable(slug), false, `${slug} is still allowlisted`);
+      assert.ok(live.has(to), `${from} redirects to ${to}, which is not a live blog page`);
+    }
+  });
+
+  it('are not linked from the remaining posts', () => {
+    for (const p of getAllPosts()) {
+      for (const slug of Object.keys(REMOVED_POSTS)) {
+        assert.ok(!p.content.includes(`/blog/${slug}"`), `${p.slug} links to removed post ${slug}`);
+      }
     }
   });
 });
@@ -526,6 +554,7 @@ import {
   PAGES,
   PAGE_IDS,
   RESERVED_SLUGS,
+  RETIRED_PAGES,
   SLUGS,
   SLUG_PATTERN,
   alternatesFor,
@@ -537,6 +566,7 @@ import {
   localizedRoutes,
   pathFor,
   rawPathFor,
+  retiredRedirects,
   routeForPath,
   routesProp,
   type PageId,
@@ -592,7 +622,7 @@ describe('i18n route map', () => {
     assert.equal(LOCALE_META.de.ads, false, 'user decision: /de has no ad slots');
   });
 
-  it('SLUGS equal the plan matrix (slug + status), 166 rows', () => {
+  it('SLUGS equal the plan matrix (slug + status), 133 rows', () => {
     const status: Record<string, string> = { ship: 'live', 'gated-audio': 'gated-audio', 'gated-4k': 'gated-4k' };
     let n = 0;
     for (const row of plan.matrix) {
@@ -604,7 +634,24 @@ describe('i18n route map', () => {
     }
     const total = LOCALES.reduce((acc, l) => acc + Object.keys(SLUGS[l]).length, 0);
     assert.equal(total, n);
-    assert.equal(n, 166);
+    assert.equal(n, 133);
+  });
+
+  it('retired pages are out of the route map and 301 to a live page in the same locale', () => {
+    assert.equal(Object.keys(RETIRED_PAGES).length, 3);
+    for (const id of Object.keys(RETIRED_PAGES)) {
+      assert.ok(!(PAGE_IDS as readonly string[]).includes(id), `${id} is still a page id`);
+      assert.ok(!plan.matrix.some((row: any) => row.pageId === id), `${id} is still in the plan matrix`);
+    }
+    const redirects = retiredRedirects();
+    assert.equal(Object.keys(redirects).length, 36);
+    for (const [from, to] of Object.entries(redirects)) {
+      assert.equal(routeForPath(from), null, `${from} is still routed`);
+      const target = routeForPath(to);
+      assert.ok(target, `${from} redirects to ${to}, which is not routed`);
+      const fromLocale = from.split('/')[1];
+      assert.equal(target!.locale, (LOCALES as readonly string[]).includes(fromLocale) ? fromLocale : 'en', `${from} → ${to} changes locale`);
+    }
   });
 
   it('PAGES mirrors the English page files (variant, stock)', () => {
@@ -734,7 +781,7 @@ describe('i18n hreflang clusters', () => {
     withPreviewAll(() =>
       withIndexableAll(() => {
         const entries = localizedSitemapEntries({ 'es/home': '2026-10-15' });
-        assert.equal(entries.length, 166);
+        assert.equal(entries.length, 133);
         for (const e of entries) {
           const r = routeForPath(new URL(e.loc).pathname)!;
           assert.deepEqual(e.alternates, alternatesFor(r.pageId));

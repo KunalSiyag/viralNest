@@ -248,9 +248,6 @@ const FOOTER_TOOLS: PageId[] = [
 ];
 const FOOTER_GUIDES: PageId[] = [
   'how-to-download-pinterest-videos',
-  'how-to-download-pinterest-video-in-gallery',
-  'download-pinterest-videos-iphone-android',
-  'how-to-download-pinterest-video-on-laptop',
 ];
 const footerTools = isEn ? [] : slotItems(FOOTER_TOOLS, (id) => navOf(id)?.label).slice(0, 6);
 const footerGuides = isEn ? [] : slotItems(FOOTER_GUIDES, (id) => navOf(id)?.label);
@@ -269,9 +266,6 @@ const matrixGroups = isEn
         category: t.matrix.devices,
         links: slotItems(
           [
-            'download-pinterest-videos-iphone-android',
-            'how-to-download-pinterest-video-in-gallery',
-            'how-to-download-pinterest-video-on-laptop',
             'pinterest-video-downloader-chrome',
             'how-to-download-pinterest-videos',
           ],

@@ -121,7 +121,7 @@
       },
       {
         "q": "İndirilen dosyalar nereye gidiyor?",
-        "a": "Tarayıcının indirme klasörüne: Android’de ve bilgisayarda **İndirilenler**, iPhone’da **Dosyalar** › **İndirilenler**. Videoyu galeride görmek için [[how-to-download-pinterest-video-in-gallery|galeriye kaydetme rehberine]] bakın."
+        "a": "Tarayıcının indirme klasörüne: Android’de ve bilgisayarda **İndirilenler**, iPhone’da **Dosyalar** › **İndirilenler**. Videoyu galeride görmek için [[how-to-download-pinterest-videos|video indirme rehberine]] bakın."
       },
       {
         "q": "Pinterest’ten video indirmek yasal mı?",
@@ -133,7 +133,7 @@
       },
       {
         "q": "iPhone, Android ve PC’de çalışır mı?",
-        "a": "Evet. pintdownload.app adresini Safari, Chrome ya da Edge’de açmanız yeterli. Adım adım anlatım için [[download-pinterest-videos-iphone-android|iPhone ve Android rehberine]] ya da [[how-to-download-pinterest-video-on-laptop|PC rehberine]] bakın."
+        "a": "Evet. pintdownload.app adresini Safari, Chrome ya da Edge’de açmanız yeterli. Adım adım anlatım için [[how-to-download-pinterest-videos|video indirme rehberine]] bakın."
       }
     ]
   },
@@ -146,7 +146,7 @@
     "howToDescription": "Herkese açık bir Pinterest linkini kopyalayın, PintDownload’a yapıştırın, sonucu kontrol edin ve dosyayı ya da ZIP’i kaydedin."
   },
   "guides": {
-    "title": "Adım adım rehberler",
+    "title": "Adım adım rehber",
     "intro": "Cihaza ve hedefe göre talimatlar; ekranınızda göreceğiniz menü adlarıyla.",
     "items": [
       {
@@ -154,24 +154,6 @@
         "tag": "Rehber",
         "title": "Pinterest’ten video nasıl indirilir?",
         "blurb": "Linkten MP4’e bütün yöntem; telefonda ve bilgisayarda, uygulama kurmadan."
-      },
-      {
-        "page": "how-to-download-pinterest-video-in-gallery",
-        "tag": "Galeri",
-        "title": "Pinterest videosunu galeriye kaydetme",
-        "blurb": "Video Fotoğraflar’da ya da Galeri’de görünsün; görünmüyorsa ne yapmalı."
-      },
-      {
-        "page": "download-pinterest-videos-iphone-android",
-        "tag": "Telefon",
-        "title": "iPhone ve Android’de Pinterest video indirme",
-        "blurb": "iPhone’da Safari, Android’de Chrome ile adımlar; mağazadan uygulama kurmadan."
-      },
-      {
-        "page": "how-to-download-pinterest-video-on-laptop",
-        "tag": "PC",
-        "title": "Bilgisayara Pinterest video indirme",
-        "blurb": "Windows, Mac ya da Chromebook: linki kopyalayın, MP4 İndirilenler klasörüne insin."
       }
     ]
   },

@@ -30,8 +30,7 @@
     "lede": "La guía completa, **sin instalar apps**: copia el enlace del video, descárgalo en MP4 y guárdalo en tu celular o PC. Con soluciones para cuando Pinterest no te deja."
   },
   "intro": [
-    "La app de Pinterest solo deja descargar algunos videos, y con su marca de agua. Lo que sí tiene cada pin es un **enlace**, y con ese enlace PintDownload encuentra el MP4 público del video. Aquí está el método completo y qué hacer cuando falla.",
-    "¿Buscas los pasos para un dispositivo concreto? Hay guías para [[download-pinterest-videos-iphone-android|el celular]], para [[how-to-download-pinterest-video-in-gallery|la galería]] y para [[how-to-download-pinterest-video-on-laptop|la PC]]."
+    "La app de Pinterest solo deja descargar algunos videos, y con su marca de agua. Lo que sí tiene cada pin es un **enlace**, y con ese enlace PintDownload encuentra el MP4 público del video. Aquí está el método completo y qué hacer cuando falla."
   ],
   "sections": [
     {
@@ -57,7 +56,7 @@
     {
       "h2": "Dónde se guarda el video",
       "paragraphs": [
-        "En la carpeta **Descargas**. En Android lo ves también en la Galería o en Google Fotos; en el iPhone queda en la app **Archivos** hasta que lo pasas a Fotos. La [[how-to-download-pinterest-video-in-gallery|guía de la galería]] explica cómo hacerlo y qué revisar si no aparece."
+        "En la carpeta **Descargas**. En Android lo ves también en la Galería o en Google Fotos; en el iPhone queda en la app **Archivos** hasta que lo pasas a Fotos: ábrelo, toca **Compartir** y elige **Guardar video**."
       ]
     },
     {
@@ -120,7 +119,7 @@
       },
       {
         "q": "¿Cómo bajo videos de Pinterest en la PC?",
-        "a": "Igual que en el celular: copia la dirección del pin, pégala aquí y descarga. La [[how-to-download-pinterest-video-on-laptop|guía para PC]] tiene los detalles de Windows, Mac y Chromebook."
+        "a": "Igual que en el celular: copia la dirección del pin, pégala aquí y descarga. Funciona igual en Windows, Mac y Chromebook, y el MP4 queda en la carpeta **Descargas**."
       }
     ]
   },

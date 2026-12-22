@@ -31,7 +31,7 @@
   },
   "intro": [
     "In de Pinterest-app vind je bij veel foto’s de optie **Download afbeelding**, maar bij video’s van anderen meestal geen downloadknop. Je hebt dan de link van de pin nodig: daarmee haal je de MP4 op in PintDownload, in een paar tikken.",
-    "Hieronder staat het voor elk toestel: je telefoon (iPhone of Android) en je computer (laptop, pc, Mac of Chromebook). Wil je de video daarna in je galerij of filmrol hebben, lees dan ook [[how-to-download-pinterest-video-in-gallery|Pinterest video opslaan in je galerij]]."
+    "Hieronder staat het voor elk toestel: je telefoon (iPhone of Android) en je computer (laptop, pc, Mac of Chromebook), en hoe de video daarna in je galerij of filmrol komt."
   ],
   "sections": [
     {
@@ -106,7 +106,7 @@
       },
       {
         "q": "Waar vind ik de video na het downloaden?",
-        "a": "Op de iPhone in **Bestanden** › **Downloads**, op Android in **Downloads** en op de computer in je map **Downloads**. Hoe hij in Foto’s of je galerij komt, lees je in [[how-to-download-pinterest-video-in-gallery|video opslaan in je galerij]]."
+        "a": "Op de iPhone in **Bestanden** › **Downloads**, op Android in **Downloads** en op de computer in je map **Downloads**. Op de iPhone open je hem in **Bestanden**, tik je op **Deel** en kies je **Bewaar video** om hem in Foto’s te zetten. Op Android toont je galerij-app hem meestal in het album Download."
       },
       {
         "q": "Kan ik een video downloaden zonder app of account?",

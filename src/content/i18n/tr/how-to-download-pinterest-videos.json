@@ -29,8 +29,7 @@
     "lede": "**Programsız ve uygulamasız** tam yöntem: video Pininin linkini kopyalayın, MP4 olarak indirin, telefonunuza ya da bilgisayarınıza kaydedin. Video inmiyorsa çözümleri de burada."
   },
   "intro": [
-    "Pinterest uygulamasının kendi indirme seçeneği her videoda çıkmaz. Her Pinde olan şey ise bir linktir; PintDownload bu linkle videonun herkese açık **MP4** dosyasını bulur. Aşağıda yöntemin tamamı ve işler ters gittiğinde neye bakacağınız var.",
-    "Belirli bir cihaz için adımlar mı lazım? [[download-pinterest-videos-iphone-android|iPhone ve Android]], [[how-to-download-pinterest-video-in-gallery|galeriye kaydetme]] ve [[how-to-download-pinterest-video-on-laptop|PC ve laptop]] için ayrı rehberler var."
+    "Pinterest uygulamasının kendi indirme seçeneği her videoda çıkmaz. Her Pinde olan şey ise bir linktir; PintDownload bu linkle videonun herkese açık **MP4** dosyasını bulur. Aşağıda yöntemin tamamı ve işler ters gittiğinde neye bakacağınız var."
   ],
   "sections": [
     {
@@ -62,7 +61,7 @@
     {
       "h2": "İndirdiğim video nereye kaydedildi?",
       "paragraphs": [
-        "Tarayıcının indirme klasörüne: Android’de ve bilgisayarda **İndirilenler**, iPhone’da **Dosyalar** uygulamasının içindeki **İndirilenler**. Android’de Galeri ya da Google Fotoğraflar videoyu kendisi bulur; iPhone’da ise Fotoğraflar’a sizin taşımanız gerekir. [[how-to-download-pinterest-video-in-gallery|Galeriye kaydetme rehberi]] bunu ve video görünmediğinde yapılacakları anlatır."
+        "Tarayıcının indirme klasörüne: Android’de ve bilgisayarda **İndirilenler**, iPhone’da **Dosyalar** uygulamasının içindeki **İndirilenler**. Android’de Galeri ya da Google Fotoğraflar videoyu kendisi bulur; iPhone’da ise Fotoğraflar’a sizin taşımanız gerekir: videoyu Dosyalar’da açın, **Paylaş**’a dokunun ve **Videoyu Kaydet**’i seçin."
       ]
     }
   ],
@@ -114,7 +113,7 @@
       },
       {
         "q": "Bilgisayarda nasıl indiririm?",
-        "a": "Telefondakiyle aynı: Pinin adresini kopyalayın, buraya yapıştırın ve indirin. Windows, Mac ve Chromebook ayrıntıları [[how-to-download-pinterest-video-on-laptop|PC rehberinde]]."
+        "a": "Telefondakiyle aynı: Pinin adresini kopyalayın, buraya yapıştırın ve indirin. Windows, Mac ve Chromebook’ta da böyle çalışır; MP4 **İndirilenler** klasörüne kaydedilir."
       },
       {
         "q": "İndirdiğim videoyu duvar kağıdı yapabilir miyim?",

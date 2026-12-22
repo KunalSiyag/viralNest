@@ -116,7 +116,7 @@
       },
       {
         "q": "Tải về rồi file nằm ở đâu?",
-        "a": "Trong thư mục **Tải xuống** (Downloads) của máy. Trên iPhone, Safari lưu file vào app **Tệp** trước, rồi bạn chuyển sang app Ảnh theo [[how-to-download-pinterest-video-in-gallery|hướng dẫn lưu vào thư viện ảnh]]. Trên Android, video thường hiện luôn trong thư viện."
+        "a": "Trong thư mục **Tải xuống** (Downloads) của máy. Trên iPhone, Safari lưu file vào app **Tệp** trước, rồi bạn chuyển sang app Ảnh theo [[how-to-download-pinterest-videos|hướng dẫn tải video Pinterest]]. Trên Android, video thường hiện luôn trong thư viện."
       },
       {
         "q": "Dùng PintDownload có an toàn không?",
@@ -132,7 +132,7 @@
       },
       {
         "q": "Dùng trên iPhone, Android và máy tính được không?",
-        "a": "Được. Mở pintdownload.app trên Safari, Chrome hoặc Cốc Cốc. Có hướng dẫn riêng cho [[download-pinterest-videos-iphone-android|điện thoại]] và cho [[how-to-download-pinterest-video-on-laptop|máy tính]]."
+        "a": "Được. Mở pintdownload.app trên Safari, Chrome hoặc Cốc Cốc. [[how-to-download-pinterest-videos|Hướng dẫn tải video Pinterest]] có các bước cho cả điện thoại và máy tính."
       }
     ]
   },
@@ -153,24 +153,6 @@
         "tag": "Hướng dẫn",
         "title": "Cách tải video trên Pinterest",
         "blurb": "Từ link Ghim tới file MP4, kèm cách xử lý khi video bị mờ, mất tiếng hoặc không tải được."
-      },
-      {
-        "page": "download-pinterest-videos-iphone-android",
-        "tag": "Điện thoại",
-        "title": "Tải video Pinterest về điện thoại",
-        "blurb": "iPhone với Safari, Android và Samsung với Chrome, không cần cài app tải video."
-      },
-      {
-        "page": "how-to-download-pinterest-video-on-laptop",
-        "tag": "Máy tính",
-        "title": "Tải video Pinterest về máy tính",
-        "blurb": "Windows, laptop hay MacBook: dán link, file MP4 vào thư mục Tải xuống."
-      },
-      {
-        "page": "how-to-download-pinterest-video-in-gallery",
-        "tag": "Thư viện ảnh",
-        "title": "Lưu video Pinterest vào thư viện ảnh",
-        "blurb": "Đưa video vào app Ảnh trên iPhone, Bộ sưu tập trên Samsung hoặc Google Photos."
       }
     ]
   },

@@ -119,7 +119,7 @@
       },
       {
         "q": "Funktioniert das auf iPhone, iPad, Android und PC?",
-        "a": "Ja, in Safari, Chrome, Edge, Firefox oder Samsung Internet. Wie das Video danach in die Fotos-App oder die Galerie kommt, erklärt die [[how-to-download-pinterest-video-in-gallery|Galerie-Anleitung]]."
+        "a": "Ja, in Safari, Chrome, Edge, Firefox oder Samsung Internet. Wie das Video danach in die Fotos-App oder die Galerie kommt, erklärt die [[how-to-download-pinterest-videos|Anleitung zum Speichern]]."
       },
       {
         "q": "Was funktioniert nicht?",
@@ -144,7 +144,7 @@
     "howToDescription": "Öffentlichen Pinterest-Link kopieren, bei PintDownload einfügen, das Ergebnis prüfen und die Datei oder das ZIP speichern."
   },
   "guides": {
-    "title": "Anleitungen Schritt für Schritt",
+    "title": "Anleitung Schritt für Schritt",
     "intro": "Für jedes Gerät und jedes Ziel, mit den Menüpunkten, die du auf deinem Bildschirm siehst.",
     "items": [
       {
@@ -152,24 +152,6 @@
         "tag": "Anleitung",
         "title": "Pinterest-Videos speichern: So geht’s",
         "blurb": "Vom Link zum MP4, auf dem Handy und am PC, ohne App."
-      },
-      {
-        "page": "how-to-download-pinterest-video-in-gallery",
-        "tag": "Galerie",
-        "title": "Pinterest-Video in der Galerie speichern",
-        "blurb": "Damit das Video in der Galerie oder in der Fotos-App landet, und was du tust, wenn es fehlt."
-      },
-      {
-        "page": "download-pinterest-videos-iphone-android",
-        "tag": "Handy",
-        "title": "Pinterest-Video auf iPhone & Android herunterladen",
-        "blurb": "Safari auf dem iPhone, Chrome oder Samsung Internet auf Android, ohne App aus dem Store."
-      },
-      {
-        "page": "how-to-download-pinterest-video-on-laptop",
-        "tag": "PC",
-        "title": "Pinterest-Video am PC herunterladen",
-        "blurb": "Windows, Mac oder Chromebook: Adresse kopieren, das MP4 landet im Downloads-Ordner."
       }
     ]
   },

@@ -122,7 +122,7 @@
       },
       {
         "q": "هل يعمل على الآيفون والأندرويد والكمبيوتر؟",
-        "a": "نعم، افتح pintdownload.app في Safari أو Chrome أو Edge. وهناك شرح بالخطوات [[download-pinterest-videos-iphone-android|للآيفون والأندرويد]] و[[how-to-download-pinterest-video-on-laptop|للكمبيوتر]]."
+        "a": "نعم، افتح pintdownload.app في Safari أو Chrome أو Edge. ويشرح [[how-to-download-pinterest-videos|دليل التحميل]] الخطوات للجوال والكمبيوتر."
       },
       {
         "q": "هل يجوز أن أستخدم ما أحمّله؟",
@@ -139,7 +139,7 @@
     "howToDescription": "انسخ رابطًا عامًا من بنترست، والصقه في PintDownload، وراجع النتيجة، ثم احفظ الملف أو ملف ZIP."
   },
   "guides": {
-    "title": "شروحات خطوة بخطوة",
+    "title": "شرح خطوة بخطوة",
     "intro": "خطوات لكل جهاز ولكل مكان حفظ، بأسماء القوائم التي تظهر على شاشتك.",
     "items": [
       {
@@ -147,24 +147,6 @@
         "tag": "شرح",
         "title": "طريقة تحميل فيديو من بنترست",
         "blurb": "الطريقة كاملة من الرابط إلى ملف MP4، وماذا تفعل إذا لم يعمل التحميل."
-      },
-      {
-        "page": "how-to-download-pinterest-video-in-gallery",
-        "tag": "الاستديو",
-        "title": "حفظ فيديو بنترست في الاستديو",
-        "blurb": "ليظهر الفيديو في الاستديو أو تطبيق الصور، وأين تجده إن لم يظهر."
-      },
-      {
-        "page": "download-pinterest-videos-iphone-android",
-        "tag": "الجوال",
-        "title": "تحميل فيديو بنترست على الآيفون والأندرويد",
-        "blurb": "الخطوات في Safari على الآيفون وفي Chrome على الأندرويد، بدون تطبيقات."
-      },
-      {
-        "page": "how-to-download-pinterest-video-on-laptop",
-        "tag": "الكمبيوتر",
-        "title": "تحميل فيديو من بنترست للكمبيوتر",
-        "blurb": "ويندوز أو ماك أو كروم بوك: انسخ الرابط واحفظ ملف MP4 في مجلد التنزيلات."
       }
     ]
   },

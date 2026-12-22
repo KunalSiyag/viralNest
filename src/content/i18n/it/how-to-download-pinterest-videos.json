@@ -50,7 +50,7 @@
     {
       "h2": "Su PC o Mac: copia l’URL",
       "paragraphs": [
-        "Sul computer non serve nemmeno il menu: apri il Pin video su pinterest.it e copia l’URL dalla **barra degli indirizzi**. Incollalo su PintDownload e salva l’MP4, che finisce nella cartella **Download**. I dettagli, anche per Chromebook, sono nella guida per [[how-to-download-pinterest-video-on-laptop|scaricare video da Pinterest su PC]]."
+        "Sul computer non serve nemmeno il menu: apri il Pin video su pinterest.it e copia l’URL dalla **barra degli indirizzi**. Incollalo su PintDownload e salva l’MP4, che finisce nella cartella **Download**. Funziona allo stesso modo su Windows, Mac e Chromebook."
       ]
     },
     {
@@ -62,7 +62,7 @@
         "Il link contiene `/pin/` o inizia con `pin.it`? Se vedi solo `nomeutente/nome-bacheca/` è una bacheca: usa lo strumento per [[pinterest-board-downloader|scaricare una bacheca Pinterest]].",
         "Il Pin si muove ma è una GIF? Salvala come GIF animata con lo strumento per [[pinterest-gif-downloader|scaricare GIF da Pinterest]].",
         "Il Pin è privato, sta in una bacheca segreta o è stato eliminato? Allora non c’è niente di pubblico da scaricare.",
-        "Il download è finito ma il video non si vede? Segui la guida per [[how-to-download-pinterest-video-in-gallery|salvare i video di Pinterest in Galleria]]."
+        "Il download è finito ma il video non si vede? Su iPhone è nell’app **File**, su Android nella cartella **Download**: segui i passaggi qui sopra."
       ]
     }
   ],
