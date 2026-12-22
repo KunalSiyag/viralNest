@@ -25,7 +25,7 @@
   },
   "hero": {
     "h1": "โหลดรูปโปรไฟล์ Pinterest",
-    "lede": "วางลิงก์โปรไฟล์สาธารณะ แล้วดูหรือเซฟรูปโปรไฟล์ใน**ขนาดใหญ่ที่สุดที่ Pinterest เผยแพร่** (ปกติราว 600×600 พิกเซล)"
+    "lede": "วางลิงก์โปรไฟล์สาธารณะ แล้วดูหรือเซฟรูปโปรไฟล์ใน**ขนาดใหญ่ที่สุดที่ Pinterest เผยแพร่** (ขนาดขึ้นอยู่กับแต่ละบัญชี)"
   },
   "intro": [
     "อยากเห็นรูปโปรไฟล์ของบัญชีหนึ่งแบบเต็มรูป ไม่ใช่วงกลมเล็กๆ บนหน้าโปรไฟล์? วางลิงก์โปรไฟล์สาธารณะในช่องด้านบน แล้วเปิดดูหรือเซฟรูปในขนาดใหญ่ที่สุดที่ Pinterest เผยแพร่",
@@ -49,7 +49,7 @@
     {
       "h2": "ได้รูปขนาดเท่าไร",
       "paragraphs": [
-        "Pinterest เผยแพร่รูปโปรไฟล์ไว้ไม่ใหญ่มาก ปกติราว 600×600 พิกเซล และบางบัญชีเล็กกว่านั้น PintDownload เลือกขนาดใหญ่ที่สุดที่มีให้ แต่จะไม่ขยายภาพหรือเติมพิกเซลขึ้นมาเอง รูปที่ได้จึงชัดกว่าวงกลมเล็กๆ บนหน้าโปรไฟล์ แต่ไม่ใช่ภาพความละเอียดสูงสำหรับงานพิมพ์"
+        "ขนาดรูปโปรไฟล์ไม่ตายตัว ขึ้นอยู่กับรูปที่เจ้าของบัญชีอัปโหลด จากโปรไฟล์แบรนด์ 12 บัญชีที่เราเช็กในเดือนธันวาคม 2026 รูปที่ใหญ่ที่สุดกว้างตั้งแต่ 165 ถึง 1,218 พิกเซล และครึ่งหนึ่งกว้าง 600 พิกเซลขึ้นไป PintDownload เลือกขนาดใหญ่ที่สุดที่มีให้ แต่จะไม่ขยายภาพหรือเติมพิกเซลขึ้นมาเอง รูปที่ได้จึงชัดกว่าวงกลมเล็กๆ บนหน้าโปรไฟล์ แต่ไม่ใช่ภาพความละเอียดสูงสำหรับงานพิมพ์"
       ]
     },
     {
@@ -93,7 +93,7 @@
       },
       {
         "q": "ได้รูปโปรไฟล์ความละเอียดเท่าไร?",
-        "a": "ปกติไม่เกินราว 600×600 พิกเซล ตามที่ Pinterest เผยแพร่ บางบัญชีเล็กกว่านั้น เราไม่สัญญาว่าจะได้รูป HD และไม่ขยายภาพเพิ่มเอง"
+        "a": "ขึ้นอยู่กับบัญชี เราเซฟขนาดใหญ่ที่สุดที่ Pinterest เผยแพร่ จากโปรไฟล์แบรนด์ 12 บัญชีที่เราเช็กในเดือนธันวาคม 2026 รูปกว้างตั้งแต่ 165 ถึง 1,218 พิกเซล เราไม่สัญญาว่าจะได้รูป HD และไม่ขยายภาพเพิ่มเอง"
       },
       {
         "q": "คัดลอกลิงก์โปรไฟล์จากแอปยังไง?",
@@ -126,9 +126,9 @@
     "howToDescription": "วางลิงก์โปรไฟล์สาธารณะ แล้วดูหรือเซฟรูปโปรไฟล์ในขนาดใหญ่ที่สุดที่ Pinterest เผยแพร่"
   },
   "datePublished": "2026-10-16",
-  "dateModified": "2026-10-16",
+  "dateModified": "2026-12-22",
   "review": {
-    "writer": "writer-th (agent), 2026-10-16. Title changed from the plan's ขนาดเต็ม (full size, an original-size claim the check rejects) to ขนาดใหญ่สุด: see docs/i18n/research/th-slug-requests.md. For the native reviewer: verify แชร์ › คัดลอกลิงก์ on a profile in the Thai app.",
+    "writer": "writer-th (agent), 2026-10-16. Title changed from the plan's ขนาดเต็ม (full size, an original-size claim the check rejects) to ขนาดใหญ่สุด: see docs/i18n/research/th-slug-requests.md. For the native reviewer: verify แชร์ › คัดลอกลิงก์ on a profile in the Thai app. Updated 2026-12-22 (agent, not native-reviewed): the size copy follows the English page’s measured range (165–1,218 px wide on 12 brand profiles) instead of “about 600×600”.",
     "nativeReviewer": "review-th (agent, native review), 2026-10-17: read on the live build at 390/1440 for fluency, friendly-neutral register (no ครับ/ค่ะ/ท่าน), search vocabulary (โหลด/ดาวน์โหลด/เซฟ, คอม, ไอแพด, ให้ชัด), glossary (พิน, บอร์ด, บอร์ดส่วนตัว, พินหลายรูป, วิดีโอ not วีดีโอ, ลิงก์), honesty (720p/1080p conditional, 1200 px, no 4K promise, MP3 made in the browser, no watermark from us) and English leftovers. Pinterest labels rechecked on help.pinterest.com/th/article/download-an-image on 2026-10-17: ไอคอนจุดไข่ปลา › ดาวน์โหลดรูปภาพ, บันทึก saves to a board, หน้าฟีดหลัก, not every Pin can be downloaded. แชร์ › คัดลอกลิงก์ is the standard Thai share-sheet wording but was not checked in the Thai app on a device. No copy changes needed; 600×600 matches the English page."
   }
 }
