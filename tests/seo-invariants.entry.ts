@@ -175,6 +175,17 @@ describe('blog indexation allowlist', () => {
   });
 });
 
+describe('blog post dates', () => {
+  it('dates no post before 23 Jul 2026, when blog.ts was first committed and pintdownload.app registered', () => {
+    for (const p of getAllPosts()) {
+      assert.match(p.datePublished, /^\d{4}-\d{2}-\d{2}$/, p.slug);
+      assert.match(p.dateModified, /^\d{4}-\d{2}-\d{2}$/, p.slug);
+      assert.ok(p.datePublished >= '2026-07-23', `${p.slug} is dated ${p.datePublished}`);
+      assert.ok(p.dateModified >= p.datePublished, `${p.slug} was modified before it was published`);
+    }
+  });
+});
+
 describe('SITEMAP_ROUTES money coverage', () => {
   it('includes all core money paths and excludes rss/api', () => {
     const paths = new Set(SITEMAP_ROUTES.map((r) => r.path));
