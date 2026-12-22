@@ -490,7 +490,7 @@ Flow:
 ### 6.5 `get_pinterest_profile_picture`
 
 - **title**: Get a Pinterest profile picture
-- **description**: Get the profile picture (avatar, PFP, DP) of a public Pinterest account in the largest public size (1200 px; Pinterest does not serve originals publicly), with a download link. Accepts a profile link, a board link (uses the board owner), or a username.
+- **description**: Get the profile picture (avatar, PFP, DP) of a public Pinterest account in the largest size Pinterest serves for it (up to the original upload; sizes vary by account), with a download link. Accepts a profile link, a board link (uses the board owner), or a username.
 - **annotations**: same as 6.2.
 - **input**: `{ url }`, same description and username handling as 6.4.
 - Calls `extractPinterest({ url, intent: 'avatar' }, { expect: 'avatar' })`.

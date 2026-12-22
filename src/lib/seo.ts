@@ -137,8 +137,8 @@ export const TOOL_LINKS = [
   },
   {
     href: '/pinterest-video-downloader-chrome',
-    title: 'Chrome Extension Tool',
-    blurb: '1-click browser download tool for Chrome, Safari, and Edge.',
+    title: 'Bookmarklet',
+    blurb: 'One click on a Pinterest page opens it in PintDownload. No extension.',
     badge: 'Chrome',
   },
   {

@@ -5,59 +5,66 @@ import HowToSteps from '../components/seo/HowToSteps.astro';
 import FaqSection from '../components/seo/FaqSection.astro';
 import RelatedTools from '../components/seo/RelatedTools.astro';
 import BookmarkletGuide from '../components/seo/BookmarkletGuide.astro';
-import { BRAND } from '../lib/brand';
 import { webPageSchema, softwareAppSchema, howToSchema, faqSchema } from '../lib/seo';
 import { absoluteUrl } from '../lib/urls';
 
 const path = '/pinterest-video-downloader-chrome';
 const pageUrl = absoluteUrl(path);
-const title = 'Pinterest Video Downloader Chrome — 1-Click Browser Tool';
+const title = 'Pinterest Downloader Bookmarklet for Chrome, Edge & Firefox';
 const description =
-  'Pinterest video downloader for Chrome: a 1-click bookmarklet, not a store extension. Save public videos, photos, and boards from the tab you are on.';
+  'Not a browser extension: a free bookmarklet. Click it on a Pinterest pin, board or profile and PintDownload opens with that link. Chrome, Edge, Firefox.';
 
 const steps = [
   {
-    title: 'Drag Bookmarklet to Chrome Bookmarks Bar',
-    body: 'Drag our interactive "PintDownload" button directly to your Chrome, Safari, or Edge bookmarks bar.',
+    title: 'Drag the bookmarklet to your bookmarks bar',
+    body: 'Show the bookmarks bar (Ctrl+Shift+B, or Cmd+Shift+B on a Mac) and drag the yellow bookmarklet button on this page onto it.',
   },
   {
-    title: 'Browse Pinterest.com',
-    body: 'Browse Pinterest normally. When you find a video, pin, or board you want to save, stay on that page.',
+    title: 'Open a pin, board or profile',
+    body: 'Browse pinterest.com as usual and open the video, photo, board or profile you want to save.',
   },
   {
-    title: 'Click Bookmarklet to Instantly Download',
-    body: 'Click your PintDownload bookmarklet once in your toolbar — it instantly launches PintDownload with your current pin URL prefilled.',
+    title: 'Click the bookmarklet',
+    body: 'PintDownload opens in a new tab with that link filled in and fetches the files. Download them from there.',
   },
 ];
 
 const faqs = [
   {
-    q: 'Does PintDownload work as a Chrome Extension?',
-    a: 'Yes! You can install our 1-click drag-and-drop bookmarklet on Google Chrome, Edge, Safari, and Brave. It acts just like a Chrome extension without consuming browser RAM or requiring background extension permissions.',
+    q: 'Is PintDownload a Chrome extension?',
+    a: 'No. PintDownload has no extension in the Chrome Web Store or any other add-on store. This page gives you a bookmarklet instead: a bookmark that holds a few lines of JavaScript. It does the job of a simple extension, but nothing is installed and nothing runs in the background.',
   },
   {
-    q: 'Why is a bookmarklet safer than installing Chrome web store extensions?',
-    a: 'Web store extensions often request invasive browser permissions (reading all site data, tracking tabs). Our bookmarklet uses pure client-side JavaScript that only runs when you click it.',
+    q: 'What happens when I click the bookmarklet?',
+    a: 'It reads the address of the Pinterest page you are on and opens PintDownload in a new tab with that address filled in. PintDownload then fetches the files, just as if you had pasted the link yourself. On a page that is not Pinterest, it only shows a short message.',
   },
   {
-    q: 'Can I use this Chrome downloader tool on Mac and Windows?',
-    a: 'Yes. It works seamlessly across Windows 11/10, macOS, Linux, and Chromebook desktops running Chrome, Edge, Safari, or Opera.',
+    q: 'Why a bookmarklet instead of an extension?',
+    a: 'A bookmarklet needs no permissions. It cannot see your other tabs or your history, and it only runs when you click it. Many extensions ask to read and change data on every site you visit, so check what an extension asks for before you install one. To remove the bookmarklet, delete the bookmark.',
   },
   {
-    q: 'Is there a Pinterest video downloader Chrome extension I need to install?',
-    a: 'You do not need a Chrome Web Store extension. The bookmarklet on this page is the 1-click Chrome downloader: drag it to the bookmarks bar, open a pin, click once.',
+    q: 'Which browsers does it work in?',
+    a: 'Chrome and Firefox on Windows, macOS, Linux and ChromeOS, and browsers built on Chrome’s engine, such as Edge, Brave and Opera. Safari does not run bookmarklets on Pinterest pages, because it applies Pinterest’s security policy to them. In Safari, copy the pin’s link and paste it into PintDownload instead.',
+  },
+  {
+    q: 'Does it work on a phone?',
+    a: 'Not well. On iPhone and iPad it does not run on Pinterest pages, and on Android it is awkward to reach. On a phone, copy the link in the Pinterest app (Share, then Copy link) and paste it into PintDownload.',
+  },
+  {
+    q: 'Does Pinterest’s own Chrome extension download files?',
+    a: 'No. Pinterest’s Save button extension saves pins to your Pinterest boards, not files to your computer. To get the file, use the bookmarklet or paste the link into PintDownload.',
   },
 ];
 
 const jsonLd = [
   webPageSchema({ name: title, description, url: pageUrl }),
   softwareAppSchema({
-    name: 'Pinterest Video Downloader Chrome & Browser Tool',
+    name: 'PintDownload bookmarklet for Chrome, Edge and Firefox',
     description,
     url: pageUrl,
   }),
   howToSchema({
-    name: 'How to Use Pinterest Video Downloader in Chrome',
+    name: 'How to download from Pinterest with the PintDownload bookmarklet',
     description,
     steps: steps.map((s) => ({ name: s.title, text: s.body })),
   }),
@@ -66,41 +73,43 @@ const jsonLd = [
 ---
 
 <BaseLayout field="red" title={title} description={description} canonicalUrl={pageUrl} jsonLd={jsonLd} fullBleed>
-  <!-- Minimalist Hero card matching original downloader layout -->
-  <TicketHero title={"Pinterest Video Downloader Chrome Tool"} variant="hub" />
+  <TicketHero
+    title={'Pinterest Downloader Bookmarklet <span class="block mt-2 text-[0.5em] leading-none">for Chrome, Edge &amp; Firefox</span>'}
+    lede={'Not an extension: a <strong>one-click bookmark</strong>. Click it on a Pinterest pin, board or profile and PintDownload opens with that link.'}
+    variant="hub"
+  />
 
-  <!-- SEO Content downside -->
   <article class="tool-body flex flex-col w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16 text-start">
     <div class="w-full max-w-3xl mb-8 counter-rule pt-4">
       <p class="text-slate-700 dark:text-slate-300 text-base sm:text-lg lg:text-xl max-w-3xl mx-auto mb-4 leading-relaxed">
-        1-Click download tool for <strong class="text-slate-900 dark:text-white">Google Chrome, Safari, and Edge</strong> browsers — save HD MP4 videos and pins without leaving Pinterest.
+        Looking for a Pinterest downloader <strong class="text-slate-900 dark:text-white">extension</strong>? This is the nearest thing without installing one: a bookmark in your bookmarks bar.
+        On any Pinterest pin, board or profile, click it and PintDownload opens in a new tab with that link filled in.
       </p>
     </div>
 
-    <!-- Unique Chrome Feature Cards -->
     <div class="w-full max-w-5xl grid sm:grid-cols-3 gap-4 text-start text-sm mb-12">
       <div class="pt-3 border-t-2 border-[var(--ink)]">
         <div class="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-950/50 text-rose-700 dark:text-rose-300 flex items-center justify-center font-bold mb-3">🌐</div>
-        <h3 class="font-extrabold text-slate-900 dark:text-white mb-1.5 text-base">Chrome &amp; Edge Integration</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Drag-and-drop bookmarklet bar integration provides instant extension functionality directly inside Chrome and Edge.</p>
+        <h3 class="font-extrabold text-slate-900 dark:text-white mb-1.5 text-base">Chrome, Edge and Firefox</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Works in desktop Chrome, Firefox and browsers built on Chrome’s engine. Safari blocks it on Pinterest pages, so in Safari paste the link instead.</p>
       </div>
 
       <div class="pt-3 border-t-2 border-[var(--ink)]">
         <div class="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-950/50 text-rose-700 dark:text-rose-300 flex items-center justify-center font-bold mb-3">🛡️</div>
-        <h3 class="font-extrabold text-slate-900 dark:text-white mb-1.5 text-base">Zero Permission Risks</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">No store extensions tracking your private data or history. Safe, lightweight, and zero RAM overhead.</p>
+        <h3 class="font-extrabold text-slate-900 dark:text-white mb-1.5 text-base">No permissions</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">A bookmarklet cannot see your other tabs or your history. It runs only when you click it, and only reads the address of the page you are on.</p>
       </div>
 
       <div class="pt-3 border-t-2 border-[var(--ink)]">
         <div class="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-950/50 text-rose-700 dark:text-rose-300 flex items-center justify-center font-bold mb-3">🚀</div>
-        <h3 class="font-extrabold text-slate-900 dark:text-white mb-1.5 text-base">1-Click Tab prefills</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Clicking the bookmarklet on any Pinterest pin opens PintDownload with the video URL prefilled and ready to export.</p>
+        <h3 class="font-extrabold text-slate-900 dark:text-white mb-1.5 text-base">One click from the pin</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">On a pin, board or profile, click the bookmarklet. PintDownload opens in a new tab with that link ready.</p>
       </div>
     </div>
 
     <BookmarkletGuide />
-    <HowToSteps title="How to use Pinterest downloader in Chrome" intro="3 steps for 1-click Chrome downloads." exampleUrl="https://pin.it/…" exampleLabel="Pinterest Link" steps={steps} visual stripe={true} />
-    <FaqSection items={faqs} title="Chrome Extension FAQs" />
+    <HowToSteps title="How to use the bookmarklet" intro="Add it once, then it is one click from any pin. Windows, Mac, Linux and Chromebook." exampleUrl="https://pin.it/…" exampleLabel="Pinterest Link" steps={steps} visual stripe={true} />
+    <FaqSection items={faqs} title="Bookmarklet FAQs" />
     <RelatedTools currentPath={path} />
   </article>
 </BaseLayout>

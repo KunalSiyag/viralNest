@@ -54,8 +54,8 @@ const brandTr = locale === 'tr'; // Turkish caps: brand names in lang="en" (inli
           )}
         </li>
         <li>
-          <h3 class="t-label text-stock-canary mb-1.5">{brandTr && ui ? <Fragment set:html={headingHtml(ui.bookmarklet.safariTitle, 'tr')} /> : ui ? ui.bookmarklet.safariTitle : 'Safari'}</h3>
-          <p class="text-slate-200 leading-relaxed">{ui ? ui.bookmarklet.safariBody : '\nDrag to Favorites. On iPhone or iPad, bookmark any page, edit its URL, and paste the bookmarklet code.\n'}</p>
+          <h3 class="t-label text-stock-canary mb-1.5">{brandTr && ui ? <Fragment set:html={headingHtml(ui.bookmarklet.safariTitle, 'tr')} /> : ui ? ui.bookmarklet.safariTitle : 'Firefox and Safari'}</h3>
+          <p class="text-slate-200 leading-relaxed">{ui ? ui.bookmarklet.safariBody : '\nIn Firefox, drag it to the bookmarks toolbar. Safari won’t run bookmarklets on Pinterest pages, so in Safari copy the pin link and paste it into PintDownload.\n'}</p>
         </li>
         <li>
           <h3 class="t-label text-stock-canary mb-1.5">{ui ? ui.bookmarklet.useTitle : 'Use it'}</h3>

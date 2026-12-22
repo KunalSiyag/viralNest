@@ -26,7 +26,7 @@ export const BLOG_TOOLS: BlogTool[] = [
   { href: '/pinterest-gif-downloader', title: 'GIF Downloader', blurb: 'Download animated GIF pins without quality loss.', badge: 'GIF' },
   { href: '/download-pinterest-videos-iphone-android', title: 'iPhone & Android Gallery Saver', blurb: 'Save Pinterest videos directly to your phone camera roll.', badge: 'Mobile' },
   { href: '/pinterest-carousel-downloader', title: 'Carousel Downloader', blurb: 'Download all photos and slides from multi-image pins.', badge: 'Slides' },
-  { href: '/pinterest-video-downloader-chrome', title: 'Chrome Extension Tool', blurb: '1-click browser download tool for Chrome, Safari, and Edge.', badge: 'Chrome' },
+  { href: '/pinterest-video-downloader-chrome', title: 'Bookmarklet', blurb: 'One click on a Pinterest page opens it in PintDownload. No extension.', badge: 'Chrome' },
   { href: '/how-to-download-pinterest-video-in-gallery', title: 'Gallery Video Saver', blurb: 'Step-by-step guide to saving Pinterest videos in phone gallery.', badge: 'Gallery' },
   { href: '/how-to-download-pinterest-video-on-laptop', title: 'Laptop & PC Downloader', blurb: 'Download Pinterest videos as MP4 on Mac, Windows, & PC.', badge: 'PC' },
   { href: '/pinterest-profile-picture-downloader', title: 'Profile Picture Downloader', blurb: 'Save the largest profile photo Pinterest publishes.', badge: 'PFP' },
