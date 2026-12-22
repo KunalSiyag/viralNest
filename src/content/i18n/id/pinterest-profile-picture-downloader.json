@@ -51,7 +51,7 @@
     {
       "h2": "Resolusinya berapa?",
       "paragraphs": [
-        "Tergantung foto yang diunggah pemilik akun. Pinterest biasanya menyimpan foto profil sekitar **600 × 600 px**. PintDownload mengambil file publik terbesar dan tidak memperbesarnya atau memberi filter supaya terlihat HD. Karena itu halaman ini menyebut “ukuran penuh”, bukan “HD”: kalau fotonya kecil, yang kamu dapat juga kecil."
+        "Tergantung foto yang diunggah pemilik akun, jadi ukurannya tidak tetap. Di 12 profil brand yang kami cek pada Desember 2026, lebar file publik terbesarnya antara **165 dan 1.218 px**, dan separuhnya 600 px atau lebih. PintDownload mengambil file publik terbesar dan tidak memperbesarnya atau memberi filter supaya terlihat HD. Karena itu halaman ini menyebut “ukuran penuh”, bukan “HD”: kalau fotonya kecil, yang kamu dapat juga kecil."
       ]
     },
     {
@@ -103,7 +103,7 @@
       },
       {
         "q": "Resolusinya berapa, bisa HD?",
-        "a": "Biasanya sekitar 600 × 600 px, karena segitulah ukuran yang disimpan Pinterest untuk kebanyakan foto profil. Kami mengambil file publik terbesar dan tidak memperbesarnya. Kalau pemilik akun mengunggah foto kecil, versi yang lebih besar memang tidak ada."
+        "a": "Tergantung akunnya. Di 12 profil brand yang kami cek pada Desember 2026, lebarnya antara 165 dan 1.218 px. Kami mengambil file publik terbesar dan tidak memperbesarnya. Kalau pemilik akun mengunggah foto kecil, versi yang lebih besar memang tidak ada."
       },
       {
         "q": "Apakah ini sama dengan download semua Pin di profil?",
@@ -136,9 +136,9 @@
     "howToDescription": "Tempel link profil publik Pinterest untuk melihat dan menyimpan foto profilnya dalam ukuran terbesar yang dipublikasikan."
   },
   "datePublished": "2026-10-16",
-  "dateModified": "2026-10-16",
+  "dateModified": "2026-12-22",
   "review": {
-    "writer": "writer-id (agent), 2026-10-16. Cek: opsi “Bagikan” › “Salin tautan” di halaman profil sendiri pada aplikasi Pinterest Indonesia.",
+    "writer": "writer-id (agent), 2026-10-16. Cek: opsi “Bagikan” › “Salin tautan” di halaman profil sendiri pada aplikasi Pinterest Indonesia. Updated 2026-12-22 (agent, not native-reviewed): the size copy follows the English page’s measured range (165–1,218 px wide on 12 brand profiles) instead of “about 600×600”.",
     "nativeReviewer": "review-id (agent, native review), 2026-10-17: read on the live build at 390/1440 for fluency, kamu register (no Anda), search vocabulary (download/cara download/di HP/ke galeri/tanpa watermark), glossary (Pin, papan in steps, board in titles, tautan in the form, struk, BATAL), honesty (720p/1080p conditional, 1200 px, no 4K, MP3 made in the browser) and English leftovers. Pinterest labels rechecked on help.pinterest.com/id: ikon elipsis › Unduh gambar, Salin tautan, Kirim, Simpan (ke papan), tidak semua Pin dapat diunduh. OS labels (Simpan Video/Simpan Gambar, File › Unduhan, Foto, File Saya, Ekstrak, Galeri/Google Foto) are the standard Indonesian iOS/Android names, not checked on a device."
   }
 }

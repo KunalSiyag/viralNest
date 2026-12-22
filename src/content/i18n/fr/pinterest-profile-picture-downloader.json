@@ -37,7 +37,7 @@
   "features": [
     {
       "h": "En grand, sans agrandissement",
-      "p": "La plus grande version publiée, en général jusqu’à environ 600 × 600 px. Rien n’est gonflé artificiellement."
+      "p": "La plus grande version que Pinterest publie. Sa taille dépend du compte : de 165 à 1218 px de large sur 12 profils de marques vérifiés en décembre 2026. Rien n’est gonflé artificiellement."
     },
     {
       "h": "Liens de profil",
@@ -96,7 +96,7 @@
       },
       {
         "q": "Quelle taille fait vraiment une photo de profil Pinterest ?",
-        "a": "La plus grande que Pinterest publie pour ce compte, en général jusqu’à environ 600 × 600 px. Nous n’agrandissons pas l’image et n’inventons aucun pixel."
+        "a": "Cela dépend du compte. Nous récupérons la plus grande version que Pinterest publie pour cette photo. Sur 12 profils de marques vérifiés en décembre 2026, elle faisait de 165 à 1218 px de large, et la moitié atteignait 600 px ou plus. Nous n’agrandissons pas l’image et n’inventons aucun pixel."
       },
       {
         "q": "« PP », photo de profil, avatar : c’est la même chose ?",
@@ -129,9 +129,9 @@
     "howToDescription": "Coller le lien d’un profil Pinterest public et enregistrer sa photo de profil dans la plus grande taille publiée."
   },
   "datePublished": "2026-10-16",
-  "dateModified": "2026-10-16",
+  "dateModified": "2026-12-22",
   "review": {
-    "writer": "writer-fr (agent), 2026-10-16. Legal line (art. 9 Code civil) is plain guidance from the research, not legal advice; reviewer to confirm tone for BE/CA readers.",
+    "writer": "writer-fr (agent), 2026-10-16. Legal line (art. 9 Code civil) is plain guidance from the research, not legal advice; reviewer to confirm tone for BE/CA readers. Updated 2026-12-22 (agent, not native-reviewed): the size copy follows the English page’s measured range (165–1,218 px wide on 12 brand profiles) instead of “about 600×600”.",
     "nativeReviewer": "review-fr (agent, relecture native), 2026-10-16: fluency, vous register, search vocabulary, U+00A0 typography and honesty checked on the built page. \"jusqu’à environ 600 × 600 px\" word order; feature no longer suggests a bare username is accepted. Live check: the avatar image still returns 403 (extractor upgradeAvatarUrl, reported)."
   }
 }

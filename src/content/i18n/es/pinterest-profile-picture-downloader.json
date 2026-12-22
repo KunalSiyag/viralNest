@@ -50,7 +50,7 @@
     {
       "h2": "¿De qué tamaño es la foto de perfil?",
       "paragraphs": [
-        "Depende de la imagen que subió la cuenta. Muchas fotos de perfil de Pinterest rondan los **600 × 600 px**. PintDownload pide la versión más grande que Pinterest publica y no la agranda ni le aplica filtros para que parezca HD: si la foto es pequeña, la recibes pequeña."
+        "Depende de la imagen que subió la cuenta: no hay un tamaño fijo. En 12 perfiles de marcas que revisamos en diciembre de 2026, la versión más grande que publica Pinterest medía entre **165 y 1218 px** de ancho, y la mitad llegaba a 600 px o más. PintDownload pide esa versión y no la agranda ni le aplica filtros para que parezca HD: si la foto es pequeña, la recibes pequeña."
       ]
     },
     {
@@ -102,7 +102,7 @@
       },
       {
         "q": "¿En qué resolución se descarga?",
-        "a": "En la más grande que Pinterest publica para esa cuenta, que suele rondar los 600 × 600 px. Si la persona subió una foto pequeña, no existe una versión más grande."
+        "a": "En la más grande que Pinterest publica para esa cuenta, y eso depende de la foto que se subió. En 12 perfiles de marcas que revisamos en diciembre de 2026, iba de 165 a 1218 px de ancho. Si la persona subió una foto pequeña, no existe una versión más grande."
       },
       {
         "q": "¿Es lo mismo que descargar el perfil en ZIP?",
@@ -135,9 +135,9 @@
     "howToDescription": "Pega el enlace de un perfil público de Pinterest y guarda su foto de perfil en el tamaño más grande disponible."
   },
   "datePublished": "2026-10-16",
-  "dateModified": "2026-10-16",
+  "dateModified": "2026-12-22",
   "review": {
-    "writer": "writer-es (agent), 2026-10-16. Verificar en el celular: Compartir › Copiar enlace desde tu propio perfil en la app",
+    "writer": "writer-es (agent), 2026-10-16. Verificar en el celular: Compartir › Copiar enlace desde tu propio perfil en la app Updated 2026-12-22 (agent, not native-reviewed): the size copy follows the English page’s measured range (165–1,218 px wide on 12 brand profiles) instead of “about 600×600”.",
     "nativeReviewer": "review-es (agent, revisión nativa), 2026-10-16: schema.appName como sustantivo (Descargador de fotos de perfil), como el resto"
   }
 }

@@ -26,7 +26,7 @@
   },
   "hero": {
     "h1": "Tải avatar Pinterest",
-    "lede": "Xem **ảnh đại diện** phóng to và lưu bản lớn nhất Pinterest công khai, thường khoảng **600×600**."
+    "lede": "Xem **ảnh đại diện** phóng to và lưu bản lớn nhất Pinterest công khai. Kích thước tùy từng tài khoản."
   },
   "intro": [
     "Trên Pinterest, ảnh đại diện (Pinterest gọi là **Ảnh hồ sơ**) chỉ hiện bé xíu và bị cắt tròn. Trang này tìm bản lớn nhất Pinterest công khai cho ảnh đó, hiện trọn khung hình và cho bạn tải về.",
@@ -50,7 +50,7 @@
     {
       "h2": "Ảnh đại diện tải về lớn cỡ nào?",
       "paragraphs": [
-        "Tùy ảnh mà tài khoản đã tải lên. Nhiều ảnh đại diện trên Pinterest chỉ khoảng **600×600 px**. PintDownload lấy bản lớn nhất Pinterest công khai và không phóng to hay thêm bộ lọc cho giống ảnh HD: tài khoản tải lên ảnh nhỏ thì bạn nhận ảnh nhỏ."
+        "Tùy ảnh mà tài khoản đã tải lên. Với 12 trang hồ sơ thương hiệu chúng tôi kiểm tra vào tháng 12/2026, bản lớn nhất rộng từ **165 đến 1.218 px**, và một nửa rộng từ 600 px trở lên. PintDownload lấy bản lớn nhất Pinterest công khai và không phóng to hay thêm bộ lọc cho giống ảnh HD: tài khoản tải lên ảnh nhỏ thì bạn nhận ảnh nhỏ."
       ]
     },
     {
@@ -102,7 +102,7 @@
       },
       {
         "q": "Ảnh tải về thường có độ phân giải bao nhiêu, có Full HD không?",
-        "a": "Thường khoảng 600×600 px, tùy ảnh tài khoản đã tải lên. Không có bản Full HD nếu Pinterest không có, và chúng tôi không phóng to giả để gắn nhãn HD."
+        "a": "Tùy ảnh tài khoản đã tải lên. Với 12 trang hồ sơ thương hiệu chúng tôi kiểm tra vào tháng 12/2026, bản lớn nhất rộng từ 165 đến 1.218 px. Không có bản Full HD nếu Pinterest không có, và chúng tôi không phóng to giả để gắn nhãn HD."
       },
       {
         "q": "Trang này khác gì công cụ Tải hồ sơ (ZIP)?",
@@ -135,8 +135,8 @@
     "howToDescription": "Dán link hồ sơ Pinterest công khai để xem ảnh đại diện phóng to và tải bản lớn nhất có sẵn."
   },
   "datePublished": "2026-10-16",
-  "dateModified": "2026-10-16",
+  "dateModified": "2026-12-22",
   "review": {
-    "writer": "writer-vi (agent), 2026-10-16. Pinterest's own label 'Ảnh hồ sơ' (help.pinterest.com/vi edit-your-profile); searchers say avatar / ảnh đại diện."
+    "writer": "writer-vi (agent), 2026-10-16. Pinterest's own label 'Ảnh hồ sơ' (help.pinterest.com/vi edit-your-profile); searchers say avatar / ảnh đại diện. Updated 2026-12-22 (agent, not native-reviewed): the size copy follows the English page’s measured range (165–1,218 px wide on 12 brand profiles) instead of “about 600×600”."
   }
 }

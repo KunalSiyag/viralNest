@@ -40,7 +40,7 @@
     },
     {
       "h": "Uydurma piksel yok",
-      "p": "Pinterest profil fotoğraflarını genellikle en fazla yaklaşık 600×600 piksel yayınlar. Resmi büyütüp keskinmiş gibi göstermeyiz."
+      "p": "Boyut hesaba göre değişir: Aralık 2026’da baktığımız 12 marka profilinde genişlik 165 ile 1218 piksel arasındaydı. Resmi büyütüp keskinmiş gibi göstermeyiz."
     },
     {
       "h": "Yalnızca PP, Pin paketi değil",
@@ -57,7 +57,7 @@
     {
       "h2": "Hangi çözünürlük gelir?",
       "paragraphs": [
-        "Pinterest profil fotoğraflarını genellikle en fazla yaklaşık 600×600 piksel olarak yayınlar; bazı hesaplarda daha küçüktür. PintDownload o hesap için yayınlanan en büyük dosyayı indirir, akıştaki küçük daireyi değil. Daha büyüğünü üretmeyiz: büyütme araçları piksel ekler ama ayrıntı ekleyemez."
+        "Sabit bir boyut yok; hesabın yüklediği fotoğrafa bağlı. Aralık 2026’da baktığımız 12 marka profilinde en büyük dosyanın genişliği 165 ile 1218 piksel arasındaydı ve yarısı 600 piksel ya da daha büyüktü. PintDownload o hesap için yayınlanan en büyük dosyayı indirir, akıştaki küçük daireyi değil. Daha büyüğünü üretmeyiz: büyütme araçları piksel ekler ama ayrıntı ekleyemez."
       ]
     },
     {
@@ -99,7 +99,7 @@
       },
       {
         "q": "Hangi çözünürlükte iner?",
-        "a": "Pinterest’in o hesap için yayınladığı en büyük boyutta; bu genellikle en fazla yaklaşık 600×600 pikseldir. PintDownload piksel uydurmaz, resmi büyütmez."
+        "a": "Pinterest’in o hesap için yayınladığı en büyük boyutta. Bu boyut hesaba göre değişir: Aralık 2026’da baktığımız 12 marka profilinde genişlik 165 ile 1218 piksel arasındaydı. PintDownload piksel uydurmaz, resmi büyütmez."
       },
       {
         "q": "Pinterest’te gördüğüm bir PP fotoğrafını nasıl indiririm?",
@@ -132,9 +132,9 @@
     "howToDescription": "Herkese açık bir Pinterest profilinin fotoğrafını, Pinterest’in yayınladığı en büyük boyutta görme ve indirme adımları."
   },
   "datePublished": "2026-10-16",
-  "dateModified": "2026-10-16",
+  "dateModified": "2026-12-22",
   "review": {
-    "writer": "writer-tr (agent), 2026-10-16. Pinterest TR arayüzü “profil resmi” der, aramalar “profil fotoğrafı” ve “PP”; ikisi de metinde. Doğrulanacak: profilde paylaş simgesi › Bağlantıyı kopyala.",
+    "writer": "writer-tr (agent), 2026-10-16. Pinterest TR arayüzü “profil resmi” der, aramalar “profil fotoğrafı” ve “PP”; ikisi de metinde. Doğrulanacak: profilde paylaş simgesi › Bağlantıyı kopyala. Updated 2026-12-22 (agent, not native-reviewed): the size copy follows the English page’s measured range (165–1,218 px wide on 12 brand profiles) instead of “about 600×600”.",
     "nativeReviewer": "review-tr (agent, native review), 2026-10-17: fluency, siz register, search vocabulary (indir/indirme/indirici, pano, PP, galeriye kaydetme), honesty and number/plural forms checked on the built page. Labels Bağlantıyı kopyala, Görüntüyü indir (help.pinterest.com/tr/node/66, /article/download-an-image) and Bu panoyu gizli tut/yap (/article/secret-boards) re-confirmed; iOS/Android labels (Videoyu Kaydet, Dosyalar › İndirilenler, Dosyalarım) match the Turkish OS UI but were not re-checked on a device. Edit: “Türkçe aramalarda …” meta-sentence rewritten. Title/description “Tam Boy”/“tam boyutta” flagged in review (full-size wording)."
   }
 }
