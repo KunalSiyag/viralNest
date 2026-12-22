@@ -297,18 +297,7 @@ Do not waste time spamming generic forums. Use targeted distribution channels ma
 2. **Pinterest & Visual Links**: Create infographics/pins showing *"How to customize QR codes with logos"*.
 3. **Medium & Substack**: Publish workflow posts targeting creators and marketers.
 
-### 🌐 Satellite Content & Web 2.0 Backlink Network (Blogger & WordPress)
-Deploy satellite blogs on WordPress.com and Blogger to create high-authority contextual backlinks:
-
-1. **WordPress.com / Managed WP Satellite Network**:
-   - Launch a niche blog (e.g. `qrcodetricks.wordpress.com` or `devsec-best-practices.com`).
-   - Publish long-form tutorials explaining use-cases (e.g. *"How to create UPI QR codes for small businesses"*).
-   - Embed your web app via responsive iframe or place contextual do-follow links back to your primary tool page.
-
-2. **Blogger (Blogspot) Satellite Network**:
-   - Blogger is owned by Google; Google crawlers index Blogspot pages almost instantaneously.
-   - Create 2–3 niche Blogger sites (`free-developer-utilities.blogspot.com`).
-   - Write step-by-step guides and embed custom JS mini-widgets that link to your main SaaS or generator tool for full resolution/features.
+> **Rule**: Never build satellite blogs, Web 2.0 networks, or posts whose job is to carry keyword-anchor links back to the app. Google's spam policies treat these as link schemes. PintDownload ran one from July to September 2026: its Google clicks fell from about 7 a day to under 1 a day from mid-August, and the scheme was removed in October.
 
 ---
 
