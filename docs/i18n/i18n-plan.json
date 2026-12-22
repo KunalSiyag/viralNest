@@ -5786,14 +5786,14 @@
   "Staged releases by script group: A (Latin incl. tr, vi), B (ru, th), C (ar).",
   "Arabic uses Western digits; Thai width and Arabic face (Noto Sans Arabic vs Noto Kufi Arabic) are picked in visual QA.",
   "Language menu on English-only pages links to locale homes. No auto-redirects or language banners.",
-  "Blog posts, legal pages, /pinterest-mcp-server and /embed stay English-only in v1; localizing 1–2 guides per locale is a possible later phase (needs \"/*/*/*/\" in run_worker_first)."
+  "Blog posts, legal pages, /pinterest-mcp-server and /embed stay English-only in v1; localizing 1–2 guides per locale is a possible later phase (needs \"/*/*/*/\" in run_worker_first).",
+  "Dec 2026 trim: the phone, gallery and laptop video guides are retired in English and every locale; each URL 301s to the how-to guide in the same locale (RETIRED_PAGES in src/i18n/routes.ts)."
  ],
  "userDecisions": {
   "audio": "real-mp3-in-browser",
   "fourK": "rewrite-english-and-publish-6",
   "proofreading": "agent-review-ship-all",
   "german": "launch-without-ads-impressum-later",
-  "prebuild": "accept-pinterest-country-subdomains",
-  "retiredVideoGuides": "merge-phone-gallery-laptop-guides-into-how-to-2026-12-22"
+  "prebuild": "accept-pinterest-country-subdomains"
  }
 }
