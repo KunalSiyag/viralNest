@@ -60,11 +60,11 @@ def create_pro_business_card_og():
 
     # Description text
     card_draw.text((45, 220), "Free Pinterest Media Downloader", fill=(241, 245, 249, 255), font=font_tag)
-    card_draw.text((45, 255), "Save HD MP4 Videos, Photos, GIFs,", fill=(148, 163, 184, 255), font=font_desc)
-    card_draw.text((45, 285), "Carousels & Full Boards as ZIP.", fill=(148, 163, 184, 255), font=font_desc)
+    card_draw.text((45, 255), "Save public videos (MP4), photos,", fill=(148, 163, 184, 255), font=font_desc)
+    card_draw.text((45, 285), "GIFs, carousels and boards (ZIP).", fill=(148, 163, 184, 255), font=font_desc)
 
     # Feature Pill Badges inside card
-    badges = ["1080p MP4", "Board ZIP", "No Login"]
+    badges = ["MP4 + MP3", "Board ZIP", "No Login"]
     bx = 45
     by = 350
     for btext in badges:
